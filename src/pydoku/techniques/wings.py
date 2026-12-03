@@ -108,3 +108,11 @@ class YWing(Technique):
                 yield Excluded(cells=intersection, to_exclude=[exclusion_candidate])
 
             yield NoOp()
+
+
+class XYZWing(Technique):
+    def __init__(self, bivals: list[Cell]) -> None:
+        super().__init__(bivals)
+        self.bivals = bivals
+
+    def __call__(self) -> Generator[Result]: ...

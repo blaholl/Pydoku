@@ -548,3 +548,19 @@ class Board:
                 result = True
 
         return result
+
+    def check_xyz_wing(self) -> bool:
+        result = False
+
+        for xyzw in XYZWing(c for c in self.index if len(c) == 3):
+            self.evaluate_result(xyzw)
+            if not isinstance(xyzw, NoOp):
+                xyzw: Excluded
+                set_log(
+                    msg=f"Excluded {set_excluded(xyzw.to_exclude)} from:{set_cells(xyzw.cells)}",
+                    level=logging.DEBUG,
+                    fn="check_y_wing",
+                )
+                result = True
+
+        return result

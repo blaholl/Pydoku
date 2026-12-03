@@ -10,8 +10,8 @@ from pydoku.utils.logger import logger
 """
 Beginner - 100/100 Passed
 Advanced - 100/100 Passed
-Expert   - 99/100 Passed -> 30
-Pro      - 4/100 Passed
+Expert   - 100/100 Passed
+Pro      - 100/100 Passed
 """
 
 logger.setLevel("ERROR")

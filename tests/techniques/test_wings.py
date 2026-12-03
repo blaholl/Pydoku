@@ -229,7 +229,6 @@ def test_y_wing_2(get_board_from_file: Board) -> None:
     assert 5 not in board.rows[7][6]
 
 
-# @pytest.mark.skip("Not implemented")
 @pytest.mark.parametrize(
     "get_board_from_file",
     [(3, "y_wing")],
@@ -247,8 +246,6 @@ def test_y_wing_3(get_board_from_file: Board) -> None:
     assert res is True
 
     assert 8 not in board.houses[8][6]
-
-    board.show()
 
 
 @pytest.mark.parametrize(
@@ -285,3 +282,63 @@ def test_y_wing_5(get_board_from_file: Board) -> None:
 
     assert 3 not in board.houses[8][8]
     assert 3 not in board.houses[7][2]
+
+
+@pytest.mark.skip("Not Implemented")
+@pytest.mark.parametrize(
+    "get_board_from_file",
+    [(1, "xyz_wing")],
+    indirect=True,
+)
+def test_xyz_wing_1(get_board_from_file: Board) -> None:
+    board: Board = get_board_from_file
+
+    board.show()
+
+
+@pytest.mark.skip("Not Implemented")
+@pytest.mark.parametrize(
+    "get_board_from_file",
+    [(2, "xyz_wing")],
+    indirect=True,
+)
+def test_xyz_wing_2(get_board_from_file: Board) -> None:
+    board: Board = get_board_from_file
+
+    board.show()
+
+
+@pytest.mark.skip("Not Implemented")
+@pytest.mark.parametrize(
+    "get_board_from_file",
+    [(3, "xyz_wing")],
+    indirect=True,
+)
+def test_xyz_wing_3(get_board_from_file: Board) -> None:
+    board: Board = get_board_from_file
+
+    board.show()
+
+
+@pytest.mark.skip("Not Implemented")
+@pytest.mark.parametrize(
+    "get_board_from_file",
+    [(4, "xyz_wing")],
+    indirect=True,
+)
+def test_xyz_wing_4(get_board_from_file: Board) -> None:
+    board: Board = get_board_from_file
+
+    board.show()
+
+
+@pytest.mark.skip("Not Implemented")
+@pytest.mark.parametrize(
+    "get_board_from_file",
+    [(5, "xyz_wing")],
+    indirect=True,
+)
+def test_xyz_wing_5(get_board_from_file: Board) -> None:
+    board: Board = get_board_from_file
+
+    board.show()

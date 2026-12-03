@@ -165,7 +165,6 @@ def test_house_intersections(get_populated_board: Board) -> None:
     assert col.intersections == [1, 4, 7]
 
 
-@pytest.mark.skip("Come back adter logic update")
 def test_strong_link(get_stronglink_board: Board) -> None:
     board: Board = get_stronglink_board
 

@@ -57,14 +57,14 @@ Current results:
 | <ul><li>- [x] </li></ul> | Beginner | 100 | 100 | 100% |
 | <ul><li>- [x] </li></ul> | Advanced | 100 | 100 | 100% |
 | <ul><li>- [x] </li></ul> | Expert | 100 | 100 | 100% |
-| <ul><li>- [ ] </li></ul> | Pro | 3 | 100 | 3% |
+| <ul><li>- [x] </li></ul> | Pro | 100 | 100 | 100% |
 | <ul><li>- [ ] </li></ul> | Impossible 1 (Core) | - | 30 | - |
 | <ul><li>- [ ] </li></ul> | Impossible 2 (Extended) | - | - | - |
-|  | **Total** | **303** | **400** | **75.75%** |
+|  | **Total** | **400** | **400** | **100%** |
 
 ## Implemented Techniques
 
-| 10 / 45 (22.22%) |
+| 11 / 45 (24.44%) |
 |-|
 
 <details>
@@ -80,6 +80,7 @@ Current results:
 * Naked Triple
 * Hidden Triple
 * X-Wing
+* Y-Wing
 </details>
 
 ## TODO
@@ -99,9 +100,8 @@ Current results:
 <details>
 <summary>View</summary>
 
-* [ ] Define Pro techniques (4)
+* [ ] Define Pro techniques (3)
   * [ ] Naked Quadruple
-  * [ ] Y Wing
   * [ ] Avoidable Rectangle
   * [ ] XYZ Wing
 * [ ] Define Impossible 1 (Core) techniques (13)
