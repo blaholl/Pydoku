@@ -26,9 +26,12 @@ class LogLevel(StrEnum):
 
 
 PUZZLES: Path = Path("./tests/data/puzzles.json")
+CONTEXT_SETTINGS = {"help_option_names": ["-h", "--help"]}
 
 
-@click.command()
+@click.command(
+    "solve", short_help="execute the Pydoku solver", context_settings=CONTEXT_SETTINGS
+)
 @click.option(
     "-l",
     "--level",
@@ -47,17 +50,47 @@ PUZZLES: Path = Path("./tests/data/puzzles.json")
     type=click.INT,
     default=3,
     help="Number of rounds to run the parser.",
+    show_default=True,
 )
 @click.option(
-    "--log-level",
-    default=LogLevel.INFO,
-    type=click.Choice(LogLevel, case_sensitive=False),
+    "--verify",
+    is_flag=True,
+    default=False,
+    help="Flag to display container-level verification at end of run.",
 )
-def solve(level: Level, puzzle: int, rounds: int, log_level: str) -> list[list[int]]:
+@click.option(
+    "-v",
+    "--verbose",
+    is_flag=True,
+    default=False,
+    help="Flag to log level to INFO.",
+)
+@click.option(
+    "-d",
+    "--debug",
+    is_flag=True,
+    default=False,
+    help="Flag to log level to DEBUG",
+)
+def solve(
+    level: Level, puzzle: int, rounds: int, verbose: bool, debug: bool, verify: bool
+) -> list[list[int]]:
+    """
+
+    \b
+     _____  __   __ ______   _____  _     _ _     _
+    |_____]   \_/   |     \ |     | |____/  |     |
+    |          |    |_____/ |_____| |    \_ |_____|
+    """  # noqa: W605
+    log_level = LogLevel.WARNING
+    if verbose:
+        log_level = LogLevel.INFO
+    if debug:
+        log_level = LogLevel.DEBUG
+
     logger.setLevel(log_level.upper())
     solver: Solver = Solver.open(PUZZLES, level, puzzle)
     board = solver.board
-    res = solver.solve(rounds)
+    solver.solve(rounds)
 
-    click.echo(res)
-    click.echo(board.show())
+    board.show(print_verify=verify)

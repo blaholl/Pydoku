@@ -10,14 +10,13 @@ requires-python = ">=3.14"
 dependencies = [
     "more-itertools>=11.2.1",
     "rich>=15.0.0",
-    "hypothesis>=6.170.9",
     "pytest>=9.1.1",
     "pytest-cov>=7.1.0",
     "uv-dynamic-versioning>=0.14.1",
     "sphinx>=9.2.0",
     "ruff>=0.17.2",
     "click>=8.5.0",
-    "networkx>=3.7",
+    "terminaltexteffects>=0.15.0",
 ]
 
 [build-system]
@@ -41,11 +40,10 @@ pydoku = "pydoku.__main__:cli"
 common = [
     "click>=8.5.0",
     "more-itertools>=11.2.1",
-    "networkx>=3.7",
     "rich>=15.0.0",
 ]
 dev = [
-    "hypothesis>=6.170.9",
+    "coverage>=7.17.0",
     "pytest>=9.1.1",
     "pytest-cov>=7.1.0",
     "uv-dynamic-versioning>=0.14.1",

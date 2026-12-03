@@ -1,3 +1,7 @@
+                                 _____  __   __ ______   _____  _     _ _     _
+                                |_____]   \_/   |     \ |     | |____/  |     |
+                                |          |    |_____/ |_____| |    \_ |_____|
+
 # Pydoku Sudoku Solver
 
 [![CodeQL Advanced](https://github.com/blaholl/Pydoku/actions/workflows/codeql.yml/badge.svg)](https://github.com/blaholl/Pydoku/actions/workflows/codeql.yml)  [![Python application](https://github.com/blaholl/Pydoku/actions/workflows/python-app.yml/badge.svg)](https://github.com/blaholl/Pydoku/actions/workflows/python-app.yml)
@@ -18,9 +22,28 @@ Options:
   -l, --level [beginner|advanced|expert|pro|impossible|extended]
                                   Level of the puzzle to retrieve.
   -p, --puzzle INTEGER            Number of the puzzle to retrieve under each
-                                  top-level "level" key.
+                                  level's top-level key.
   -r, --rounds INTEGER            Number of rounds to run the parser.
-  --help                          Show this message and exit.
+                                  [default: 3]
+  --verify                        Flag to display container-level verification
+                                  at end of run.
+  -v, --verbose                   Flag to log level to INFO.
+  -d, --debug                     Flag to log level to DEBUG.
+  -h, --help                      Show this message and exit.
+```
+
+### Add
+```python
+Usage: pydoku add [OPTIONS] [FILEPATH]
+
+Positional arguments:
+  [FILEPATH]  Path of the file to import.
+
+Options:
+  -l, --level TEXT  Top-level key to which to add the puzzle. Should be
+                    snake_case.
+  -n, --new TEXT    Creates a new top-level key. Should be snake_case.
+  -h, --help        Show this message and exit.
 ```
 
 ## Test Status
@@ -33,15 +56,15 @@ Current results:
 | :---: | --- | ---: | ---: | ---: |
 | <ul><li>- [x] </li></ul> | Beginner | 100 | 100 | 100% |
 | <ul><li>- [x] </li></ul> | Advanced | 100 | 100 | 100% |
-| <ul><li>- [ ] </li></ul> | Expert | 95 | 100 | 95% |
-| <ul><li>- [ ] </li></ul> | Pro | 4 | 100 | 4% |
+| <ul><li>- [x] </li></ul> | Expert | 100 | 100 | 100% |
+| <ul><li>- [x] </li></ul> | Pro | 100 | 100 | 100% |
 | <ul><li>- [ ] </li></ul> | Impossible 1 (Core) | - | 30 | - |
 | <ul><li>- [ ] </li></ul> | Impossible 2 (Extended) | - | - | - |
-|  | **Total** | **299** | **400** | **74.75%** |
+|  | **Total** | **400** | **400** | **100%** |
 
 ## Implemented Techniques
 
-| 10 / 45 (202.22%) |
+| 11 / 45 (24.44%) |
 |-|
 
 <details>
@@ -57,13 +80,18 @@ Current results:
 * Naked Triple
 * Hidden Triple
 * X-Wing
+* Y-Wing
 </details>
 
 ## TODO
 ### Application
 * [ ] Build remainder of techniques
 * [ ] Logging
+  * [ ] Add logging to already-built commands
 * [ ] CLI Options
+  * [ ] Add tests for `Add` command
+  * [ ] Add `All` command
+* [ ] Add option to Board techniques to process individual containers and full sightlines
 * [ ] Add remaining Impossible 1 puzzles
 * [ ] Add Impossible 2 puzzles
 
@@ -72,11 +100,8 @@ Current results:
 <details>
 <summary>View</summary>
 
-* [ ] Define Expert Techniques (3)
-  * [ ] Naked Quaruple
-  * [ ] Y Wing
-  * [ ] Avoidable Rectangle
-* [ ] Define Pro techniques (2)
+* [ ] Define Pro techniques (3)
+  * [ ] Naked Quadruple
   * [ ] Avoidable Rectangle
   * [ ] XYZ Wing
 * [ ] Define Impossible 1 (Core) techniques (13)
@@ -98,7 +123,7 @@ Current results:
   * [ ] Skyscraper
   * [ ] 2-String Kite
   * [ ] Empty Rectangle
-  * [ ] Color Chain
+  * [ ] Color Chain - Remote Pairs?
   * [ ] Finned X-Wing
   * [ ] Finned Swordfish
   * [ ] Finned Jellyfish

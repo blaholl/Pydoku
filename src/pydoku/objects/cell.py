@@ -1,11 +1,13 @@
+import logging
 from collections.abc import Iterable
 from dataclasses import dataclass
 from functools import singledispatchmethod
 from typing import TYPE_CHECKING
 
-from ..utils import EmptyCellError, IllegalAnswerError
+from ..utils import EmptyCellError, IllegalAnswerError, set_log
 
 if TYPE_CHECKING:
+    from .aux_containers import ConjugatePair, StrongLink
     from .containers import Sightline
 
 
@@ -17,6 +19,9 @@ class Loc:
 
     def __eq__(self, other: tuple[int]) -> bool:
         return (self.r, self.c, self.h) == other
+
+    def __str__(self) -> str:
+        return f"r={self.r}, c={self.c}, h={self.h}"
 
 
 class Cell:
@@ -43,6 +48,8 @@ class Cell:
         self._bival: bool = len(self._can) == 2
 
         self.sightline: Sightline = None
+        self.strong_links: set[StrongLink] = set()
+        self.conjugate_pairs: set[ConjugatePair] = set()
 
     @property
     def exc(self) -> list[int]:
@@ -82,6 +89,9 @@ class Cell:
             return f"{base}, solved={self.solved}, solution={self.solution}, initial={self.initial})"
         elif self.solved:
             return f"{base}, solved={self.solved}, solution={self.solution})"
+        # elif self.bival and self.strong_links:
+        #     return f"{base}, bival={self.bival})"
+        # return f"{base}, strong_links=[{', '.join([f'Cell(r={c.row}, c={c.col}, h={c.house})' for c in self.strong_links]) if self.strong_links else ''}], bival={self.bival})"
         elif self.bival:
             return f"{base}, bival={self.bival})"
         else:
@@ -107,6 +117,11 @@ class Cell:
     @singledispatchmethod
     def pop(self, can: int) -> None:
         if not self._can:
+            set_log(
+                msg=f"EmptyCellError: Cell {self.pos!r} is empty",
+                level=logging.CRITICAL,
+                fn="pop",
+            )
             raise EmptyCellError(f"Cell {self.pos!r} is empty")
 
         if can in self._can:
@@ -117,6 +132,11 @@ class Cell:
     def _(self, can: Iterable[int]) -> None:
         for c in can:
             if not self._can:
+                set_log(
+                    msg=f"EmptyCellError: Cell {self.pos!r} is empty",
+                    level=logging.CRITICAL,
+                    fn="pop",
+                )
                 raise EmptyCellError(f"Cell {self.pos!r} is empty")
 
             if c in self._can:
@@ -144,6 +164,11 @@ class Cell:
             self._can = set()
             self._exc = set()
         else:
+            set_log(
+                msg=f"IllegalAnswerError: {answer} is in Cell({self.pos!s})'s exclusion list",
+                level=logging.CRITICAL,
+                fn="solve",
+            )
             raise IllegalAnswerError(
                 f"{answer} is in Cell({self.pos!s})'s exclusion list"
             )
@@ -151,6 +176,14 @@ class Cell:
     def sees(self, other: Cell) -> bool:
         return any(
             [self.row == other.row, self.col == other.col, self.house == other.house]
+        )
+
+    def equals(self, other: Cell) -> bool:
+        return (self.idx, self.row, self.col, self.house) == (
+            other.idx,
+            other.row,
+            other.col,
+            other.house,
         )
 
     def shares_row(self, other: Cell) -> bool:

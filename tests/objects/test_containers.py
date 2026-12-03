@@ -4,7 +4,15 @@ import more_itertools as mi
 import pytest
 
 from pydoku.objects import Board, Cell, Column, House, Row
-from pydoku.objects.containers import Columns, Houses, PhistomefelRing, Rows, StrongLink
+from pydoku.objects.containers import (
+    Columns,
+    Files,
+    Houses,
+    PhistomefelRing,
+    Ranks,
+    Rows,
+    StrongLink,
+)
 
 
 @pytest.fixture
@@ -161,7 +169,7 @@ def test_strong_link(get_stronglink_board: Board) -> None:
     board: Board = get_stronglink_board
 
     house = board.houses[7]
-    links = house.get_strong_links()
+    links = house.strong_links
 
     assert isinstance(links[0], StrongLink)
     for link in links:
@@ -177,7 +185,7 @@ def test_strong_link(get_stronglink_board: Board) -> None:
             assert link.col is False
 
     column = board.columns[5]
-    c_links = column.get_strong_links()
+    c_links = column.strong_links
 
     link = c_links[0]
     assert isinstance(link, StrongLink)
@@ -229,3 +237,26 @@ def test_set_phisto_ring(get_populated_board: Board) -> None:
     assert len(phisto.count_diff()) == 0
 
     assert board.verify() is True
+
+
+def test_chutes(get_populated_board: Board) -> None:
+    board: Board = get_populated_board
+    board.populate()
+
+    assert isinstance(board.ranks, Ranks)
+    assert len(board.ranks) == 3
+    assert len(board.ranks[1]) == 3
+    assert len(board.ranks[2]) == 3
+    assert len(board.ranks[3]) == 3
+
+    assert board.ranks[1][1] == board.rows[1]
+    assert board.ranks[3][3] == board.rows[9]
+
+    assert isinstance(board.files, Files)
+    assert len(board.files) == 3
+    assert len(board.files[1]) == 3
+    assert len(board.files[2]) == 3
+    assert len(board.files[3]) == 3
+
+    assert board.files[1][1] == board.columns[1]
+    assert board.files[3][3] == board.columns[9]
