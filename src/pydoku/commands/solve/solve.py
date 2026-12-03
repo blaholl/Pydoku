@@ -29,7 +29,9 @@ PUZZLES: Path = Path("./tests/data/puzzles.json")
 CONTEXT_SETTINGS = {"help_option_names": ["-h", "--help"]}
 
 
-@click.command(context_settings=CONTEXT_SETTINGS)
+@click.command(
+    "solve", short_help="execute the Pydoku solver", context_settings=CONTEXT_SETTINGS
+)
 @click.option(
     "-l",
     "--level",

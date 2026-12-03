@@ -10,7 +10,8 @@ from .technique import Technique
 
 if TYPE_CHECKING:
     from ..objects import Cell
-    from ..objects.containers import Columns, Container, Houses, Rows, StrongLink
+    from ..objects.aux_containers import StrongLink
+    from ..objects.containers import Container
 
 
 class XWing(Technique):
@@ -21,7 +22,7 @@ class XWing(Technique):
 
     def __call__(self) -> Generator[Result]:
         links: list[StrongLink] = list(
-            mi.flatten(con.strong_links for con in self.containers)
+            mi.flatten(con.get_strong_links() for con in self.containers)
         )
         if not links:
             return NoOp()
@@ -61,20 +62,49 @@ class XWing(Technique):
 
 
 class YWing(Technique):
-    def __init__(
-        self,
-        rows: Rows,
-        columns: Columns,
-        houses: Houses,
-        bivals: list[Cell],
-    ) -> None:
-        super().__init__([rows, columns, houses])
-        # self.containers = containers
-        self.rows = rows
-        self.columns = columns
-        self.hosues = houses
+    def __init__(self, bivals: list[Cell]) -> None:
+        super().__init__(bivals)
         self.bivals = bivals
 
     def __call__(self) -> Generator[Result]:
-        for b in self.bivals:
+        for pivot in self.bivals:
+            if len(pivot) != 2:
+                continue
+            pivot_sl: set[Cell] = {
+                cell
+                for cell in pivot.sightline.open
+                if cell.bival and not set(cell.can) <= set(pivot.can)
+            }
+
+            for pin1, pin2 in it.product(pivot_sl, repeat=2):
+                if any(
+                    [
+                        pivot in [pin1, pin2],
+                        pin1 == pin2,
+                        pin1.sees(pin2),
+                    ]
+                ):
+                    continue
+
+                counts: set[int] = set(mi.flatten(c.can for c in [pin1, pin2]))
+                if len(counts) != 3 or not set(pivot.can) < counts:
+                    continue
+
+                exclusion_candidate: int = next(iter(counts - set(pivot.can)))
+
+                intersection: set[Cell] = {
+                    c
+                    for c in pin1.sightline.open
+                    if exclusion_candidate in c and c != pivot
+                } & {
+                    c
+                    for c in pin2.sightline.open
+                    if exclusion_candidate in c and c != pivot
+                }
+
+                if not intersection:
+                    continue
+
+                yield Excluded(cells=intersection, to_exclude=[exclusion_candidate])
+
             yield NoOp()

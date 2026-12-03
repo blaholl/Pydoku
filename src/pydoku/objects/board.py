@@ -19,9 +19,13 @@ from .containers import (
     Columns,
     Container,
     ContainerStats,
+    File,
+    Files,
     House,
     Houses,
     PhistomefelRing,
+    Rank,
+    Ranks,
     Row,
     Rows,
     Sightline,
@@ -74,8 +78,20 @@ class Board:
 
         assert len(self.houses) == 9
 
-        self.files: list[Rows] = None
-        self.ranks: list[Columns] = None
+        self.ranks: Ranks[Rank] = Ranks(
+            Rank(idx=i, containers=c)
+            for i, c in enumerate(
+                it.batched(sorted(self.rows), 3),
+                1,
+            )
+        )
+        self.files: Files[Ranks] = Files(
+            File(idx=i, containers=c)
+            for i, c in enumerate(
+                it.batched(sorted(self.columns), 3),
+                1,
+            )
+        )
 
         self.containers: list[Container] = list(
             mi.flatten([self.rows, self.columns, self.houses])
@@ -241,6 +257,8 @@ class Board:
 
         return Stats(solutions=solutions, rows=rows, cols=cols, houses=houses)
 
+    def link_strong_links(self): ...
+
     @singledispatchmethod
     def evaluate_result(self, _: NoOp) -> None:
         pass
@@ -252,9 +270,18 @@ class Board:
             level=logging.DEBUG,
             fn="evaluate_result",
         )
+        # result.cell.sightline.propagate(result.cell.solution)
         if result.cell.sightline.propagate(result.cell.solution):
-            self.check_hidden_single()
-            self.check_naked_single()
+            self.check_hidden_single(
+                self.rows[result.cell.row].open
+                + self.columns[result.cell.col].open
+                + self.houses[result.cell.house].open
+            )
+            self.check_naked_single(
+                self.rows[result.cell.row].open
+                + self.columns[result.cell.col].open
+                + self.houses[result.cell.house].open
+            )
 
     @evaluate_result.register(Excluded)
     def _(self, result: Excluded) -> None:
@@ -294,28 +321,35 @@ class Board:
 
         return wrapper
 
-    def check_naked_single(self) -> bool:
+    def check_naked_single(self, containers: list[Container] | None = None) -> bool:
         result: bool = False
 
-        for container in self.open:
+        if not containers:
+            containers = self.open
+
+        for container in containers:
             for ns in NakedSingle(container):
+                ns: Solved | NoOp
                 self.evaluate_result(ns)
                 if not isinstance(ns, NoOp):
                     set_log(
                         msg=f"Set {ns.cell.solution} in:{set_cells([ns.cell])}",
                         level=logging.DEBUG,
-                        fn="check_hidden_single",
+                        fn="check_naked_single",
                     )
                     result = True
 
         return result
 
     @cleanup
-    def check_hidden_single(self) -> bool:
+    def check_hidden_single(self, containers: list[Container] | None = None) -> bool:
         result: bool = False
-        for container in self.open:
+        if not containers:
+            containers = self.open
+
+        for container in containers:
             for hs in HiddenSingle(container):
-                hs: Solved
+                hs: Solved | NoOp
                 self.evaluate_result(hs)
                 if not isinstance(hs, NoOp):
                     set_log(
@@ -335,7 +369,7 @@ class Board:
             if len(container.open) < 4:
                 continue
             for nd in NakedDouble(container):
-                nd: Excluded
+                nd: Excluded | NoOp
                 self.evaluate_result(nd)
                 if not isinstance(nd, NoOp):
                     set_log(
@@ -355,7 +389,7 @@ class Board:
             if len(container.open) < 4:
                 continue
             for hd in HiddenDouble(container):
-                hd: Excluded
+                hd: Excluded | NoOp
                 self.evaluate_result(hd)
                 if not isinstance(hd, NoOp):
                     set_log(
@@ -375,7 +409,7 @@ class Board:
             if len(container.open) <= 4:
                 continue
             for nt in NakedTriple(container):
-                nt: Excluded
+                nt: Excluded | NoOp
                 self.evaluate_result(nt)
                 if not isinstance(nt, NoOp):
                     set_log(
@@ -395,7 +429,7 @@ class Board:
             if len(container.open) <= 5:
                 continue
             for ht in HiddenTriple(container):
-                ht: Excluded
+                ht: Excluded | NoOp
                 self.evaluate_result(ht)
                 if not isinstance(ht, NoOp):
                     set_log(
@@ -419,7 +453,7 @@ class Board:
                 if not self.rows[i].solved and len(self.rows[i]) >= 3
             ]
             for pt in PointingTuple(house, rows):
-                pt: Excluded
+                pt: Excluded | NoOp
                 self.evaluate_result(pt)
                 if not isinstance(pt, NoOp):
                     set_log(
@@ -435,7 +469,7 @@ class Board:
                 if not self.columns[i].solved and len(self.columns[i]) >= 3
             ]
             for pt in PointingTuple(house, cols):
-                pt: Excluded
+                pt: Excluded | NoOp
                 self.evaluate_result(pt)
                 if not isinstance(pt, NoOp):
                     set_log(
@@ -453,7 +487,7 @@ class Board:
 
         containers = self.rows.open + self.columns.open
         for lc in LockedCandidate(containers, self.houses):
-            lc: Excluded
+            lc: Excluded | NoOp
             self.evaluate_result(lc)
             if not isinstance(lc, NoOp):
                 set_log(
@@ -474,9 +508,9 @@ class Board:
         cols: list[Column] = [col for col in self.columns if not col.solved]
 
         for xw in XWing(rows, "row"):
-            xw: Excluded
             self.evaluate_result(xw)
             if not isinstance(xw, NoOp):
+                xw: Excluded
                 set_log(
                     msg=f"Excluded {set_excluded(xw.to_exclude)} from:{set_cells(xw.cells)}",
                     level=logging.DEBUG,
@@ -485,9 +519,9 @@ class Board:
                 result = True
 
         for xw in XWing(cols, "col"):
-            xw: Excluded
             self.evaluate_result(xw)
             if not isinstance(xw, NoOp):
+                xw: Excluded
                 set_log(
                     msg=f"Excluded {set_excluded(xw.to_exclude)} from:{set_cells(xw.cells)}",
                     level=logging.DEBUG,
@@ -497,17 +531,17 @@ class Board:
 
         return result
 
+    @cleanup
     def check_y_wing(self) -> bool:
         result = False
+        self._get_all_bival_cells()
 
-        for yw in YWing(
-            self.rows.open, self.columns.open, self.houses.open, self.bivals
-        ):
-            yw: Excluded
+        for yw in YWing(self.bivals):
             self.evaluate_result(yw)
             if not isinstance(yw, NoOp):
+                yw: Excluded
                 set_log(
-                    sg=f"Excluded {set_excluded(yw.to_exclude)} from:{set_cells(yw.cells)}",
+                    msg=f"Excluded {set_excluded(yw.to_exclude)} from:{set_cells(yw.cells)}",
                     level=logging.DEBUG,
                     fn="check_y_wing",
                 )

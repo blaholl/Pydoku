@@ -77,3 +77,7 @@ class Policy:
                 # ),
             ]
         )
+
+    @staticmethod
+    def is_pivot_in_link(c: int, links: list[int]) -> bool:
+        return c in links

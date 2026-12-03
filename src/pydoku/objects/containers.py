@@ -7,10 +7,12 @@ from typing import Generic
 import more_itertools as mi
 
 from ..utils import set_log
+from .aux_containers import ConjugatePair, StrongLink
 from .cell import Cell
 
 type T = Generic[T]
 type C = Generic[C]
+type U = Generic[U]
 
 
 @dataclass
@@ -40,32 +42,16 @@ class Sightline:
 
         return result
 
-
-@dataclass
-class StrongLink:
-    link: int
-    cell_1: Cell
-    cell_2: Cell
-
-    row: bool | None = None
-    col: bool | None = None
-    house: bool | None = None
-    diagonal: bool | None = None
-
-    def __post_init__(self) -> None:
-        self.row = self.cell_1.row == self.cell_2.row
-        self.col = self.cell_1.col == self.cell_2.col
-        self.house = self.cell_1.house == self.cell_2.house
-        self.diagonal = all([self.house is True, self.row is False, self.col is False])
-
-    def __eq__(self, other: StrongLink) -> bool:
-        return self.cell_1 == other.cell_1 and self.cell_2 == other.cell_2
-
-    def __hash__(self) -> int:
-        return hash(self)
-
-    def get_cells(self) -> tuple[Cell, Cell]:
-        return self.cell_1, self.cell_2
+    def collapse(self) -> set[Cell]:
+        return set(
+            mi.flatten(
+                [
+                    (c for c in self.row.open),
+                    (c for c in self.col.open),
+                    (c for c in self.house.open),
+                ]
+            )
+        )
 
 
 class Container[T](UserList):
@@ -83,7 +69,8 @@ class Container[T](UserList):
 
         self._solved: bool = False
 
-        self._strong_links: list[StrongLink] = []
+        self._strong_links: set[StrongLink] = set()
+        self._conjugate_pairs: set[ConjugatePair] = set()
 
     @property
     def solved(self) -> bool:
@@ -128,7 +115,10 @@ class Container[T](UserList):
 
     @property
     def strong_links(self) -> list[StrongLink]:
-        return self.get_strong_links()
+        self._strong_links = self.get_strong_links()
+        if not self._strong_links:
+            return []
+        return sorted(self._strong_links, key=lambda x: x.link)
 
     @strong_links.setter
     def strong_links(self) -> None:
@@ -170,9 +160,9 @@ class Container[T](UserList):
     def get_counts(self) -> Counter:
         return Counter(it.chain.from_iterable(cell.can for cell in self.open))
 
-    def get_strong_links(self) -> list[StrongLink]:
+    def get_strong_links(self, len_filter: int | None = None) -> set[StrongLink]:
         for k, v in self.get_counts().items():
-            if v != 2:
+            if len_filter and v != len_filter:
                 continue
             pairs: list[Cell] = []
             for cell in self.open:
@@ -181,12 +171,30 @@ class Container[T](UserList):
             if len(pairs) != 2:
                 continue
 
-            s_link = StrongLink(link=k, cell_1=pairs[0], cell_2=pairs[1])
-            pairs[0].strong_links.add(pairs[1])
-            pairs[1].strong_links.add(pairs[0])
-            self._strong_links.append(s_link)
+            p1, p2 = pairs[0], pairs[1]
+            s_link = StrongLink(link=k, cell_1=p1, cell_2=p2)
+            p1.strong_links.add(s_link)
+            p2.strong_links.add(s_link)
+            self._strong_links.add(s_link)
 
         return self._strong_links
+
+    def get_conjugate_pairs(self) -> set[ConjugatePair]:
+        for k in self.get_counts():
+            pairs: list[Cell] = []
+            for cell in self.open:
+                if k in cell and cell.bival:
+                    pairs.append(cell)
+            if len(pairs) != 2:
+                continue
+
+            p1, p2 = pairs[0], pairs[1]
+            s_link = ConjugatePair(link=k, cell_1=p1, cell_2=p2)
+            p1.conjugate_pairs.add(s_link)
+            p2.conjugate_pairs.add(s_link)
+            self._conjugate_pairs.add(s_link)
+
+        return self._conjugate_pairs
 
     def group_by_house(self) -> dict[int, list[Cell]]:
         groups: dict[int, list[Cell]] = defaultdict(list)
@@ -278,6 +286,101 @@ class Columns[C](Containers):
 class Houses[C](Containers):
     def __init__(self, houses: list[House]) -> None:
         super().__init__(houses)
+
+
+class Chutes[C](UserList):
+    def __init__(self, containers: list[Chute]) -> None:
+        self.data: list[Chute] = list(containers)
+        self._open: list[Chute] = []
+        self._closed: list[Chute] = []
+
+        assert len(self.data) == 3
+
+    def __getitem__(self, i: int) -> Container:
+        if i > 0:
+            return self.data[i - 1]
+        else:
+            return self.data[i]
+
+    def __iter__(self) -> Iterator[Container]:
+        yield from self.data
+
+    def __repr__(self) -> str:
+        return f"{self.__class__.__name__}(Containers=[{', '.join(repr(c) for c in self.data)}])"
+
+    @property
+    def open(self) -> list[Container]:
+        return [container for container in self if not container.solved]
+
+    @open.setter
+    def open(self) -> list[Container]:
+        self._open = [container for container in self if not container.solved]
+
+    @property
+    def closed(self) -> list[Container]:
+        return [container for container in self if container.solved]
+
+    @closed.setter
+    def closed(self) -> list[Container]:
+        self._closed = [container for container in self if container.solved]
+
+
+class Ranks[U](Chutes):
+    def __init__(self, containers: list[Row]) -> None:
+        super().__init__(containers)
+
+
+class Files[U](Chutes):
+    def __init__(self, containers: list[Column]) -> None:
+        super().__init__(containers)
+
+
+class Chute[C](UserList):
+    def __init__(self, idx: int, containers: list[Container]) -> None:
+        self.idx: int = idx
+        self.data: list[Container] = list(containers)
+        self._open: list[Container] = []
+        self._closed: list[Container] = []
+
+        assert len(self.data) == 3
+
+    def __getitem__(self, i: int) -> Container:
+        if i > 0:
+            return self.data[i - 1]
+        else:
+            return self.data[i]
+
+    def __iter__(self) -> Iterator[Container]:
+        yield from self.data
+
+    def __repr__(self) -> str:
+        return f"{self.__class__.__name__}(Containers=[{', '.join(repr(c) for c in self.data)}])"
+
+    @property
+    def open(self) -> list[Container]:
+        return [container for container in self if not container.solved]
+
+    @open.setter
+    def open(self) -> list[Container]:
+        self._open = [container for container in self if not container.solved]
+
+    @property
+    def closed(self) -> list[Container]:
+        return [container for container in self if container.solved]
+
+    @closed.setter
+    def closed(self) -> list[Container]:
+        self._closed = [container for container in self if container.solved]
+
+
+class Rank[U](Chute):
+    def __init__(self, idx: int, containers: list[Row]) -> None:
+        super().__init__(idx, containers)
+
+
+class File[U](Chute):
+    def __init__(self, idx: int, containers: list[Column]) -> None:
+        super().__init__(idx, containers)
 
 
 @dataclass

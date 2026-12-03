@@ -104,11 +104,8 @@ def test_hidden_double(get_board_hd_from_file: Board) -> None:
     assert 8 not in board.index.get(53)
     assert 8 not in board.index.get(54)
 
-    # board.check_naked_single()
-    # board.check_hidden_single()
-    # board.check_naked_single()
 
-
+# @pytest.mark.skip("Not implemented")
 def test_hidden_double_2(get_board_hd_from_file_2: Board) -> None:
     board: Board = get_board_hd_from_file_2
 
@@ -122,5 +119,6 @@ def test_hidden_double_2(get_board_hd_from_file_2: Board) -> None:
     board.check_hidden_single()
 
     res = board.check_hidden_double()
-    print(res)
-    board.show()
+    assert res is True
+    # print(res)
+    # board.show()

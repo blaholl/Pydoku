@@ -1,14 +1,19 @@
 = Pydoku
 
-== 0.0.3 (2026-11-)
+== 0.1.0 (2026-12-)
 
 === Added
 * Added logging abstractions.
-* Added Logging lines to various techniques.
+* Added logging lines to various techniques.
 * Added TextEffects to certain successful output strings.
 * Added `Pydoku` logo.
 * Added input functionality to more efficiently add new puzzles.
 * Added functions for gather cell and container stats.
+* Added `Chute` container types.
+* Added `Y-Wing` technique.
+* Added test puzzles
+** Hidden Quadruple - 5 test puzzles
+** Avoidable rectangle - 5 test puzzles
 
 === Changed
 * Changed log level flagging in `solve()` command options.

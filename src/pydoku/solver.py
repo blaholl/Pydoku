@@ -40,21 +40,27 @@ class Solver:
             set_log(msg=f"Round {round}/{rounds}", level=logging.INFO, fn="solve")
             if self.board.verify():
                 solved = True
-                set_log(msg="Puzzle solved", level=logging.INFO, fn="solve")
+                set_log(
+                    msg=f"Puzzle solved, round: {round}", level=logging.INFO, fn="solve"
+                )
                 break
 
             set_log(msg="Executing puzzle solver", level=logging.INFO, fn="solve")
             res = self.run()
             if res is True:
                 solved = True
-                set_log(msg="Puzzle solved", level=logging.INFO, fn="solve")
+                set_log(
+                    msg=f"Puzzle solved, round: {round}", level=logging.INFO, fn="solve"
+                )
                 break
 
             set_log(msg="Executing mid game techniques", level=logging.INFO, fn="solve")
             res = self.mid_1()
             if res is True:
                 solved = True
-                set_log(msg="Puzzle solved", level=logging.INFO, fn="solve")
+                set_log(
+                    msg=f"Puzzle solved, round: {round}", level=logging.INFO, fn="solve"
+                )
                 break
 
             if round >= rounds:

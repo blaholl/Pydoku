@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING
 from ..utils import EmptyCellError, IllegalAnswerError, set_log
 
 if TYPE_CHECKING:
+    from .aux_containers import ConjugatePair, StrongLink
     from .containers import Sightline
 
 
@@ -47,7 +48,8 @@ class Cell:
         self._bival: bool = len(self._can) == 2
 
         self.sightline: Sightline = None
-        self.strong_links: set[Cell] = set()
+        self.strong_links: set[StrongLink] = set()
+        self.conjugate_pairs: set[ConjugatePair] = set()
 
     @property
     def exc(self) -> list[int]:
@@ -87,9 +89,10 @@ class Cell:
             return f"{base}, solved={self.solved}, solution={self.solution}, initial={self.initial})"
         elif self.solved:
             return f"{base}, solved={self.solved}, solution={self.solution})"
-        elif self.bival and self.strong_links:
-            return f"{base}, strong_links=[{', '.join([f'Cell(r={c.row}, c={c.col}, h={c.house})' for c in self.strong_links]) if self.strong_links else ''}], bival={self.bival})"
-        elif self.bival and not self.strong_links:
+        # elif self.bival and self.strong_links:
+        #     return f"{base}, bival={self.bival})"
+        # return f"{base}, strong_links=[{', '.join([f'Cell(r={c.row}, c={c.col}, h={c.house})' for c in self.strong_links]) if self.strong_links else ''}], bival={self.bival})"
+        elif self.bival:
             return f"{base}, bival={self.bival})"
         else:
             return f"{base})"
@@ -173,6 +176,14 @@ class Cell:
     def sees(self, other: Cell) -> bool:
         return any(
             [self.row == other.row, self.col == other.col, self.house == other.house]
+        )
+
+    def equals(self, other: Cell) -> bool:
+        return (self.idx, self.row, self.col, self.house) == (
+            other.idx,
+            other.row,
+            other.col,
+            other.house,
         )
 
     def shares_row(self, other: Cell) -> bool:

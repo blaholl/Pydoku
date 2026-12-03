@@ -120,7 +120,7 @@ def test_pointing_tuple_2(get_board_from_file: Board) -> None:
     assert 4 not in col[8]
 
 
-@pytest.mark.skip("Not finished")
+# @pytest.mark.skip("Not finished")
 @pytest.mark.parametrize(
     "get_board_from_file",
     [(3, "pointing_tuple")],
@@ -143,7 +143,7 @@ def test_pointing_tuple_3(get_board_from_file: Board) -> None:
     board.check_hidden_single()
     board.check_naked_single()
 
-    board.show(print_verify=True)
+    # board.show(print_verify=True)
 
-    # res = board.check_pointing_tuple()
-    # assert res is False
+    res = board.check_pointing_tuple()
+    assert res is False

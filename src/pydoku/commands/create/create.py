@@ -9,12 +9,12 @@ TEST_PUZZLES: str = "./tests/data/test-puzzles.json"
 CONTEXT_SETTINGS = {"help_option_names": ["-h", "--help"]}
 
 
-@click.command(context_settings=CONTEXT_SETTINGS)
+@click.command("add", short_help="add new puzzles", context_settings=CONTEXT_SETTINGS)
 @click.argument(
     "filepath",
     type=click.Path(exists=True),
     default=TEST_PUZZLES,
-    help="Path of the file to import.",
+    help=f"Path of the file to import. [Default: {TEST_PUZZLES.split('/')[-1]}]",
 )
 @click.option(
     "-l",
@@ -38,24 +38,25 @@ def add(filepath: str, level: str, new: str) -> None:
     |_____]   \_/   |     \ |     | |____/  |     |
     |          |    |_____/ |_____| |    \_ |_____|
     """  # noqa: W605
+    if new:
+        level = new
     while True:
-        set_input_and_file(filepath, level, new)
+        set_input_and_file(filepath, level)
 
 
-def set_input_and_file(
-    filepath: str, level: str | None = None, new: str | None = None
-) -> None:
+def set_input_and_file(filepath: str, level: str) -> None:
     all_rows: list[list[int]] = []
     for i in range(1, 10):
         row = ap.input_row(i)
         all_rows.append(row)
 
     puzzles = open_file(filename=filepath)
-    key: str = get_key(puzzles, level, new)
-    if new:
-        level = new
+    key: str = get_key(puzzles, level)
 
-    puzzles[level][key] = all_rows
+    if not puzzles.get(level):
+        puzzles[level] = {key: all_rows}
+    else:
+        puzzles[level][key] = all_rows
 
     set_file(filepath, puzzles)
 
@@ -74,16 +75,8 @@ def set_file(filename: Path, data: dict) -> None:
         json.dump(data, fh, indent=2)
 
 
-def get_key(
-    puzzles: dict[str, list[list[int]]],
-    level: str | None = None,
-    new: str | None = None,
-) -> str:
-    if new:
-        puzzles[new] = {}
-        return "1"
-
-    keys = puzzles.get(level).keys()
+def get_key(puzzles: dict[str, list[list[int]]], level: str) -> str:
+    keys = puzzles.get(level, {}).keys()
     if not keys:
         return "1"
 
