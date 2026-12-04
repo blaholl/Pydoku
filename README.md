@@ -58,32 +58,9 @@ Current results:
 | <ul><li>- [x] </li></ul> | Advanced | 100 | 100 | 100% |
 | <ul><li>- [x] </li></ul> | Expert | 100 | 100 | 100% |
 | <ul><li>- [x] </li></ul> | Pro | 100 | 100 | 100% |
-| <ul><li>- [ ] </li></ul> | Impossible 1 (Core) | - | 30 | - |
+| <ul><li>- [ ] </li></ul> | Impossible 1 (Core) | 11 | 30 | 36.67% |
 | <ul><li>- [ ] </li></ul> | Impossible 2 (Extended) | - | - | - |
-|  | **Total** | **400** | **400** | **100%** |
-
-## Implemented Techniques
-
-| 13 / 44 (29.55%) |
-|-|
-
-<details>
-<summary>View</summary>
-
-* BiValue Cells
-* Naked Single
-* Hidden Single
-* Naked Pair
-* Locked Candidate
-* Pointing Tuple
-* Hidden Pair
-* Naked Triple
-* Hidden Triple
-* X-Wing
-* Y-Wing
-* XYZ-Wing
-* Naked Quadruple
-</details>
+|  | **Total** | **411** | **430** | **95.58%** |
 
 ## TODO
 ### Application
@@ -103,22 +80,41 @@ Current results:
 * [ ] Add remaining Impossible 1 puzzles (starting at 131)
 * [ ] Add Impossible 2 puzzles
 
-### Techniques
+## Techniques
+
+### Implemented
+
+| 14 / 43 (32.56%) |
+|-|
 
 <details>
 <summary>View</summary>
 
-* [ ] Define Pro techniques (1)
-  * [ ] Avoidable Rectangle
-* [ ] Define Impossible 1 (Core) techniques (13)
-  * [ ] Hidden Quadruple
+* [x] Advanced (5)
+  * [x] Naked Single
+  * [x] Hidden Single
+  * [x] Naked Pair
+  * [x] Locked Candidate
+  * [x] Pointing Tuple
+* [x] Expert techniques (3)
+  * [x] Hidden Pair
+  * [x] Naked Triple
+  * [x] X-Wing
+* [x] Pro techniques (4)
+  * [x] Hidden Triple
+  * [x] Naked Quadruple
+  * [x] Y-Wing
+  * [x] Avoidable Rectangle
+* [ ] Define Impossible 1 (Core) techniques (14)
+  * [x] XYZ-Wing
+  * [x] Hidden Quadruple
   * [ ] Unique Rectangle
       * [ ] Type 1
-      * [ ] Type 2
-        * [ ] Type 2B
-        * [ ] Type 2C
-      * [ ] Type 3
-        * [ ] Type 3B
+      * [ ] Type 2A
+      * [ ] Type 2B
+      * [ ] Type 2C
+      * [ ] Type 3A
+      * [ ] Type 3B
       * [ ] Type 4a
       * [ ] Type 4B
       * [ ] Type 5

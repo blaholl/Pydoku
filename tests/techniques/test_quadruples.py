@@ -141,7 +141,6 @@ def test_naked_quadruple_5(get_board_from_file: Board) -> None:
     assert all(3 not in house[i] for i in [1, 4])
 
 
-@pytest.mark.skip("Not Implemented")
 @pytest.mark.parametrize(
     "get_board_from_file",
     [(1, "hidden_quadruple")],
@@ -149,10 +148,28 @@ def test_naked_quadruple_5(get_board_from_file: Board) -> None:
 )
 def test_hidden_quadruple_1(get_board_from_file: Board) -> None:
     board: Board = get_board_from_file
-    board.show()
+
+    col = board.columns[5]
+    col[1].pop([2, 6, 9])
+    col[2].pop([2, 6])
+    col[3].pop(6)
+    col[4].pop(2)
+    col[5].pop([2, 6])
+    col[6].pop([2, 5])
+    col[8].pop([5, 6, 8])
+
+    assert 2 in col[9]
+    assert 3 in col[4]
+    assert 1 in col[5]
+
+    res = board.check_hidden_quadruple()
+    assert res is True
+
+    assert 2 not in col[9]
+    assert 3 not in col[4]
+    assert 1 not in col[5]
 
 
-@pytest.mark.skip("Not Implemented")
 @pytest.mark.parametrize(
     "get_board_from_file",
     [(2, "hidden_quadruple")],
@@ -160,10 +177,22 @@ def test_hidden_quadruple_1(get_board_from_file: Board) -> None:
 )
 def test_hidden_quadruple_2(get_board_from_file: Board) -> None:
     board: Board = get_board_from_file
-    board.show()
+
+    house = board.houses[5]
+    assert all(i in house[1] for i in [5, 6, 9])
+    assert all(i in house[3] for i in [2, 9])
+    assert all(i in house[7] for i in [5, 6, 9])
+    assert all(i in house[9] for i in [2, 9])
+
+    res = board.check_hidden_quadruple()
+    assert res is True
+
+    assert all(i not in house[1] for i in [5, 6, 9])
+    assert all(i not in house[3] for i in [2, 9])
+    assert all(i not in house[7] for i in [5, 6, 9])
+    assert all(i not in house[9] for i in [2, 9])
 
 
-@pytest.mark.skip("Not Implemented")
 @pytest.mark.parametrize(
     "get_board_from_file",
     [(3, "hidden_quadruple")],
@@ -171,10 +200,22 @@ def test_hidden_quadruple_2(get_board_from_file: Board) -> None:
 )
 def test_hidden_quadruple_3(get_board_from_file: Board) -> None:
     board: Board = get_board_from_file
-    board.show()
+
+    board.check_locked_candidate()
+
+    house = board.houses[5]
+    assert all(i in house[4] for i in [2, 4, 7])
+    assert all(i in house[6] for i in [1, 2, 4])
+    assert 1 in house[9]
+
+    res = board.check_hidden_quadruple()
+    assert res is True
+
+    assert all(i not in house[4] for i in [2, 4, 7])
+    assert all(i not in house[6] for i in [1, 2, 4])
+    assert 1 not in house[9]
 
 
-@pytest.mark.skip("Not Implemented")
 @pytest.mark.parametrize(
     "get_board_from_file",
     [(4, "hidden_quadruple")],
@@ -182,10 +223,24 @@ def test_hidden_quadruple_3(get_board_from_file: Board) -> None:
 )
 def test_hidden_quadruple_4(get_board_from_file: Board) -> None:
     board: Board = get_board_from_file
+
+    house = board.houses[3]
+    assert all(i in house[5] for i in [1, 5, 9])
+    assert all(i in house[6] for i in [1])
+    assert all(i in house[8] for i in [1, 5, 9])
+    assert all(i in house[9] for i in [1])
+
+    res = board.check_hidden_quadruple()
+    assert res is True
+
+    assert all(i not in house[5] for i in [1, 5, 9])
+    assert all(i not in house[6] for i in [1])
+    assert all(i not in house[8] for i in [1, 5, 9])
+    assert all(i not in house[9] for i in [1])
+
     board.show()
 
 
-@pytest.mark.skip("Not Implemented")
 @pytest.mark.parametrize(
     "get_board_from_file",
     [(5, "hidden_quadruple")],
@@ -193,4 +248,20 @@ def test_hidden_quadruple_4(get_board_from_file: Board) -> None:
 )
 def test_hidden_quadruple_5(get_board_from_file: Board) -> None:
     board: Board = get_board_from_file
-    board.show()
+
+    board.check_pointing_tuple()
+    board.check_hidden_triple()
+
+    house = board.houses[3]
+    assert all(i in house[1] for i in [7])
+    assert all(i in house[2] for i in [2, 7])
+    assert all(i in house[3] for i in [2])
+    assert all(i in house[7] for i in [6, 7])
+
+    res = board.check_hidden_quadruple()
+    assert res is True
+
+    assert all(i not in house[1] for i in [7])
+    assert all(i not in house[2] for i in [2, 7])
+    assert all(i not in house[3] for i in [2])
+    assert all(i not in house[7] for i in [6, 7])

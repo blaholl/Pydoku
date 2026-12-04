@@ -2,6 +2,7 @@ from .doubles import HiddenDouble as HiddenDouble
 from .doubles import NakedDouble as NakedDouble
 from .quadruples import HiddenQuadruple as HiddenQuadruple
 from .quadruples import NakedQuadruple as NakedQuadruple
+from .rectangles import AvoidableRectangle as AvoidableRectangle
 from .singles import HiddenSingle as HiddenSingle
 from .singles import NakedSingle as NakedSingle
 from .triples import HiddenTriple as HiddenTriple
@@ -13,6 +14,7 @@ from .wings import XYZWing as XYZWing
 from .wings import YWing as YWing
 
 __all__ = [
+    "AvoidableRectangle",
     "HiddenDouble",
     "HiddenQuadruple",
     "HiddenSingle",

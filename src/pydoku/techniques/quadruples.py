@@ -15,6 +15,16 @@ if TYPE_CHECKING:
 
 
 class NakedQuadruple(Technique):
+    """Iterates over a :class:`Container` to discover a naked quadruple.
+
+    Args:
+        container (Container): :class:`Container` with > 6 open :class:`Cell`.
+
+    Yields:
+        Excluded: Candidates to exclude and the :class:`Cell` set from which to exclude them.
+        NoOp: No operation.
+    """
+
     def __init__(self, container: Container) -> None:
         super().__init__(container)
         self.container = container
@@ -39,9 +49,7 @@ class NakedQuadruple(Technique):
                 continue
 
             to_exclude: set[int] = set(mi.flatten(c.can for c in candidate_cells))
-            exclusion_cells = [
-                cell for cell in self.container.open if cell not in candidate_cells
-            ]
+            exclusion_cells = [cell for cell in self.container.open if cell not in candidate_cells]
 
             yield Excluded(exclusion_cells, to_exclude)
 
@@ -49,14 +57,33 @@ class NakedQuadruple(Technique):
 
 
 class HiddenQuadruple(Technique):
-    def __init__(self, containers: list[Container]) -> None:
-        super().__init__(containers)
-        self.containers = containers
+    def __init__(self, container: Container) -> None:
+        super().__init__(container)
+        self.container = container
 
     def __call__(self) -> Generator[Result]:
-        for container in self.containers:
-            counts: dict[int, int] = {
-                k: v for k, v in container.get_counts() if v in [2, 3, 4]
-            }
+        candidates: list[int] = []
+        counts = self.container.get_counts()
 
-            print(counts)
+        for k, v in counts.items():
+            if v not in [2, 3, 4]:
+                continue
+            candidates.append(k)
+
+        if not candidates or len(candidates) < 4:
+            return NoOp()
+
+        for combi in it.combinations(candidates, 4):
+            candidate_cells: list[Cell] = []
+            for cell in self.container.open:
+                if not Policy.is_intersect_and_subset(combi, cell):
+                    continue
+
+                candidate_cells.append(cell)
+
+            if len(candidate_cells) != 4:
+                continue
+
+            to_exclude: set[int] = set(mi.flatten(set(c.can) - set(combi) for c in candidate_cells))
+
+            yield Excluded(candidate_cells, to_exclude)

@@ -5,6 +5,8 @@
 === Added
 * Added `XYZ-Wing` technique and test puzzles.
 * Added `NakedQuadruple` technique and test puzzles.
+* Added `HiddenQuadruple` technique.
+* Added `AvoidableRectangle` technique.
 
 === Updated
 * Updated `solver` with new techniques.
