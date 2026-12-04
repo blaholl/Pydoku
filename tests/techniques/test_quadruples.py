@@ -15,8 +15,6 @@ def get_board_from_file(request: pytest.FixtureRequest) -> Board:
     return board
 
 
-@pytest.skip("Not Implemented", allow_module_level=True)
-@pytest.mark.skip("Not Implemented")
 @pytest.mark.parametrize(
     "get_board_from_file",
     [(1, "naked_quadruple")],

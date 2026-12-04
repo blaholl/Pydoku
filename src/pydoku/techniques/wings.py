@@ -111,8 +111,41 @@ class YWing(Technique):
 
 
 class XYZWing(Technique):
-    def __init__(self, bivals: list[Cell]) -> None:
-        super().__init__(bivals)
-        self.bivals = bivals
+    def __init__(self, trivals: list[Cell]) -> None:
+        super().__init__(trivals)
+        self.trivals = trivals
 
-    def __call__(self) -> Generator[Result]: ...
+    def __call__(self) -> Generator[Result]:
+        for pivot in self.trivals:
+            house: list[Cell] = pivot.sightline.house.open
+            if len(house) < 4:
+                continue
+
+            house_bivals: list[Cell] = [
+                c for c in house if c.bival and set(c.can) < set(pivot.can)
+            ]
+
+            outer: list[Cell] = mi.flatten(
+                [pivot.sightline.row.open, pivot.sightline.col.open]
+            )
+            outer_bivals: list[Cell] = [
+                c
+                for c in outer
+                if c.bival and set(c.can) < set(pivot.can) and c.house != pivot.house
+            ]
+
+            for pin1, pin2 in it.product(house_bivals, outer_bivals):
+                if any([pivot in [pin1, pin2], pin1.sees(pin2), pin1 == pin2]):
+                    continue
+
+                exclusion_candidate: int = next(iter(set(pin1.can) & set(pin2.can)))
+
+                intersection: set[Cell] = {
+                    c
+                    for c in house
+                    if all([c.sees(pin1), c.sees(pin2), exclusion_candidate in c])
+                }
+
+                yield Excluded(cells=intersection, to_exclude=[exclusion_candidate])
+
+        yield NoOp()

@@ -72,8 +72,6 @@ def test_x_wing_2(get_board_from_file: Board) -> None:
     col_1 = board.columns[5]
     col_2 = board.columns[8]
 
-    board.show()
-
     assert all(4 in col_1[i] for i in [6, 8])
     assert all(4 in col_2[i] for i in [6, 8])
 
@@ -98,7 +96,6 @@ def test_x_wing_3(get_board_from_file: Board) -> None:
         [(4 in row_1[i] for i in [5, 6, 7, 9]), (4 in row_2[i] for i in [5, 6, 7, 9])]
     )
     res = board.check_x_wing()
-    board.show()
     assert res is True
 
     assert all([(4 in col_1[i] for i in [1, 6]), (4 in col_2[i] for i in [1, 6])])
@@ -284,7 +281,6 @@ def test_y_wing_5(get_board_from_file: Board) -> None:
     assert 3 not in board.houses[7][2]
 
 
-@pytest.mark.skip("Not Implemented")
 @pytest.mark.parametrize(
     "get_board_from_file",
     [(1, "xyz_wing")],
@@ -293,10 +289,21 @@ def test_y_wing_5(get_board_from_file: Board) -> None:
 def test_xyz_wing_1(get_board_from_file: Board) -> None:
     board: Board = get_board_from_file
 
+    board.houses[6][5].pop(1)
+    board.houses[4][4].pop(8)
+
+    assert 1 in board.houses[6][6]
+    assert 7 in board.houses[6][5]
+
+    res = board.check_xyz_wing()
+    assert res is True
+
+    assert 1 not in board.houses[6][6]
+    assert 7 not in board.houses[6][5]
+
     board.show()
 
 
-@pytest.mark.skip("Not Implemented")
 @pytest.mark.parametrize(
     "get_board_from_file",
     [(2, "xyz_wing")],
@@ -305,10 +312,14 @@ def test_xyz_wing_1(get_board_from_file: Board) -> None:
 def test_xyz_wing_2(get_board_from_file: Board) -> None:
     board: Board = get_board_from_file
 
-    board.show()
+    assert 7 in board.houses[2][8]
+
+    res = board.check_xyz_wing()
+    assert res is True
+
+    assert 7 not in board.houses[2][8]
 
 
-@pytest.mark.skip("Not Implemented")
 @pytest.mark.parametrize(
     "get_board_from_file",
     [(3, "xyz_wing")],
@@ -317,10 +328,14 @@ def test_xyz_wing_2(get_board_from_file: Board) -> None:
 def test_xyz_wing_3(get_board_from_file: Board) -> None:
     board: Board = get_board_from_file
 
-    board.show()
+    assert 8 in board.houses[8][1]
+
+    res = board.check_xyz_wing()
+    assert res is True
+
+    assert 8 not in board.houses[8][1]
 
 
-@pytest.mark.skip("Not Implemented")
 @pytest.mark.parametrize(
     "get_board_from_file",
     [(4, "xyz_wing")],
@@ -329,10 +344,18 @@ def test_xyz_wing_3(get_board_from_file: Board) -> None:
 def test_xyz_wing_4(get_board_from_file: Board) -> None:
     board: Board = get_board_from_file
 
-    board.show()
+    row = board.rows[9]
+    row[5].pop(1)
+    row[7].pop(1)
+
+    assert 3 in board.houses[8][9]
+
+    res = board.check_xyz_wing()
+    assert res is True
+
+    assert 3 not in board.houses[8][9]
 
 
-@pytest.mark.skip("Not Implemented")
 @pytest.mark.parametrize(
     "get_board_from_file",
     [(5, "xyz_wing")],
@@ -341,4 +364,14 @@ def test_xyz_wing_4(get_board_from_file: Board) -> None:
 def test_xyz_wing_5(get_board_from_file: Board) -> None:
     board: Board = get_board_from_file
 
-    board.show()
+    house = board.houses[4]
+    house[6].pop(8)
+    house[6].pop(9)
+    house[9].pop(8)
+
+    assert 2 in house[9]
+
+    res = board.check_xyz_wing()
+    assert res is True
+
+    assert 2 not in house[9]

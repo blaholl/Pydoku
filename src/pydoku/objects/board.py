@@ -549,18 +549,40 @@ class Board:
 
         return result
 
+    @cleanup
     def check_xyz_wing(self) -> bool:
         result = False
 
-        for xyzw in XYZWing(c for c in self.index if len(c) == 3):
+        for xyzw in XYZWing(
+            c for c in self.index.values() if len(c) == 3 and not c.solved
+        ):
             self.evaluate_result(xyzw)
             if not isinstance(xyzw, NoOp):
                 xyzw: Excluded
                 set_log(
                     msg=f"Excluded {set_excluded(xyzw.to_exclude)} from:{set_cells(xyzw.cells)}",
                     level=logging.DEBUG,
-                    fn="check_y_wing",
+                    fn="check_xyz_wing",
                 )
                 result = True
+
+        return result
+
+    def check_naked_quadruple(self) -> bool:
+        result: bool = False
+
+        for container in self.open:
+            if len(container.open) <= 7:
+                continue
+            for nq in HiddenTriple(container):
+                self.evaluate_result(nq)
+                if not isinstance(nq, NoOp):
+                    nq: Excluded
+                    set_log(
+                        msg=f"Excluded {set_excluded(nq.to_exclude)} from:{set_cells(nq.cells)}",
+                        level=logging.DEBUG,
+                        fn="check_naked_quadruple",
+                    )
+                    result = True
 
         return result

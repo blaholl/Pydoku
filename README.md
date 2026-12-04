@@ -64,7 +64,7 @@ Current results:
 
 ## Implemented Techniques
 
-| 11 / 45 (24.44%) |
+| 12 / 45 (26.67%) |
 |-|
 
 <details>
@@ -81,6 +81,7 @@ Current results:
 * Hidden Triple
 * X-Wing
 * Y-Wing
+* XYZ-Wing
 </details>
 
 ## TODO
@@ -92,7 +93,7 @@ Current results:
   * [ ] Add tests for `Add` command
   * [ ] Add `All` command
 * [ ] Add option to Board techniques to process individual containers and full sightlines
-* [ ] Add remaining Impossible 1 puzzles
+* [ ] Add remaining Impossible 1 puzzles (starting at 131)
 * [ ] Add Impossible 2 puzzles
 
 ### Techniques
@@ -100,10 +101,9 @@ Current results:
 <details>
 <summary>View</summary>
 
-* [ ] Define Pro techniques (3)
+* [ ] Define Pro techniques (2)
   * [ ] Naked Quadruple
   * [ ] Avoidable Rectangle
-  * [ ] XYZ Wing
 * [ ] Define Impossible 1 (Core) techniques (13)
   * [ ] Hidden Quadruple
   * [ ] Unique Rectangle
