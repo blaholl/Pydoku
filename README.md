@@ -96,16 +96,16 @@ Current results:
   * [x] Naked Pair
   * [x] Locked Candidate
   * [x] Pointing Tuple
-* [x] Expert techniques (3)
+* [x] Expert (3)
   * [x] Hidden Pair
   * [x] Naked Triple
   * [x] X-Wing
-* [x] Pro techniques (4)
+* [x] Pro (4)
   * [x] Hidden Triple
   * [x] Naked Quadruple
   * [x] Y-Wing
   * [x] Avoidable Rectangle
-* [ ] Define Impossible 1 (Core) techniques (14)
+* [ ] Impossible 1 (Core) (14)
   * [x] XYZ-Wing
   * [x] Hidden Quadruple
   * [ ] Unique Rectangle
@@ -121,7 +121,7 @@ Current results:
   * [ ] Hidden Rectangle
   * [ ] Swordfish
   * [ ] Jellyfish
-* [ ] Define Impossible 2 (Extended) techniques (7)
+* [ ]  Impossible 2 (Extended) (7)
   * [ ] Skyscraper
   * [ ] 2-String Kite
   * [ ] Empty Rectangle
@@ -129,7 +129,7 @@ Current results:
   * [ ] Finned X-Wing
   * [ ] Finned Swordfish
   * [ ] Finned Jellyfish
-* [ ] Other techniques (10)
+* [ ] Other (10)
   * [ ] Crane
   * [ ] 3D-Medusa
   * [ ] XY-Chain

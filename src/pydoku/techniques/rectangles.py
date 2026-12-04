@@ -1,11 +1,11 @@
 import itertools as it
-from collections.abc import Generator
+from collections.abc import Generator, Iterable
 from functools import cache
 from typing import TYPE_CHECKING
 
 import more_itertools as mi
 
-from ..objects.containers import Chute, Rank
+from ..objects.containers import Chute, Column, Rank, Row
 from ..utils.policies import Policy
 from ..utils.result import Excluded, NoOp, Result
 from .technique import Technique
@@ -28,65 +28,53 @@ class AvoidableRectangle(Technique):
         for c1, c2 in self.chutes:
             if c1 == c2:
                 continue
-            c1_solved: list[Cell] = []
-            c2_solved: list[Cell] = []
-            for col in c1:
-                c1_solved.extend(c for c in col if c.solved and not c.initial)
-            for col in c2:
-                c2_solved.extend(c for c in col if c.solved and not c.initial)
 
-            if isinstance(c1, Rank):
-                self.ranks = True
+            self.ranks = isinstance(c1, Rank)
 
-            c1_pairs = list(
-                mi.filter_map(
-                    lambda x: x if Policy.is_solved_pair(*x, self.ranks) else None,
-                    it.product(c1_solved, repeat=2),
-                )
+            c1_solved: Iterable[Cell] = it.chain.from_iterable(
+                (c for c in con if c.solved and not c.initial) for con in c1
             )
-            c2_pairs = list(
-                mi.filter_map(
-                    lambda x: x if Policy.is_solved_pair(*x, self.ranks) else None,
-                    it.product(c2_solved, repeat=2),
-                )
+            c2_solved: Iterable[Cell] = it.chain.from_iterable(
+                (c for c in con if c.solved and not c.initial) for con in c2
             )
 
-            for p1, p2 in it.chain.from_iterable([c1_pairs, c2_pairs]):
-                r: int = 0
-                target: list[Cell] = []
-                if self.ranks:
-                    sl1 = [c for c in p1.sightline.col if all([c.solved, p2.solution == c.solution, not c.initial])]
-                    if sl1 and len(sl1) == 1:
-                        t = sl1[0]
-                        r = t.idx - p1.idx
-                        if r:
-                            target = [c for c in p2.sightline.col.open if c.idx == p2.idx + r and p1.solution in c]
+            pairs: Iterable[tuple[Cell]] = (
+                mi.filter_map(
+                    lambda x: x if Policy.is_solved_pair(*x, self.ranks) else None,
+                    it.product(s, repeat=2),
+                )
+                for s in (c1_solved, c2_solved)
+            )
 
-                    sl2 = [c for c in p2.sightline.col if all([c.solved, p1.solution == c.solution, not c.initial])]
-                    if sl2 and len(sl2) == 1:
-                        t = sl2[0]
-                        r = t.idx - p2.idx
-                        if r:
-                            target = [c for c in p1.sightline.col.open if c.idx == p1.idx + r and p2.solution in c]
-                    if r == 0 or len(target) != 1:
-                        continue
-                else:
-                    sl1 = [c for c in p1.sightline.row if all([c.solved, p2.solution == c.solution, not c.initial])]
-                    if sl1 and len(sl1) == 1:
-                        t = sl1[0]
-                        r = t.idx - p1.idx
-                        if r:
-                            target = [c for c in p2.sightline.row.open if c.idx == p2.idx + r and p1.solution in c]
+            for p1, p2 in it.chain.from_iterable(pairs):
+                yield from self.set_av(p1, p2)
+                yield from self.set_av(p2, p1)
 
-                    sl2 = [c for c in p2.sightline.row if all([c.solved, p1.solution == c.solution, not c.initial])]
-                    if sl2 and len(sl2) == 1:
-                        t = sl2[0]
-                        r = t.idx - p2.idx
-                        if r:
-                            target = [c for c in p1.sightline.row.open if c.idx == p1.idx + r and p2.solution in c]
-                    if r == 0 or len(target) != 1:
-                        continue
+    def set_av(self, p1: Cell, p2: Cell) -> Generator[Excluded, None, NoOp]:
+        r: int = 0
+        orient: str = "col" if self.ranks else "row"
 
-                yield Excluded(target, [p1.solution, p2.solution])
+        if sl := [c for c in self.get_sl(p1, orient) if all([c.solved, p2.solution == c.solution, not c.initial])]:
+            if len(sl) != 1:
+                return NoOp()
 
-            yield NoOp()
+            r = mi.only(sl).idx - p1.idx
+
+        if r == 0:
+            return NoOp()
+
+        target: list[Cell] = [c for c in self.get_sl(p2, orient, True) if c.idx == p2.idx + r and p1.solution in c]
+
+        if len(target) != 1:
+            return NoOp()
+
+        yield Excluded(target, [p1.solution, p2.solution])
+
+    def get_sl(self, cell: Cell, orientation: str, open_cells: bool = False) -> list[Cell]:
+        match orientation:
+            case "row":
+                sl: Row = cell.sightline.row
+            case "col":
+                sl: Column = cell.sightline.col
+
+        return sl.open if open_cells else sl
