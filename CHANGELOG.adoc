@@ -6,6 +6,10 @@
 * Added `XYZ-Wing` technique and test puzzles.
 * Added `NakedQuadruple` technique and test puzzles.
 
+=== Updated
+* Updated `solver` with new techniques.
+* Updated README.
+
 == 0.1.0 (2026-12-03)
 
 === Added

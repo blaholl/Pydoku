@@ -64,7 +64,7 @@ Current results:
 
 ## Implemented Techniques
 
-| 12 / 45 (26.67%) |
+| 13 / 44 (29.55%) |
 |-|
 
 <details>
@@ -82,16 +82,23 @@ Current results:
 * X-Wing
 * Y-Wing
 * XYZ-Wing
+* Naked Quadruple
 </details>
 
 ## TODO
 ### Application
-* [ ] Build remainder of techniques
+* [ ] Documentation
+  * [ ] Add docstrings
+  * [ ] Add module-level docs
+  * [ ] Add sphinx pages
 * [ ] Logging
   * [ ] Add logging to already-built commands
 * [ ] CLI Options
   * [ ] Add tests for `Add` command
   * [ ] Add `All` command
+
+### Gameplay
+* [ ] Build remainder of techniques
 * [ ] Add option to Board techniques to process individual containers and full sightlines
 * [ ] Add remaining Impossible 1 puzzles (starting at 131)
 * [ ] Add Impossible 2 puzzles
@@ -101,8 +108,7 @@ Current results:
 <details>
 <summary>View</summary>
 
-* [ ] Define Pro techniques (2)
-  * [ ] Naked Quadruple
+* [ ] Define Pro techniques (1)
   * [ ] Avoidable Rectangle
 * [ ] Define Impossible 1 (Core) techniques (13)
   * [ ] Hidden Quadruple

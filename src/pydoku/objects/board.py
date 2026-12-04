@@ -572,9 +572,9 @@ class Board:
         result: bool = False
 
         for container in self.open:
-            if len(container.open) <= 7:
+            if len(container.open) <= 6:
                 continue
-            for nq in HiddenTriple(container):
+            for nq in NakedQuadruple(container):
                 self.evaluate_result(nq)
                 if not isinstance(nq, NoOp):
                     nq: Excluded

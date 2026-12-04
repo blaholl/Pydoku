@@ -140,4 +140,16 @@ class Solver:
             else:
                 pass
 
+        if self.board.check_xyz_wing():
+            if self.cleanup():
+                return True
+            else:
+                pass
+
+        if self.board.check_naked_quadruple():
+            if self.cleanup():
+                return True
+            else:
+                pass
+
         return False

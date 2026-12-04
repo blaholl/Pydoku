@@ -32,6 +32,12 @@ class Policy:
         )
 
     @staticmethod
+    def is_quad_candidate(cell: Cell, quad: list[int]) -> bool:
+        return len(set(cell.can) | set(quad)) in [2, 3, 4] and set(quad) >= set(
+            cell.can
+        )
+
+    @staticmethod
     def is_intersect_and_subset(combi: list[int], cell: Cell) -> bool:
         intersect = set(combi) & set(cell.can)
         return all(
@@ -72,9 +78,6 @@ class Policy:
             [
                 mi.all_equal(con_1),
                 mi.all_equal(con_2),
-                # mi.all_unique(
-                #     [l_cell_1.house, l_cell_2.house, r_cell_1.house, r_cell_2.house]
-                # ),
             ]
         )
 
