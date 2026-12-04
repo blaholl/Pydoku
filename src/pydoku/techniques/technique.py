@@ -7,13 +7,16 @@ if TYPE_CHECKING:
 
 
 class Technique(ABC):
-    """Protocol class for defining callable techniques.
+    """Abstract base class for defining techniques as iterable callables.
 
-    Attributes:
-        __init__(): Class initializer.
-        __call__(): @abstractmethod to allow callable functionality.
-        __iter__(): Allows :func:`__call__()` to act as a generator.
-        __next__(): Standard iterator implementation.
+    Note:
+        Requires subclasses to implement the :func:`__call__()` method.
+
+    Args:
+        sequence (Iterable): A sequence over which to iterate.
+
+    Yields:
+        Result: A :class:`Result` object depending on how the technique is defined.
     """
 
     def __init__(self, sequence: Iterable) -> None:

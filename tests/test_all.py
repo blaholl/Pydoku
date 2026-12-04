@@ -7,13 +7,6 @@ from pydoku.objects import Board
 from pydoku.solver import Solver
 from pydoku.utils.logger import logger
 
-"""
-Beginner - 100/100 Passed
-Advanced - 100/100 Passed
-Expert   - 100/100 Passed
-Pro      - 100/100 Passed
-"""
-
 logger.setLevel("ERROR")
 
 
@@ -28,7 +21,7 @@ def get_boards_from_file(request: pytest.FixtureRequest) -> Generator[Board]:
     yield board
 
 
-@pytest.mark.skip("not yet implemented")
+# @pytest.mark.skip("not yet implemented")
 @pytest.mark.parametrize(
     "get_boards_from_file",
     [(i, "beginner") for i in range(1, 101)],
@@ -43,10 +36,8 @@ def test_beginner_puzzles(get_boards_from_file: Board) -> None:
     assert board.verify() is True
 
 
-@pytest.mark.skip("not yet implemented")
-@pytest.mark.parametrize(
-    "get_boards_from_file", [(i, "advanced") for i in range(1, 101)], indirect=True
-)
+# @pytest.mark.skip("not yet implemented")
+@pytest.mark.parametrize("get_boards_from_file", [(i, "advanced") for i in range(1, 101)], indirect=True)
 def test_advanced_puzzles(get_boards_from_file: Board) -> None:
     board = get_boards_from_file
 
@@ -56,10 +47,8 @@ def test_advanced_puzzles(get_boards_from_file: Board) -> None:
     assert board.verify() is True
 
 
-@pytest.mark.skip("not yet implemented")
-@pytest.mark.parametrize(
-    "get_boards_from_file", [(i, "expert") for i in range(1, 101)], indirect=True
-)
+# @pytest.mark.skip("not yet implemented")
+@pytest.mark.parametrize("get_boards_from_file", [(i, "expert") for i in range(1, 101)], indirect=True)
 def test_expert_puzzles(get_boards_from_file: Board) -> None:
     board = get_boards_from_file
 
@@ -69,10 +58,8 @@ def test_expert_puzzles(get_boards_from_file: Board) -> None:
     assert board.verify() is True
 
 
-@pytest.mark.skip("not yet implemented")
-@pytest.mark.parametrize(
-    "get_boards_from_file", [(i, "pro") for i in range(1, 101)], indirect=True
-)
+# @pytest.mark.skip("not yet implemented")
+@pytest.mark.parametrize("get_boards_from_file", [(i, "pro") for i in range(1, 101)], indirect=True)
 def test_pro_puzzles(get_boards_from_file: Board) -> None:
     board = get_boards_from_file
 
@@ -83,9 +70,7 @@ def test_pro_puzzles(get_boards_from_file: Board) -> None:
 
 
 @pytest.mark.skip("not yet implemented")
-@pytest.mark.parametrize(
-    "get_boards_from_file", [(i, "impossible") for i in range(1, 31)], indirect=True
-)
+@pytest.mark.parametrize("get_boards_from_file", [(i, "impossible") for i in range(1, 31)], indirect=True)
 def test_impossible_puzzles(get_boards_from_file: Board) -> None:
     board = get_boards_from_file
 
@@ -96,9 +81,7 @@ def test_impossible_puzzles(get_boards_from_file: Board) -> None:
 
 
 @pytest.mark.skip("not yet implemented - NO TEST CASES")
-@pytest.mark.parametrize(
-    "get_boards_from_file", [(i, "extended") for i in range(1, 101)], indirect=True
-)
+# @pytest.mark.parametrize("get_boards_from_file", [(i, "extended") for i in range(1, 101)], indirect=True)
 def test_extended_puzzles(get_boards_from_file: Board) -> None:
     board = get_boards_from_file
 

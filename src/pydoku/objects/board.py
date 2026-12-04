@@ -40,9 +40,7 @@ type Containers = Rows | Columns | Houses
 class Board:
     def __init__(self) -> None:
         self.populated: bool = False
-        self.cells: list[Cell] = [
-            Cell(idx=i, coords=c) for i, c in enumerate(construct_cells(), 1)
-        ]
+        self.cells: list[Cell] = [Cell(idx=i, coords=c) for i, c in enumerate(construct_cells(), 1)]
 
         assert len(self.cells) == 81
 
@@ -52,9 +50,7 @@ class Board:
 
         self.rows: Rows = Rows(
             Row(idx=i, cells=list(cells))
-            for i, cells in enumerate(
-                it.batched(sorted(self.cells, key=lambda x: x.row), 9), 1
-            )
+            for i, cells in enumerate(it.batched(sorted(self.cells, key=lambda x: x.row), 9), 1)
         )
         assert len(self.rows) == 9
 
@@ -93,13 +89,9 @@ class Board:
             )
         )
 
-        self.containers: list[Container] = list(
-            mi.flatten([self.rows, self.columns, self.houses])
-        )
+        self.containers: list[Container] = list(mi.flatten([self.rows, self.columns, self.houses]))
 
-        self._open: Iterable[Container] = (
-            self.rows.open + self.columns.open + self.houses.open
-        )
+        self._open: Iterable[Container] = self.rows.open + self.columns.open + self.houses.open
 
         self._stats: Stats = self._gather_stats()
 
@@ -121,9 +113,7 @@ class Board:
 
     @property
     def bivals(self) -> list[Cell]:
-        return sorted(
-            self._get_all_bival_cells(), key=lambda c: (c.row, c.col, c.house)
-        )
+        return sorted(self._get_all_bival_cells(), key=lambda c: (c.row, c.col, c.house))
 
     @property
     def stats(self) -> Stats:
@@ -214,9 +204,7 @@ class Board:
             if cell.solved:
                 continue
             known: set[int] = {
-                c.solution
-                for c in mi.flatten([sl.row.cells, sl.col.cells, sl.house.cells])
-                if c.solution is not None
+                c.solution for c in mi.flatten([sl.row.cells, sl.col.cells, sl.house.cells]) if c.solution is not None
             }
 
             cell.exc = known
@@ -270,7 +258,6 @@ class Board:
             level=logging.DEBUG,
             fn="evaluate_result",
         )
-        # result.cell.sightline.propagate(result.cell.solution)
         if result.cell.sightline.propagate(result.cell.solution):
             self.check_hidden_single(
                 self.rows[result.cell.row].open
@@ -294,9 +281,7 @@ class Board:
             cell.pop(num)
 
     def verify(self) -> bool:
-        return all(
-            [(con.solved for con in self.containers), self.phistomefel_ring.compare()]
-        )
+        return all([(con.solved for con in self.containers), self.phistomefel_ring.compare()])
 
     def show(self, verify: bool = True, *, print_verify: bool = False) -> None:
         if print_verify:
@@ -447,11 +432,7 @@ class Board:
 
         houses: list[House] = [house for house in self.houses if not house.solved]
         for house in houses:
-            rows = [
-                self.rows[i]
-                for i in house.row_intersections
-                if not self.rows[i].solved and len(self.rows[i]) >= 3
-            ]
+            rows = [self.rows[i] for i in house.row_intersections if not self.rows[i].solved and len(self.rows[i]) >= 3]
             for pt in PointingTuple(house, rows):
                 pt: Excluded | NoOp
                 self.evaluate_result(pt)
@@ -549,17 +530,78 @@ class Board:
 
         return result
 
+    @cleanup
     def check_xyz_wing(self) -> bool:
         result = False
 
-        for xyzw in XYZWing(c for c in self.index if len(c) == 3):
+        for xyzw in XYZWing(c for c in self.index.values() if len(c) == 3 and not c.solved):
             self.evaluate_result(xyzw)
             if not isinstance(xyzw, NoOp):
                 xyzw: Excluded
                 set_log(
                     msg=f"Excluded {set_excluded(xyzw.to_exclude)} from:{set_cells(xyzw.cells)}",
                     level=logging.DEBUG,
-                    fn="check_y_wing",
+                    fn="check_xyz_wing",
+                )
+                result = True
+
+        return result
+
+    @cleanup
+    def check_naked_quadruple(self) -> bool:
+        result: bool = False
+
+        for container in self.open:
+            if len(container.open) <= 6:
+                continue
+            for nq in NakedQuadruple(container):
+                self.evaluate_result(nq)
+                if not isinstance(nq, NoOp):
+                    nq: Excluded
+                    set_log(
+                        msg=f"Excluded {set_excluded(nq.to_exclude)} from:{set_cells(nq.cells)}",
+                        level=logging.DEBUG,
+                        fn="check_naked_quadruple",
+                    )
+                    result = True
+
+        return result
+
+    @cleanup
+    def check_hidden_quadruple(self) -> bool:
+        result: bool = False
+
+        for container in self.open:
+            if len(container.open) <= 6:
+                continue
+            for hq in HiddenQuadruple(container):
+                self.evaluate_result(hq)
+                if not isinstance(hq, NoOp):
+                    hq: Excluded
+                    set_log(
+                        msg=f"Excluded {set_excluded(hq.to_exclude)} from:{set_cells(hq.cells)}",
+                        level=logging.DEBUG,
+                        fn="check_hidden_quadruple",
+                    )
+                    result = True
+
+        return result
+
+    @cleanup
+    def check_avoidable_rectangle(self) -> bool:
+        result: bool = False
+
+        files: tuple[File] = it.combinations(self.files, r=2)
+        ranks: tuple[Rank] = it.combinations(self.ranks, r=2)
+
+        for ar in AvoidableRectangle(it.chain.from_iterable([files, ranks])):
+            self.evaluate_result(ar)
+            if not isinstance(ar, NoOp):
+                ar: Excluded
+                set_log(
+                    msg=f"Excluded {set_excluded(ar.to_exclude)} from:{set_cells(ar.cells)}",
+                    level=logging.DEBUG,
+                    fn="check_avoidable_rectangle",
                 )
                 result = True
 

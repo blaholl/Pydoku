@@ -134,6 +134,15 @@ class Container[T](UserList):
         return f"{self.__class__.__name__}({', '.join(repr(c) for c in self.data)})"
 
     def __getitem__(self, i: int) -> Cell:
+        """Converts the iterable container from 0-indexed to 1-indexed in order to more closely align
+        with how the game functions.
+
+        Args:
+            i (int): The index to retrieve.
+
+        Returns:
+            Cell: The :class:`Cell` to return.
+        """
         if i > 0:
             return self.data[i - 1]
         else:
@@ -152,6 +161,11 @@ class Container[T](UserList):
         )
 
     def _check_open_cells(self) -> list[Cell]:
+        """_summary_
+
+        Returns:
+            list[Cell]: _description_
+        """
         self._known = [cell.solution for cell in self.closed]
         self._unknown = sorted(set(range(1, 10)) - set(self.known))
 
