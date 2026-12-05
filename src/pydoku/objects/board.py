@@ -606,3 +606,31 @@ class Board:
                 result = True
 
         return result
+
+    def check_unique_rectangle(self) -> bool:
+        result: bool = False
+        self._get_all_bival_cells()
+
+        files: tuple[File] = it.combinations(self.files, r=2)
+        ranks: tuple[Rank] = it.combinations(self.ranks, r=2)
+
+        for ur in UniqueRectangle(it.chain.from_iterable([files, ranks])):
+            self.evaluate_result(ur)
+            if not isinstance(ur, (NoOp, Solved)):
+                ur: Excluded
+                set_log(
+                    msg=f"Excluded {set_excluded(ur.to_exclude)} from:{set_cells(ur.cells)}",
+                    level=logging.DEBUG,
+                    fn="check_unique_rectangle",
+                )
+                result = True
+            elif not isinstance(ur, (NoOp, Excluded)):
+                ur: Solved
+                set_log(
+                    msg=f"Set {ur.cell.solution} in:{set_cells([ur.cell])}",
+                    level=logging.DEBUG,
+                    fn="check_unique_rectangle",
+                )
+                result = True
+
+        return result

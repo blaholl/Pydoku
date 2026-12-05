@@ -80,3 +80,9 @@ class Policy:
         if row:
             return all([p1.idx != p2.idx, p1.house == p2.house, p1.shares_row(p2)])
         return all([p1.idx != p2.idx, p1.house == p2.house, p1.shares_col(p2)])
+
+    @staticmethod
+    def is_double(p1: Cell, p2: Cell, row: bool = False) -> bool:
+        if row:
+            return all([p1 == p2, p1.shares_house(p2), p1.shares_row(p2)])
+        return all([p1 == p2, p1.shares_house(p2), p1.shares_col(p2)])

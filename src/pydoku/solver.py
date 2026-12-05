@@ -156,4 +156,10 @@ class Solver:
             else:
                 pass
 
+        if self.board.check_unique_rectangle():
+            if self.cleanup():
+                return True
+            else:
+                pass
+
         return False

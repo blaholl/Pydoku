@@ -9,6 +9,7 @@ from .triples import HiddenTriple as HiddenTriple
 from .triples import NakedTriple as NakedTriple
 from .tuples import LockedCandidate as LockedCandidate
 from .tuples import PointingTuple as PointingTuple
+from .unique_rectangles import UniqueRectangle as UniqueRectangle
 from .wings import XWing as XWing
 from .wings import XYZWing as XYZWing
 from .wings import YWing as YWing
@@ -25,6 +26,7 @@ __all__ = [
     "NakedSingle",
     "NakedTriple",
     "PointingTuple",
+    "UniqueRectangle",
     "XWing",
     "XYZWing",
     "YWing",
