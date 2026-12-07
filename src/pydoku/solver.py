@@ -22,11 +22,24 @@ class Solver:
 
         return cls(board)
 
+    @classmethod
+    def run_all(cls, puzzle: list[list[int]]) -> Board:
+        from .objects import Board
+
+        board: Board = Board(puzzle=puzzle)
+        board.populate()
+
+        return cls(board)
+
     def cleanup(self) -> bool:
         if self.board.check_naked_single():
+            if v := self.board.verify():
+                return v
             self.cleanup()
 
         if self.board.check_hidden_single():
+            if v := self.board.verify():
+                return v
             self.cleanup()
 
         return self.board.verify()
@@ -156,7 +169,17 @@ class Solver:
             else:
                 pass
 
+        self.board.check_hidden_double()
+        self.board.check_naked_double()
         if self.board.check_unique_rectangle():
+            self.board.check_hidden_double()
+            self.board.check_naked_double()
+            if self.cleanup():
+                return True
+            else:
+                pass
+
+        if self.board.check_swordfish():
             if self.cleanup():
                 return True
             else:

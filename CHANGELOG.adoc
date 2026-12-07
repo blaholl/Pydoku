@@ -4,10 +4,13 @@
 
 === Added
 * Added `UniqueRectangle-Type1` technique and test puzzles.
+* Added `run_all` CLI command to run multiple puzzles in bulk.
+* Added `Swordfish` technique and test puzzles.
 
 === Updated
 * Updated `solver` with new techniques.
 * Updated README.
+* Updated logger abstractions for less verbosity in common function calls.
 
 == 0.1.1 (2026-12-04)
 

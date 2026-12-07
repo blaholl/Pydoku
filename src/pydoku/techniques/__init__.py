@@ -1,3 +1,9 @@
+"""Sudoku techniques.
+
+Techniques contains all of the logic to execute each Sudoku technique, grouped by general
+technique type.
+"""
+
 from .doubles import HiddenDouble as HiddenDouble
 from .doubles import NakedDouble as NakedDouble
 from .quadruples import HiddenQuadruple as HiddenQuadruple
@@ -5,6 +11,7 @@ from .quadruples import NakedQuadruple as NakedQuadruple
 from .rectangles import AvoidableRectangle as AvoidableRectangle
 from .singles import HiddenSingle as HiddenSingle
 from .singles import NakedSingle as NakedSingle
+from .swordfish import Swordfish as Swordfish
 from .triples import HiddenTriple as HiddenTriple
 from .triples import NakedTriple as NakedTriple
 from .tuples import LockedCandidate as LockedCandidate
@@ -26,6 +33,7 @@ __all__ = [
     "NakedSingle",
     "NakedTriple",
     "PointingTuple",
+    "Swordfish",
     "UniqueRectangle",
     "XWing",
     "XYZWing",

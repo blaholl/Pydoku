@@ -1,7 +1,7 @@
 import itertools as it
 from collections.abc import Generator, Iterable
-from functools import cache
-from typing import TYPE_CHECKING
+from functools import lru_cache
+from typing import TYPE_CHECKING, override
 
 import more_itertools as mi
 
@@ -14,13 +14,15 @@ if TYPE_CHECKING:
     from ..objects import Cell
 
 
-@cache
+@lru_cache
 class AvoidableRectangle(Technique):
+    @override
     def __init__(self, chutes: tuple[Chute]) -> None:
         super().__init__(chutes)
         self.chutes: tuple[Chute] = chutes
         self.ranks: bool = False
 
+    @override
     def __call__(self) -> Generator[Result]:
         c1: Chute
         c2: Chute
@@ -51,6 +53,18 @@ class AvoidableRectangle(Technique):
                 yield from self.set_av(p2, p1)
 
     def set_av(self, p1: Cell, p2: Cell) -> Generator[Excluded, None, NoOp]:
+        """_summary_
+
+        Args:
+            p1 (Cell): _description_
+            p2 (Cell): _description_
+
+        Returns:
+            _type_: _description_
+
+        Yields:
+            Generator[Excluded, None, NoOp]: _description_
+        """
         r: int = 0
         orient: str = "col" if self.ranks else "row"
 
@@ -71,6 +85,16 @@ class AvoidableRectangle(Technique):
         yield Excluded(target, [p1.solution, p2.solution])
 
     def get_sl(self, cell: Cell, orientation: str, open_cells: bool = False) -> list[Cell]:
+        """_summary_
+
+        Args:
+            cell (Cell): _description_
+            orientation (str): _description_
+            open_cells (bool, optional): _description_. Defaults to False.
+
+        Returns:
+            list[Cell]: _description_
+        """
         match orientation:
             case "row":
                 sl: Row = cell.sightline.row

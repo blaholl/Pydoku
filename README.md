@@ -11,6 +11,105 @@ A complex, automated Sudoku puzzle solver that uses programmatic implementations
 ## Goal
 To create a Sudoku solver that relies solely on logic, rather than any sort of probability. The program will seek to implement this logic using an iterative, recursive application of the logic depending on board state.
 
+## Test Status
+Testing is based on running the application against puzzles taken from the `Good Sudoku` app.  In the `Good` section of the app, every tenth puzzle is a more difficult "skull" puzzle that still only uses the techniques appropriate to that puzzle's level.
+
+The goal is to test against 100 games per category and then a further 100 "skull" games in each category.
+
+Current results:
+|  Complete | Level | Solves | Total | % |
+| :---: | --- | ---: | ---: | ---: |
+| <ul><li>- [x] </li></ul> | Beginner | 100 | 100 | 100% |
+| <ul><li>- [x] </li></ul> | Advanced | 100 | 100 | 100% |
+| <ul><li>- [x] </li></ul> | Expert | 100 | 100 | 100% |
+| <ul><li>- [x] </li></ul> | Pro | 100 | 100 | 100% |
+| <ul><li>- [ ] </li></ul> | Impossible 1 (Core) | 16 | 30 | 53.33% |
+| <ul><li>- [ ] </li></ul> | Impossible 2 (Extended) | - | - | - |
+|  | **Total** | **416** | **430** | **96.74%** |
+
+## TODO
+### Application
+* [ ] Documentation
+  * [ ] Add docstrings
+  * [ ] Add module-level docs
+  * [ ] Add sphinx pages
+* [ ] Logging
+  * [ ] Add logging to already-built commands
+* [ ] CLI Options
+  * [ ] Add tests for `Add` command
+  * [x] Add `All` command
+  * [ ] Add tests for `All` command
+  * [ ] Add tests for `Solve` command
+
+### Gameplay
+* [ ] Build remainder of techniques
+* [ ] Add option to Board techniques to process individual containers and full sightlines
+* [ ] Add remaining Impossible 1 puzzles (starting at 131)
+* [ ] Add Impossible 2 puzzles
+* [ ] Abstract technique __call__ methods to iterate over an abstracted function in order to call a returning methods directly.
+* [ ] Add container attribute to `Result` clas.
+
+## Techniques
+
+### Implemented
+
+| 16 / 39 (41.03%) |
+|-|
+
+<details>
+<summary>View all techniques</summary>
+
+* [x] Advanced (5)
+  * [x] Naked Single
+  * [x] Hidden Single
+  * [x] Naked Pair
+  * [x] Locked Candidate
+  * [x] Pointing Tuple
+* [x] Expert (3)
+  * [x] Hidden Pair
+  * [x] Naked Triple
+  * [x] X-Wing
+* [x] Pro (4)
+  * [x] Hidden Triple
+  * [x] Naked Quadruple
+  * [x] Y-Wing
+  * [x] Avoidable Rectangle
+* [ ] Impossible 1 (Core) (10)
+  * [x] XYZ-Wing
+  * [x] Hidden Quadruple
+  * [ ] Unique Rectangle
+      * [x] Type 1
+      * [ ] Type 2a
+      * [ ] Type 2b
+      * [ ] Type 2c
+      * [ ] Type 2d
+      * [ ] Type 3 (Pointing Rectangle)
+      * [ ] Type 4
+      * [ ] Type 5
+  * [ ] Hidden Rectangle
+  * [x] Swordfish
+  * [ ] Jellyfish
+* [ ]  Impossible 2 (Extended) (7)
+  * [ ] Skyscraper
+  * [ ] 2-String Kite
+  * [ ] Empty Rectangle
+  * [ ] Color Chain - Remote Pairs?
+  * [ ] Finned X-Wing
+  * [ ] Finned Swordfish
+  * [ ] Finned Jellyfish
+* [ ] Other (10)
+  * [ ] Crane
+  * [ ] 3D-Medusa
+  * [ ] XY-Chain
+  * [ ] AIC
+  * [ ] W-Wing
+  * [ ] ALS
+  * [ ] X-Cycle
+  * [ ] Bi-Value Universal Grave (BUG+1)
+  * [ ] Sue de Coq
+  * [ ] Turbot Fish
+</details>
+
 ## Usage
 Pydoku uses a JSON-file to store its puzzles as a list-of-lists. The file is organized with the `level` of the puzzle as the top-level key and numbered keys corresponding with puzzle.
 
@@ -46,94 +145,23 @@ Options:
   -h, --help        Show this message and exit.
 ```
 
-## Test Status
-Testing is based on running the application against puzzles taken from the `Good Sudoku` app.  In the `Good` section of the app, every tenth puzzle is a more difficult "skull" puzzle that still only uses the techniques appropriate to that puzzle's level.
+### Run_all
+```python
+Usage: pydoku run_all [OPTIONS] [FILEPATH]
 
-The goal is to test against 100 games per category and then a further 100 "skull" games in each category.
+Positional arguments:
+  [FILEPATH]  Path of the file to import. [Default: puzzles.json]
 
-Current results:
-|  Complete | Level | Solves | Total | % |
-| :---: | --- | ---: | ---: | ---: |
-| <ul><li>- [x] </li></ul> | Beginner | 100 | 100 | 100% |
-| <ul><li>- [x] </li></ul> | Advanced | 100 | 100 | 100% |
-| <ul><li>- [x] </li></ul> | Expert | 100 | 100 | 100% |
-| <ul><li>- [x] </li></ul> | Pro | 100 | 100 | 100% |
-| <ul><li>- [ ] </li></ul> | Impossible 1 (Core) | 15 | 30 | 50% |
-| <ul><li>- [ ] </li></ul> | Impossible 2 (Extended) | - | - | - |
-|  | **Total** | **415** | **430** | **96.51%** |
-
-## TODO
-### Application
-* [ ] Documentation
-  * [ ] Add docstrings
-  * [ ] Add module-level docs
-  * [ ] Add sphinx pages
-* [ ] Logging
-  * [ ] Add logging to already-built commands
-* [ ] CLI Options
-  * [ ] Add tests for `Add` command
-  * [ ] Add `All` command
-
-### Gameplay
-* [ ] Build remainder of techniques
-* [ ] Add option to Board techniques to process individual containers and full sightlines
-* [ ] Add remaining Impossible 1 puzzles (starting at 131)
-* [ ] Add Impossible 2 puzzles
-
-## Techniques
-
-### Implemented
-
-| 15 / 39 (38.46%) |
-|-|
-
-<details>
-<summary>View</summary>
-
-* [x] Advanced (5)
-  * [x] Naked Single
-  * [x] Hidden Single
-  * [x] Naked Pair
-  * [x] Locked Candidate
-  * [x] Pointing Tuple
-* [x] Expert (3)
-  * [x] Hidden Pair
-  * [x] Naked Triple
-  * [x] X-Wing
-* [x] Pro (4)
-  * [x] Hidden Triple
-  * [x] Naked Quadruple
-  * [x] Y-Wing
-  * [x] Avoidable Rectangle
-* [ ] Impossible 1 (Core) (10)
-  * [x] XYZ-Wing
-  * [x] Hidden Quadruple
-  * [ ] Unique Rectangle
-      * [x] Type 1
-      * [ ] Type 2
-      * [ ] Type 3
-      * [ ] Type 4
-      * [ ] Type 5
-  * [ ] Hidden Rectangle
-  * [ ] Swordfish
-  * [ ] Jellyfish
-* [ ]  Impossible 2 (Extended) (7)
-  * [ ] Skyscraper
-  * [ ] 2-String Kite
-  * [ ] Empty Rectangle
-  * [ ] Color Chain - Remote Pairs?
-  * [ ] Finned X-Wing
-  * [ ] Finned Swordfish
-  * [ ] Finned Jellyfish
-* [ ] Other (10)
-  * [ ] Crane
-  * [ ] 3D-Medusa
-  * [ ] XY-Chain
-  * [ ] AIC
-  * [ ] W-Wing
-  * [ ] ALS
-  * [ ] X-Cycle
-  * [ ] Bi-Value Universal Grave (BUG+1)
-  * [ ] Sue de Coq
-  * [ ] Turbot Fish
-</details>
+Options:
+  -l, --level [beginner|advanced|expert|pro|impossible|extended]
+                                  Level of the puzzle to retrieve.
+  -s, --start INTEGER             Puzzle to start from
+  -r, --range INTEGER             Specified range to only run a subset of the
+                                  total number of puzzles.
+  -t, --threads INTEGER           Number of threads to use.
+  --verify                        Flag to display container-level verification
+                                  at end of run.
+  --loglevel [debug|info|warning|error|critical]
+                                  Level of the puzzle to retrieve.
+  -h, --help                      Show this message and exit.
+```

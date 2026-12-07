@@ -1,5 +1,6 @@
 import itertools as it
 from collections.abc import Generator, Iterable
+from enum import StrEnum
 
 # from functools import cache
 from typing import TYPE_CHECKING
@@ -13,6 +14,11 @@ from .technique import Technique
 
 if TYPE_CHECKING:
     from ..objects import Cell
+
+
+class Orient(StrEnum):
+    ROW = "row"
+    COLUMN = "col"
 
 
 class UniqueRectangle(Technique):
@@ -74,7 +80,7 @@ class UniqueRectangle(Technique):
     def type_1(self, p1: Cell, p2: Cell) -> Result:
         t: Cell = None
         super: Cell = None
-        orient: str = "col" if self.ranks else "row"
+        orient: str = Orient.COLUMN if self.ranks else Orient.ROW
 
         if m1 := [c for c in self.get_sl(p1, orient, True) if c == p1 and not (c.shares_house(p1) and c == p2)]:
             t: Cell = mi.only(m1)
@@ -112,16 +118,26 @@ class UniqueRectangle(Technique):
     def type_5(self, p1: Cell, p2: Cell) -> Result:
         return NoOp()
 
-    def get_sl(self, cell: Cell, orientation: str, open_cells: bool = False) -> list[Cell]:
+    def get_sl(self, cell: Cell, orientation: Orient, open_cells: bool = False) -> list[Cell]:
+        """Retrieves the partial :type:`Sightline` of a :type:`Cell` based on the orientation.
+
+        Args:
+            cell (Cell): :type:`Cell` for which to retrieve the partial :type:`Sightline`.
+            orientation (Orient): _description_
+            open_cells (bool, optional): _description_. Defaults to False.
+
+        Returns:
+            list[Cell]: Cells in the specified :type:`Container`.
+        """
         match orientation:
-            case "row":
+            case Orient.ROW:
                 sl: Row = cell.sightline.row
-            case "col":
+            case Orient.COLUMN:
                 sl: Column = cell.sightline.col
 
         return sl.open if open_cells else sl
 
-    def flip(self, orientation: str) -> str:
-        if orientation == "row":
-            return "col"
-        return "row"
+    def flip(self, orientation: Orient) -> str:
+        if orientation == Orient.ROW:
+            return Orient.COLUMN
+        return Orient.ROW

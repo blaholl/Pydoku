@@ -1,3 +1,5 @@
+"""Pydoku entrypoint."""
+
 from .utils.cli import cli
 
 if __name__ == "__main__":
