@@ -6,6 +6,7 @@ technique type.
 
 from .doubles import HiddenDouble as HiddenDouble
 from .doubles import NakedDouble as NakedDouble
+from .jellyfish import Jellyfish as Jellyfish
 from .quadruples import HiddenQuadruple as HiddenQuadruple
 from .quadruples import NakedQuadruple as NakedQuadruple
 from .rectangles import AvoidableRectangle as AvoidableRectangle
@@ -27,6 +28,7 @@ __all__ = [
     "HiddenQuadruple",
     "HiddenSingle",
     "HiddenTriple",
+    "Jellyfish",
     "LockedCandidate",
     "NakedDouble",
     "NakedQuadruple",

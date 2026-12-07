@@ -136,6 +136,12 @@ class Solver:
             else:
                 pass
 
+        if self.board.check_swordfish():
+            if self.cleanup():
+                return True
+            else:
+                pass
+
         return False
 
     def mid_1(self) -> bool:
@@ -179,7 +185,7 @@ class Solver:
             else:
                 pass
 
-        if self.board.check_swordfish():
+        if self.board.check_jellyfish():
             if self.cleanup():
                 return True
             else:

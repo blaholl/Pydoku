@@ -588,29 +588,61 @@ class Board:
     def check_swordfish(self) -> bool:
         result: bool = False
 
-        for sw in Swordfish(
+        for sf in Swordfish(
             (c for c in self.index.values() if not c.solved),
             (c for c, s in self.stats.solutions.items() if s <= 6),
             Orient.ROW,
         ):
-            self.evaluate_result(sw)
-            if not isinstance(sw, NoOp):
+            self.evaluate_result(sf)
+            if not isinstance(sf, NoOp):
                 set_log(
-                    msg=set_result(sw),
+                    msg=set_result(sf),
                     fn="check_swordfish",
                 )
                 result = True
 
-        for sw in Swordfish(
+        for sf in Swordfish(
             (c for c in self.index.values() if not c.solved),
             (c for c, s in self.stats.solutions.items() if s <= 6),
             Orient.COLUMN,
         ):
-            self.evaluate_result(sw)
-            if not isinstance(sw, NoOp):
+            self.evaluate_result(sf)
+            if not isinstance(sf, NoOp):
                 set_log(
-                    msg=set_result(sw),
+                    msg=set_result(sf),
                     fn="check_swordfish",
+                )
+                result = True
+
+        return result
+
+    @cleanup
+    def check_jellyfish(self) -> bool:
+        result: bool = False
+
+        for jf in Jellyfish(
+            (c for c in self.index.values() if not c.solved),
+            (c for c, s in self.stats.solutions.items()),
+            Orient.ROW,
+        ):
+            self.evaluate_result(jf)
+            if not isinstance(jf, NoOp):
+                set_log(
+                    msg=set_result(jf),
+                    fn="check_jellyfish",
+                )
+                result = True
+
+        for jf in Jellyfish(
+            (c for c in self.index.values() if not c.solved),
+            (c for c, s in self.stats.solutions.items()),
+            Orient.COLUMN,
+        ):
+            self.evaluate_result(jf)
+            if not isinstance(jf, NoOp):
+                set_log(
+                    msg=set_result(jf),
+                    fn="check_jellyfish",
                 )
                 result = True
 
