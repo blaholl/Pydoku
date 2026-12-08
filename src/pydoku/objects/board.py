@@ -647,3 +647,81 @@ class Board:
                 result = True
 
         return result
+
+    @cleanup
+    def check_hidden_rectangle_type_1(self) -> bool:
+        result: bool = False
+        self._get_all_bival_cells()
+
+        houses: Iterable[House] = [
+            house for house in self.houses.open if any(v == 2 for v in house.get_counts().values())
+        ]
+
+        for hr in HiddenRectangleType1(houses):
+            self.evaluate_result(hr)
+            if not isinstance(hr, NoOp):
+                set_log(
+                    msg=set_result(hr),
+                    fn="check_unique_rectangle",
+                )
+                result = True
+
+        return result
+
+    @cleanup
+    def check_hidden_rectangle_type_2(self) -> bool:
+        result: bool = False
+        self._get_all_bival_cells()
+
+        houses: Iterable[House] = [
+            house for house in self.houses.open if any(v == 2 for v in house.get_counts().values())
+        ]
+
+        for hr in HiddenRectangleType2(houses):
+            self.evaluate_result(hr)
+            if not isinstance(hr, NoOp):
+                set_log(
+                    msg=set_result(hr),
+                    fn="check_unique_rectangle",
+                )
+                result = True
+
+        return result
+
+    @cleanup
+    def check_hidden_rectangle_type_3(self) -> bool:
+        result: bool = False
+        self._get_all_bival_cells()
+
+        houses: Iterable[House] = [
+            house for house in self.houses.open if any(v == 2 for v in house.get_counts().values())
+        ]
+        for hr in HiddenRectangleType3(houses):
+            self.evaluate_result(hr)
+            if not isinstance(hr, NoOp):
+                set_log(
+                    msg=set_result(hr),
+                    fn="check_unique_rectangle",
+                )
+                result = True
+
+        return result
+
+    # @cleanup
+    def check_hidden_rectangle_type_4(self) -> bool:
+        result: bool = False
+        self._get_all_bival_cells()
+
+        houses: Iterable[House] = [
+            house for house in self.houses.open if any(v == 2 for v in house.get_counts().values())
+        ]
+        for hr in HiddenRectangleType4(houses):
+            self.evaluate_result(hr)
+            if not isinstance(hr, NoOp):
+                set_log(
+                    msg=set_result(hr),
+                    fn="check_unique_rectangle",
+                )
+                result = True
+
+        return result

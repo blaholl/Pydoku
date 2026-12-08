@@ -191,4 +191,10 @@ class Solver:
             else:
                 pass
 
+        if self.board.check_hidden_rectangle():
+            if self.cleanup():
+                return True
+            else:
+                pass
+
         return False

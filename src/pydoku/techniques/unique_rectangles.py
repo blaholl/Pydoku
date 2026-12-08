@@ -1,13 +1,11 @@
 import itertools as it
 from collections.abc import Generator, Iterable
-from enum import StrEnum
-
-# from functools import cache
+from functools import cache
 from typing import TYPE_CHECKING
 
 import more_itertools as mi
 
-from ..objects.containers import Chute, Column, Rank, Row
+from ..objects.containers import Chute, Column, Orient, Rank, Row
 from ..utils.policies import Policy
 from ..utils.result import Excluded, NoOp, Result, Solved
 from .technique import Technique
@@ -16,11 +14,7 @@ if TYPE_CHECKING:
     from ..objects import Cell
 
 
-class Orient(StrEnum):
-    ROW = "row"
-    COLUMN = "col"
-
-
+@cache
 class UniqueRectangle(Technique):
     def __init__(self, chutes: tuple[Chute]) -> None:
         super().__init__(chutes)

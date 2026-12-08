@@ -53,7 +53,7 @@ Current results:
 
 ### Implemented
 
-| 17 / 42 (40.48%) |
+| 20 / 45 (44.44%) |
 |-|
 
 <details>
@@ -74,7 +74,7 @@ Current results:
   * [x] Naked Quadruple
   * [x] Y-Wing
   * [x] Avoidable Rectangle
-* [ ] Impossible 1 (Core) (13)
+* [ ] Impossible 1 (Core) (16)
   * [x] XYZ-Wing
   * [x] Hidden Quadruple
   * [ ] Unique Rectangle
@@ -87,9 +87,13 @@ Current results:
       * [ ] Type 4
       * [ ] Type 5
   * [ ] Hidden Rectangle
+    * [x] Type 1
+    * [x] Type 2
+    * [x] Type 3 - UR Type 6
+    * [ ] Type 4
   * [x] Swordfish
   * [x] Jellyfish
-* [ ]  Impossible 2 (Extended) (7)
+* [ ] Impossible 2 (Extended) (7)
   * [ ] Skyscraper
   * [ ] 2-String Kite
   * [ ] Empty Rectangle

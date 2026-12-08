@@ -6,6 +6,10 @@ technique type.
 
 from .doubles import HiddenDouble as HiddenDouble
 from .doubles import NakedDouble as NakedDouble
+from .hidden_rectangles import HiddenRectangleType1 as HiddenRectangleType1
+from .hidden_rectangles import HiddenRectangleType2 as HiddenRectangleType2
+from .hidden_rectangles import HiddenRectangleType3 as HiddenRectangleType3
+from .hidden_rectangles import HiddenRectangleType4 as HiddenRectangleType4
 from .jellyfish import Jellyfish as Jellyfish
 from .quadruples import HiddenQuadruple as HiddenQuadruple
 from .quadruples import NakedQuadruple as NakedQuadruple
@@ -26,6 +30,10 @@ __all__ = [
     "AvoidableRectangle",
     "HiddenDouble",
     "HiddenQuadruple",
+    "HiddenRectangleType1",
+    "HiddenRectangleType2",
+    "HiddenRectangleType3",
+    "HiddenRectangleType4",
     "HiddenSingle",
     "HiddenTriple",
     "Jellyfish",

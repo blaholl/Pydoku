@@ -74,14 +74,7 @@ class Container[T](UserList):
 
     Attributes:
         idx (int): Number, 1-9, of the container.
-        cells (list[Cell]):
-        open (list[Cell]):
-        closed (list[Cell]):
-        known (list[int]):
-        unknown (list[int]):
-        solved (bool):
-        strong_links (set[StrongLink]):
-        conjugate_pairs (set[ConjugatePair]):
+        cells (list[Cell]): :type:`list` of :type:`Cell` objects.
     """
 
     def __init__(self, idx: int, cells: Iterable[Cell]) -> None:
