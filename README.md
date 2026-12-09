@@ -4,7 +4,7 @@
 
 # Pydoku Sudoku Solver
 
-[![CodeQL Advanced](https://github.com/blaholl/Pydoku/actions/workflows/codeql.yml/badge.svg)](https://github.com/blaholl/Pydoku/actions/workflows/codeql.yml)  [![Python application](https://github.com/blaholl/Pydoku/actions/workflows/python-app.yml/badge.svg)](https://github.com/blaholl/Pydoku/actions/workflows/python-app.yml)
+[![CodeQL Advanced](https://github.com/blaholl/Pydoku/actions/workflows/codeql.yml/badge.svg)](https://github.com/blaholl/Pydoku/actions/workflows/codeql.yml)  [![Python application](https://github.com/blaholl/Pydoku/actions/workflows/python-app.yml/badge.svg)](https://github.com/blaholl/Pydoku/actions/workflows/python-app.yml)  [![cov](https://github.com/blaholl/Pydoku/badges/coverage.svg)](https://github.com/blaholl/Pydoku/actions)
 
 A complex, automated Sudoku puzzle solver that uses programmatic implementations of known Sudoku techniques rather than brute force.
 
