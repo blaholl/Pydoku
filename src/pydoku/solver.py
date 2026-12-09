@@ -69,12 +69,12 @@ class Solver:
                 set_log(msg=f"Puzzle solved, round: {round}", level=logging.INFO, fn="solve")
                 break
 
-            # set_log(msg="Executing hidden rectangles", level=logging.INFO, fn="solve")
-            # res = self.find_hidden_rectangles()
-            # if res is True:
-            #     solved = True
-            #     set_log(msg=f"Puzzle solved, round: {round}", level=logging.INFO, fn="solve")
-            #     break
+            set_log(msg="Executing hidden rectangles", level=logging.INFO, fn="solve")
+            res = self.find_hidden_rectangles()
+            if res is True:
+                solved = True
+                set_log(msg=f"Puzzle solved, round: {round}", level=logging.INFO, fn="solve")
+                break
 
             if round >= rounds:
                 set_log(
@@ -132,6 +132,14 @@ class Solver:
             else:
                 pass
 
+        if self.board.check_locked_candidate() or self.board.check_pointing_tuple():
+            self.board.check_hidden_double()
+            self.board.check_naked_double()
+            if self.cleanup():
+                return True
+            else:
+                pass
+
         if self.board.check_x_wing():
             if self.cleanup():
                 return True
@@ -159,6 +167,8 @@ class Solver:
             else:
                 pass
 
+        self.find_hidden_rectangles()
+
         if self.board.check_xyz_wing():
             if self.cleanup():
                 return True
@@ -177,13 +187,21 @@ class Solver:
             else:
                 pass
 
+        if self.board.check_locked_candidate() or self.board.check_pointing_tuple():
+            self.board.check_hidden_double()
+            self.board.check_naked_double()
+            if self.cleanup():
+                return True
+            else:
+                pass
+
         if self.board.check_avoidable_rectangle():
             if self.cleanup():
                 return True
             else:
                 pass
 
-        if self.board.check_unique_rectangle():
+        if self.board.check_unique_rectangle_type_1():
             if self.cleanup():
                 return True
             else:
@@ -195,29 +213,31 @@ class Solver:
             else:
                 pass
 
-        if self.board.check_hidden_rectangle_type_1():
-            if self.cleanup():
-                return True
-            else:
-                pass
+        self.find_hidden_rectangles()
 
-        if self.board.check_hidden_rectangle_type_2():
-            if self.cleanup():
-                return True
-            else:
-                pass
+        # if self.board.check_hidden_rectangle_type_1():
+        #     if self.cleanup():
+        #         return True
+        #     else:
+        #         pass
 
-        if self.board.check_hidden_rectangle_type_3():
-            if self.cleanup():
-                return True
-            else:
-                pass
+        # if self.board.check_hidden_rectangle_type_2():
+        #     if self.cleanup():
+        #         return True
+        #     else:
+        #         pass
 
-        if self.board.check_hidden_rectangle_type_4():
-            if self.cleanup():
-                return True
-            else:
-                pass
+        # if self.board.check_hidden_rectangle_type_3():
+        #     if self.cleanup():
+        #         return True
+        #     else:
+        #         pass
+
+        # if self.board.check_hidden_rectangle_type_4():
+        #     if self.cleanup():
+        #         return True
+        #     else:
+        #         pass
 
         return False
 

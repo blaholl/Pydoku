@@ -36,8 +36,6 @@ def test_naked_quadruple_1(get_board_from_file: Board) -> None:
     assert 7 not in house[4]
     assert all(8 not in house[i] for i in [7, 9])
 
-    board.show()
-
 
 @pytest.mark.parametrize(
     "get_board_from_file",
@@ -69,8 +67,6 @@ def test_naked_quadruple_2(get_board_from_file: Board) -> None:
     assert all(4 not in row[i] for i in [3, 7])
     assert all(5 not in row[i] for i in [2, 3, 7])
     assert 8 not in row[5]
-
-    board.show()
 
 
 @pytest.mark.parametrize(
@@ -237,8 +233,6 @@ def test_hidden_quadruple_4(get_board_from_file: Board) -> None:
     assert all(i not in house[6] for i in [1])
     assert all(i not in house[8] for i in [1, 5, 9])
     assert all(i not in house[9] for i in [1])
-
-    board.show()
 
 
 @pytest.mark.parametrize(

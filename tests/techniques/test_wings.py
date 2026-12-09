@@ -92,16 +92,12 @@ def test_x_wing_3(get_board_from_file: Board) -> None:
     assert all([(4 in col_1[i] for i in [1, 6]), (4 in col_2[i] for i in [1, 6])])
     row_1 = board.rows[1]
     row_2 = board.rows[6]
-    assert all(
-        [(4 in row_1[i] for i in [5, 6, 7, 9]), (4 in row_2[i] for i in [5, 6, 7, 9])]
-    )
+    assert all([(4 in row_1[i] for i in [5, 6, 7, 9]), (4 in row_2[i] for i in [5, 6, 7, 9])])
     res = board.check_x_wing()
     assert res is True
 
     assert all([(4 in col_1[i] for i in [1, 6]), (4 in col_2[i] for i in [1, 6])])
-    assert all(
-        [(4 not in row_1[i] for i in [5, 7]), (4 not in row_2[i] for i in [5, 7])]
-    )
+    assert all([(4 not in row_1[i] for i in [5, 7]), (4 not in row_2[i] for i in [5, 7])])
 
 
 @pytest.mark.parametrize(
@@ -117,9 +113,7 @@ def test_x_wing_4(get_board_from_file: Board) -> None:
     assert all([(4 in row_1[i] for i in [6, 8]), (4 in row_2[i] for i in [6, 8])])
     col_1 = board.columns[6]
     col_2 = board.columns[8]
-    assert all(
-        [(4 in col_1[i] for i in [5, 6, 9]), (4 in col_2[i] for i in [1, 2, 5, 9])]
-    )
+    assert all([(4 in col_1[i] for i in [5, 6, 9]), (4 in col_2[i] for i in [1, 2, 5, 9])])
 
     res = board.check_x_wing()
     assert res is True
@@ -300,8 +294,6 @@ def test_xyz_wing_1(get_board_from_file: Board) -> None:
 
     assert 1 not in board.houses[6][6]
     assert 7 not in board.houses[6][5]
-
-    board.show()
 
 
 @pytest.mark.parametrize(

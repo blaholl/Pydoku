@@ -5,18 +5,18 @@ from typing import TYPE_CHECKING
 
 import more_itertools as mi
 
-from ..objects.containers import Chute, Column, Orient, Rank, Row
-from ..utils import set_log
-from ..utils.policies import Policy
-from ..utils.result import Excluded, NoOp, Result, Solved
-from .technique import Technique
+from ...objects.containers import Chute, Column, Orient, Rank, Row
+from ...utils import set_log
+from ...utils.policies import Policy
+from ...utils.result import Excluded, NoOp, Result, Solved
+from ..technique import Technique
 
 if TYPE_CHECKING:
-    from ..objects import Cell
+    from ...objects import Cell
 
 
 @cache
-class UniqueRectangle(Technique):
+class UniqueRectangleType1(Technique):
     def __init__(self, chutes: tuple[Chute]) -> None:
         super().__init__(chutes)
         self.chutes: tuple[Chute] = chutes
@@ -53,18 +53,6 @@ class UniqueRectangle(Technique):
                     continue
 
                 yield from self.type_1(p1, p2)
-                # if solution := self.type_2(p1, p2):
-                #     yield solution
-                #     continue
-                # if solution := self.type_3(p1, p2):
-                #     yield solution
-                #     continue
-                # if solution := self.type_4(p1, p2):
-                #     yield solution
-                #     continue
-                # if solution := self.type_5(p1, p2):
-                #     yield solution
-                #     continue
 
             yield NoOp()
 

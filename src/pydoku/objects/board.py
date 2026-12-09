@@ -265,29 +265,28 @@ class Board:
     def verify(self) -> bool:
         return all([(con.solved for con in self.containers), self.phistomefel_ring.compare()])
 
-    def show(self, verify: bool = False, *, print_verify: bool = False) -> None:
+    def show(self, verify: bool = True, *, print_verify: bool = False) -> None:
         if print_verify:
             display_verify(self)
 
         if verify:
-            print(self.verify())
+            print(f"\n{self.verify()}")
 
         display_board(self)
 
     def cleanup(func: Callable[...]) -> None:
         def wrapper(self) -> Callable[[None], bool]:
-            set_log(msg=f"Entering {func.__name__}", fn="cleanup")
+            # set_log(msg=f"Entering {func.__name__}", fn="cleanup")
             res: bool = func(self)
 
             if res is True:
                 self._get_all_bival_cells()
                 self._gather_stats()
-            set_log(msg=f"Exiting {func.__name__}", fn="cleanup")
+            # set_log(msg=f"Exiting {func.__name__}", fn="cleanup")
             return res
 
         return wrapper
 
-    # @cleanup
     def check_naked_single(self) -> bool:
         result: bool = False
 
@@ -569,26 +568,6 @@ class Board:
         return result
 
     @cleanup
-    def check_unique_rectangle(self) -> bool:
-        result: bool = False
-        self._get_all_bival_cells()
-
-        files: tuple[File] = it.combinations(self.files, r=2)
-        ranks: tuple[Rank] = it.combinations(self.ranks, r=2)
-
-        for ur in UniqueRectangle(it.chain.from_iterable([files, ranks])):
-            self.evaluate_result(ur)
-            if not isinstance(ur, NoOp):
-                ur: Excluded | Solved
-                set_log(
-                    msg=set_result(ur),
-                    fn="check_unique_rectangle",
-                )
-                result = True
-
-        return result
-
-    @cleanup
     def check_swordfish(self) -> bool:
         result: bool = False
 
@@ -725,6 +704,46 @@ class Board:
                 set_log(
                     msg=set_result(hr),
                     fn="check_hidden_rectangle_type_4",
+                )
+                result = True
+
+        return result
+
+    @cleanup
+    def check_unique_rectangle_type_1(self) -> bool:
+        result: bool = False
+        self._get_all_bival_cells()
+
+        files: tuple[File] = it.combinations(self.files, r=2)
+        ranks: tuple[Rank] = it.combinations(self.ranks, r=2)
+
+        for ur in UniqueRectangleType1(it.chain.from_iterable([files, ranks])):
+            self.evaluate_result(ur)
+            if not isinstance(ur, NoOp):
+                ur: Excluded | Solved
+                set_log(
+                    msg=set_result(ur),
+                    fn="check_unique_rectangle_type_1",
+                )
+                result = True
+
+        return result
+
+    @cleanup
+    def check_unique_rectangle_type_2(self) -> bool:
+        result: bool = False
+        self._get_all_bival_cells()
+
+        files: tuple[File] = it.combinations(self.files, r=2)
+        ranks: tuple[Rank] = it.combinations(self.ranks, r=2)
+
+        for ur in UniqueRectangleType2(it.chain.from_iterable([files, ranks])):
+            self.evaluate_result(ur)
+            if not isinstance(ur, NoOp):
+                ur: Excluded | Solved
+                set_log(
+                    msg=set_result(ur),
+                    fn="check_unique_rectangle_type_2",
                 )
                 result = True
 

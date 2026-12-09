@@ -28,20 +28,20 @@ class Cell:
     """Class representing individual cells.
 
     Attributes:
-        idx (int): :type:`Cell` number assigned iteratively by row. Correspionds to :attr:`board.index` key.
-        pos (Loc): :type:`Loc` object containing :type:`Row`, :type:`Column`, :type:`House` indexes.
-        row (int): :type:`Row` index.
-        col (int): :type:`Column` index.
-        house (int): :type:`House` index.
+        idx (int): :class:`Cell` number assigned iteratively by row. Correspionds to :attr:`board.index` key.
+        pos (Loc): :class:`Loc` object containing :class:`Row`, :class:`Column`, :class:`House` indexes.
+        row (int): :class:`Row` index.
+        col (int): :class:`Column` index.
+        house (int): :class:`House` index.
         initial (bool): :const:`True` if the cell is initialized with a solution, else :const:`False`.
-        solved (bool): Whether the :type:`Cell` is solved.
-        solution (int | None): Set when the :type:`Cell` is solved. Otherwise :const:`None`.
-        sightline (Sightline): All cells in the :type:`Row`, :type:`Column`, :type:`House` containers able to be seen \
-            by the given :type:`Cell`.
-        strong_links (set[StrongLink]): Set of :type:`StrongLink` objects representing cells with candidates strongly \
-            linked to the given :type:`Cell`.
-        conjugate_pairs (set[ConjugatePair]): Set of :type:`ConjugatePair` objects representing conjugate pairs \
-            with the given :type:`Cell`.
+        solved (bool): Whether the :class:`Cell` is solved.
+        solution (int | None): Set when the :class:`Cell` is solved. Otherwise :const:`None`.
+        sightline (Sightline): All cells in the :class:`Row`, :class:`Column`, :class:`House` containers able to be seen
+            by the given :class:`Cell`.
+        strong_links (set[StrongLink]): Set of :class:`StrongLink` objects representing cells with candidates strongly
+            linked to the given :class:`Cell`.
+        conjugate_pairs (set[ConjugatePair]): Set of :class:`ConjugatePair` objects representing conjugate pairs
+            with the given :class:`Cell`.
     """
 
     def __init__(
@@ -51,14 +51,14 @@ class Cell:
         solved: bool = False,
         solution: int | None = None,
     ) -> None:
-        """Initialize the :type:`Cell` class.
+        """Initialize the :class:`Cell` class.
 
         Args:
-            idx (int): :type:`Cell` number assigned iteratively by row. Correspionds to :attr:`board.index` key.
-            coords (tuple[int]): :type:`Tuple` containing :type:`Row`, :type:`Column`, :type:`House` indexes. \
-                Packaged as a :type:`Loc` object.
-            solved (bool): Whether the :type:`Cell` is solved.
-            solution (int | None): Set when the :type:`Cell` is solved. Otherwise :const:`None`.
+            idx (int): :class:`Cell` number assigned iteratively by row. Correspionds to :attr:`board.index` key.
+            coords (tuple[int]): :type:`tuple` containing :class:`Row`, :class:`Column`, :class:`House` indexes.
+                Packaged as a :class:`Loc` object.
+            solved (bool): Whether the :class:`Cell` is solved.
+            solution (int | None): Set when the :class:`Cell` is solved. Otherwise :const:`None`.
         """
         self.idx: int = idx
         self.pos: Loc = Loc(*coords)
@@ -81,7 +81,7 @@ class Cell:
 
     @property
     def exc(self) -> list[int]:
-        """Candidates excluded from an unsolved :type:`Cell`. Emptied when :attr:`solved` is :const:`True`.
+        """Candidates excluded from an unsolved :class:`Cell`. Emptied when :attr:`self.solved` is :const:`True`.
 
         Returns:
             list[int]: A sorted :type:`list` of known exclusions.
@@ -105,7 +105,7 @@ class Cell:
 
     @property
     def can(self) -> list[int]:
-        """Possible candidates for an unsolved :type:`Cell`. Emptied when :attr:`solved` is :const:`True`.
+        """Possible candidates for an unsolved :class:`Cell`. Emptied when :attr:`self.solved` is :const:`True`.
 
         Returns:
             list[int]: A sorted :type:`list` of potential candidates.
@@ -116,10 +116,10 @@ class Cell:
 
     @can.setter
     def can(self, other: int | set[int]) -> None:
-        """_summary_
+        """Sets candidates. Accepts either a single :type:`int` or :type:`set[int]`.
 
         Args:
-            other (int | set[int]): _description_
+            other (int | set[int]): :type:`int` or :type:`set[int]`.
         """
         if not self.solved:
             if isinstance(other, int):
@@ -129,10 +129,10 @@ class Cell:
 
     @property
     def bival(self) -> bool:
-        """Checks if a :type:`Cell` is a bivalue cell.
+        """Checks if a :class:`Cell` is a bivalue cell.
 
         Returns:
-            bool: :const:`True` if only two candidates exist in :attr:`can`.
+            bool: :const:`True` if only two candidates exist in :attr:`self.can`.
         """
         return len(self._can) == 2
 
@@ -153,7 +153,7 @@ class Cell:
             return f"{base})"
 
     def __str__(self) -> str:
-        """String output of the :type:`Cell`.
+        """String output of the :class:`Cell`.
 
         Returns:
             str: :type:`str` representation of :attr:`solution` if :attr:`solved`, else the :attr:`can`/:attr:`exc` lists.
@@ -171,10 +171,10 @@ class Cell:
         return hash((self.idx, self.solved, self.solution))
 
     def __eq__(self, other: Cell | int) -> bool:
-        """Compares the :attr:`can` attribute of one :type:`Cell` to another.
+        """Compares the :attr:`can` attribute of one :class:`Cell` to another.
 
         Args:
-            other (Cell | int): The :type:`Cell` to which to compare if not :attr:`self.solved`. If
+            other (Cell | int): The :class:`Cell` to which to compare if not :attr:`self.solved`. If
                 :attr:`self.solved`, compares :attr:`self.solution` to an :type:`int`.
 
         Returns:
@@ -186,33 +186,36 @@ class Cell:
         return self.can == other.can
 
     def __contains__(self, i: int) -> bool:
-        """_summary_
+        """Check if :var:`i` is in :attr:`self.can`.
 
         Args:
-            i (int): _description_
+            i (int): A value to check.
 
         Returns:
-            bool: _description_
+            bool: :const:`True` if the value is in the candidate list.
         """
         return i in self.can
 
     def __len__(self) -> int:
-        """Length of the cell's :attr:`can` list.
+        """Length of the cell's :attr:`self.can` list.
 
         Returns:
-            int: Length of the cell's :attr:`can` list.
+            int: Length of the cell's :attr:`self.can` list.
         """
         return len(self.can)
 
     @singledispatchmethod
     def pop(self, can: int) -> None:
-        """_summary_
+        """Removes a candidate from the candidate list and adds it to the exclusion list.
+
+        Accepts either a single :type:`int` or :type:`Iterable[int]`.
+        Uses singledispatch to route tto the appropriate function.
 
         Args:
-            can (int | Iterable[int]): _description_
+            can (int | Iterable[int]): The candidate to remove.
 
         Raises:
-            EmptyCellError: _description_
+            EmptyCellError: Raised if the removal result in an empty candidate list.
         """
         if not self._can:
             set_log(
@@ -228,14 +231,6 @@ class Cell:
 
     @pop.register(Iterable)
     def _(self, can: Iterable[int]) -> None:
-        """_summary_
-
-        Args:
-            can (Iterable[int]): _description_
-
-        Raises:
-            EmptyCellError: _description_
-        """
         for c in can:
             if not self._can:
                 set_log(
@@ -278,6 +273,14 @@ class Cell:
             raise IllegalAnswerError(f"{answer} is in Cell({self.pos!s})'s exclusion list")
 
     def sees(self, other: Cell) -> bool:
+        """_summary_
+
+        Args:
+            other (Cell): _description_
+
+        Returns:
+            bool: _description_
+        """
         return any([self.row == other.row, self.col == other.col, self.house == other.house])
 
     def equals(self, other: Cell) -> bool:
@@ -289,10 +292,34 @@ class Cell:
         )
 
     def shares_row(self, other: Cell) -> bool:
+        """_summary_
+
+        Args:
+            other (Cell): _description_
+
+        Returns:
+            bool: _description_
+        """
         return self.row == other.row
 
     def shares_col(self, other: Cell) -> bool:
+        """_summary_
+
+        Args:
+            other (Cell): _description_
+
+        Returns:
+            bool: _description_
+        """
         return self.col == other.col
 
     def shares_house(self, other: Cell) -> bool:
+        """_summary_
+
+        Args:
+            other (Cell): _description_
+
+        Returns:
+            bool: _description_
+        """
         return self.house == other.house

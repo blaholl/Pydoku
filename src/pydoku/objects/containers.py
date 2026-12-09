@@ -18,6 +18,15 @@ type U = Generic[U]
 
 @dataclass
 class Sightline:
+    """:class:`Sightline` holds all the :class:`Cell` objects that a given :class:`Cell` can see.
+
+    Args:
+        row (Row): The :class:`Row` the :class:`Cell` belongs to.
+        col (Column): The :class:`Column` the :class:`Cell` belongs to.
+        house (House): The :class:`House` the :class:`Cell` belongs to.
+        idx (int): The index of the :class:`Cell`.
+    """
+
     row: Row
     col: Column
     house: House
@@ -28,11 +37,21 @@ class Sightline:
 
     @property
     def open(self) -> Iterator[Cell]:
+        """Property method to return all open :class:`Cell` objects in the :class:`Sightline`.
+
+        Returns:
+            Iterator[Cell]: An :type:`Iterator` of open :class:`Cell` objects.
+        """
         return mi.flatten([self.row.open, self.col.open, self.house.open])
 
     @property
     def solved(self) -> Iterator[Cell]:
-        return mi.flatten([self.row.open, self.col.open, self.house.open])
+        """Property method to return all solved :class:`Cell` objects in the :class:`Sightline`.
+
+        Returns:
+            Iterator[Cell]: An :type:`Iterator` of solved/closed :class:`Cell` objects.
+        """
+        return mi.flatten([self.row.closed, self.col.closed, self.house.closed])
 
     def propagate(self, ans: int) -> bool:
         result = False

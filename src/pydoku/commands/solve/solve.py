@@ -29,9 +29,7 @@ PUZZLES: Path = Path("./tests/data/puzzles.json")
 CONTEXT_SETTINGS = {"help_option_names": ["-h", "--help"]}
 
 
-@click.command(
-    "solve", short_help="execute the Pydoku solver", context_settings=CONTEXT_SETTINGS
-)
+@click.command("solve", short_help="execute the Pydoku solver", context_settings=CONTEXT_SETTINGS)
 @click.option(
     "-l",
     "--level",
@@ -72,9 +70,7 @@ CONTEXT_SETTINGS = {"help_option_names": ["-h", "--help"]}
     default=False,
     help="Flag to log level to DEBUG",
 )
-def solve(
-    level: Level, puzzle: int, rounds: int, verbose: bool, debug: bool, verify: bool
-) -> list[list[int]]:
+def solve(level: Level, puzzle: int, rounds: int, verbose: bool, debug: bool, verify: bool) -> list[list[int]]:
     """
 
     \b

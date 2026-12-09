@@ -1,10 +1,10 @@
-                                 _____  __   __ ______   _____  _     _ _     _
-                                |_____]   \_/   |     \ |     | |____/  |     |
-                                |          |    |_____/ |_____| |    \_ |_____|
+                             _____  __   __ ______   _____  _     _ _     _
+                            |_____]   \_/   |     \ |     | |____/  |     |
+                            |          |    |_____/ |_____| |    \_ |_____|
 
 # Pydoku Sudoku Solver
 
-[![CodeQL Advanced](https://github.com/blaholl/Pydoku/actions/workflows/codeql.yml/badge.svg)](https://github.com/blaholl/Pydoku/actions/workflows/codeql.yml)  [![Python application](https://github.com/blaholl/Pydoku/actions/workflows/python-app.yml/badge.svg)](https://github.com/blaholl/Pydoku/actions/workflows/python-app.yml)  [![cov](https://github.com/blaholl/Pydoku/badges/coverage.svg)](https://github.com/blaholl/Pydoku/actions)
+[![CodeQL Advanced](https://github.com/blaholl/Pydoku/actions/workflows/codeql.yml/badge.svg)](https://github.com/blaholl/Pydoku/actions/workflows/codeql.yml)  [![Python application](https://github.com/blaholl/Pydoku/actions/workflows/python-app.yml/badge.svg)](https://github.com/blaholl/Pydoku/actions/workflows/python-app.yml)  ![Python Version](https://img.shields.io/python/required-version-toml?tomlFilePath=https%3A%2F%2Fraw.githubusercontent.com%2Fblaholl%2FPydoku%2Fmain%2Fpyproject.toml)
 
 A complex, automated Sudoku puzzle solver that uses programmatic implementations of known Sudoku techniques rather than brute force.
 
@@ -116,7 +116,7 @@ Current results:
 </details>
 
 ## Usage
-Pydoku uses a JSON-file to store its puzzles as a list-of-lists. The file is organized with the `level` of the puzzle as the top-level key and numbered keys corresponding with puzzle.
+Pydoku uses a JSON file to store its puzzles as a list-of-lists. The file is organized with the `level` of the puzzle as the top-level key and numbered keys corresponding with puzzle.
 
 ### Solve
 ```python
