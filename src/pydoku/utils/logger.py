@@ -1,7 +1,10 @@
 import logging
 import sys
 from collections.abc import Iterable
+from functools import singledispatch
 from typing import TYPE_CHECKING
+
+from .result import Excluded, Solved
 
 if TYPE_CHECKING:
     from ..objects import Cell
@@ -27,3 +30,17 @@ def set_excluded(nums: Iterable[int]) -> str:
 
 def set_cells(cells: Iterable[Cell]) -> str:
     return f"\n\t{'\n\t'.join(repr(c) for c in cells)}"
+
+
+def set_solved(cell: Cell) -> str:
+    return f"`{cell.solution}` in Cell(idx={cell.idx}, {cell.pos})"
+
+
+@singledispatch
+def set_result(result: Solved) -> str:
+    return set_solved(result.cell)
+
+
+@set_result.register(Excluded)
+def _(result: Excluded) -> str:
+    return f"Excluded {set_excluded(result.to_exclude)} from:{set_cells(result.cells)}"

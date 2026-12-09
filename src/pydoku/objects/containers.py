@@ -2,11 +2,12 @@ import itertools as it
 from collections import Counter, UserList, defaultdict
 from collections.abc import Iterable, Iterator
 from dataclasses import dataclass, field
-from typing import Generic
+from enum import StrEnum
+from typing import Generic, Self, override
 
 import more_itertools as mi
 
-from ..utils import set_log
+# from ..utils import set_log
 from .aux_containers import ConjugatePair, StrongLink
 from .cell import Cell
 
@@ -35,9 +36,9 @@ class Sightline:
 
     def propagate(self, ans: int) -> bool:
         result = False
-        open = [c for c in self.open if len(c) > 1]
+        open = {c for c in self.open if len(c) > 1}
         for cell in open:
-            set_log(msg=f"Removing `{ans}` from Cell({cell.pos})", fn="propagate")
+            # set_log(msg=f"Removing `{ans}` from Cell(idx={cell.idx}, {cell.pos})", fn="propagate")
             cell.pop(ans)
 
         return result
@@ -54,7 +55,28 @@ class Sightline:
         )
 
 
+class Orient(StrEnum):
+    ROW = "row"
+    COLUMN = "col"
+
+    def flip(self) -> Self:
+        if self == self.ROW:
+            return self.COLUMN
+        else:
+            return self.ROW
+
+
 class Container[T](UserList):
+    """Container object parent class representing individual :type:`Row`, :type:`Column`, and :type:`House` \
+        objects.
+
+    All :type:`Container` objects are **1-indexed** in order to better align with how gameplay functions.
+
+    Attributes:
+        idx (int): Number, 1-9, of the container.
+        cells (list[Cell]): :type:`list` of :type:`Cell` objects.
+    """
+
     def __init__(self, idx: int, cells: Iterable[Cell]) -> None:
         self.idx: int = idx
         assert len(cells) == 9
@@ -151,6 +173,9 @@ class Container[T](UserList):
     def __iter__(self) -> Iterator[Cell]:
         yield from self.cells
 
+    def index(self, cell: Cell) -> int:
+        return self.data.index(cell) + 1
+
     def is_solved(self) -> bool:
         return all(
             [
@@ -220,29 +245,31 @@ class Container[T](UserList):
 
 
 class Row[T](Container):
+    @override
     def __init__(self, idx: int, cells: Iterable[Cell]) -> None:
         super().__init__(idx, cells)
-        assert mi.all_equal(cell.row for cell in cells) is True
         self.intersections: list[int] = self._get_intersections()
+        """:type:`House` IDs intersecting the :type:`Column`."""
 
     def _get_intersections(self) -> list[int]:
         return sorted({c.house for c in self.cells})
 
 
 class Column[T](Container):
+    @override
     def __init__(self, idx: int, cells: Iterable[Cell]) -> None:
         super().__init__(idx, cells)
-        assert mi.all_equal(cell.col for cell in cells) is True
         self.intersections: list[int] = self._get_intersections()
+        """:type:`House` IDs intersecting the :type:`Column`."""
 
     def _get_intersections(self) -> list[int]:
         return sorted({c.house for c in self.cells})
 
 
 class House[T](Container):
+    @override
     def __init__(self, idx: int, cells: Iterable[Cell]) -> None:
         super().__init__(idx, cells)
-        assert mi.all_equal(cell.house for cell in cells) is True
         self.row_intersections: list[int] = self._get_row_intersections()
         self.col_intersections: list[int] = self._get_col_intersections()
 
@@ -254,10 +281,17 @@ class House[T](Container):
 
 
 class Containers[C](UserList):
-    def __init__(self, containers: list[Container]) -> None:
-        self.data: list[Container] = list(containers)
-        self._open: list[Container] = []
-        self._closed: list[Container] = []
+    """Top-level object representing the full collection of :class:`Row`, :class:`Column`, \
+    and :class:`House` objects.
+
+    ### Note:
+        **1-indexed**.
+    """
+
+    def __init__(self, containers: Iterable[Row | Column | House]) -> None:
+        self.data: Iterable[Container] = list(containers)
+        self._open: Iterable[Container] = []
+        self._closed: Iterable[Container] = []
 
         assert len(self.data) == 9
 

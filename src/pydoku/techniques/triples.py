@@ -40,11 +40,14 @@ class NakedTriple(Technique):
                 continue
 
             to_exclude: set[int] = set(mi.flatten(c.can for c in candidate_cells))
-            exclusion_cells = [
-                cell for cell in self.container.open if cell not in candidate_cells
-            ]
+            exclusion_cells = [cell for cell in self.container.open if cell not in candidate_cells]
+
+            if not (to_exclude and exclusion_cells):
+                continue
 
             yield Excluded(exclusion_cells, to_exclude)
+
+        yield NoOp()
 
 
 @cache
@@ -76,8 +79,11 @@ class HiddenTriple(Technique):
             if len(candidate_cells) != 3:
                 continue
 
-            to_exclude: set[int] = set(
-                mi.flatten(set(c.can) - set(combi) for c in candidate_cells)
-            )
+            to_exclude: set[int] = set(mi.flatten(set(c.can) - set(combi) for c in candidate_cells))
+
+            if not (to_exclude and candidate_cells):
+                continue
 
             yield Excluded(candidate_cells, to_exclude)
+
+        yield NoOp()

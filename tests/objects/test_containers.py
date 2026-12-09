@@ -8,6 +8,7 @@ from pydoku.objects.containers import (
     Columns,
     Files,
     Houses,
+    Orient,
     PhistomefelRing,
     Ranks,
     Rows,
@@ -230,6 +231,7 @@ def test_set_phisto_ring(get_populated_board: Board) -> None:
 
     board.check_naked_single()
     board.check_hidden_single()
+    board.check_naked_single()
 
     phisto: PhistomefelRing = board.phistomefel_ring
     assert phisto.compare() is True
@@ -260,3 +262,11 @@ def test_chutes(get_populated_board: Board) -> None:
 
     assert board.files[1][1] == board.columns[1]
     assert board.files[3][3] == board.columns[9]
+
+
+def test_flip_orient() -> None:
+    orient = Orient.ROW
+
+    flipped = orient.flip()
+
+    assert flipped == Orient.COLUMN

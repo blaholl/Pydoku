@@ -21,7 +21,6 @@ def unset(board: Board, cell: Iterable[int]) -> None:
         board.index.get(c).initial = False
 
 
-# @pytest.mark.skip("Not implemented")
 @pytest.mark.parametrize(
     "get_board_from_file",
     [(1, "avoidable_rectangle")],

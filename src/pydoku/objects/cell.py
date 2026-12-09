@@ -25,6 +25,25 @@ class Loc:
 
 
 class Cell:
+    """Class representing individual cells.
+
+    Attributes:
+        idx (int): :type:`Cell` number assigned iteratively by row. Correspionds to :attr:`board.index` key.
+        pos (Loc): :type:`Loc` object containing :type:`Row`, :type:`Column`, :type:`House` indexes.
+        row (int): :type:`Row` index.
+        col (int): :type:`Column` index.
+        house (int): :type:`House` index.
+        initial (bool): :const:`True` if the cell is initialized with a solution, else :const:`False`.
+        solved (bool): Whether the :type:`Cell` is solved.
+        solution (int | None): Set when the :type:`Cell` is solved. Otherwise :const:`None`.
+        sightline (Sightline): All cells in the :type:`Row`, :type:`Column`, :type:`House` containers able to be seen \
+            by the given :type:`Cell`.
+        strong_links (set[StrongLink]): Set of :type:`StrongLink` objects representing cells with candidates strongly \
+            linked to the given :type:`Cell`.
+        conjugate_pairs (set[ConjugatePair]): Set of :type:`ConjugatePair` objects representing conjugate pairs \
+            with the given :type:`Cell`.
+    """
+
     def __init__(
         self,
         idx: int,
@@ -32,6 +51,15 @@ class Cell:
         solved: bool = False,
         solution: int | None = None,
     ) -> None:
+        """Initialize the :type:`Cell` class.
+
+        Args:
+            idx (int): :type:`Cell` number assigned iteratively by row. Correspionds to :attr:`board.index` key.
+            coords (tuple[int]): :type:`Tuple` containing :type:`Row`, :type:`Column`, :type:`House` indexes. \
+                Packaged as a :type:`Loc` object.
+            solved (bool): Whether the :type:`Cell` is solved.
+            solution (int | None): Set when the :type:`Cell` is solved. Otherwise :const:`None`.
+        """
         self.idx: int = idx
         self.pos: Loc = Loc(*coords)
         self.row: int = self.pos.r
@@ -53,12 +81,22 @@ class Cell:
 
     @property
     def exc(self) -> list[int]:
+        """Candidates excluded from an unsolved :type:`Cell`. Emptied when :attr:`solved` is :const:`True`.
+
+        Returns:
+            list[int]: A sorted :type:`list` of known exclusions.
+        """
         if not self.solved:
             return sorted(self._exc)
         return []
 
     @exc.setter
     def exc(self, other: int | set[int]) -> None:
+        """Sets exclusions. Accepts either a single :type:`int` or :type:`set[int]`.
+
+        Args:
+            other (int | set[int]): :type:`int` or :type:`set[int]`.
+        """
         if not self.solved:
             if isinstance(other, int):
                 self._exc = self._exc.add(other)
@@ -67,12 +105,22 @@ class Cell:
 
     @property
     def can(self) -> list[int]:
+        """Possible candidates for an unsolved :type:`Cell`. Emptied when :attr:`solved` is :const:`True`.
+
+        Returns:
+            list[int]: A sorted :type:`list` of potential candidates.
+        """
         if not self.solved:
             return sorted(self._can)
         return []
 
     @can.setter
     def can(self, other: int | set[int]) -> None:
+        """_summary_
+
+        Args:
+            other (int | set[int]): _description_
+        """
         if not self.solved:
             if isinstance(other, int):
                 self._can = self._can.add(other)
@@ -81,41 +129,91 @@ class Cell:
 
     @property
     def bival(self) -> bool:
+        """Checks if a :type:`Cell` is a bivalue cell.
+
+        Returns:
+            bool: :const:`True` if only two candidates exist in :attr:`can`.
+        """
         return len(self._can) == 2
 
     def __repr__(self) -> str:
-        base: str = f"{self.__class__.__name__}(idx={self.idx}, row={self.pos.r}, column={self.pos.c}, house={self.pos.h}, can={self.can}, exc={self.exc}"
+        """Repr dunder method method. Displays attributes based on state.
+
+        Returns:
+            str: Repr string.
+        """
+        base: str = f"{self.__class__.__name__}(idx={self.idx}, (r={self.pos.r}, c={self.pos.c}, h={self.pos.h}), can={self.can}, exc={self.exc}"
         if self.initial:
             return f"{base}, solved={self.solved}, solution={self.solution}, initial={self.initial})"
         elif self.solved:
             return f"{base}, solved={self.solved}, solution={self.solution})"
-        # elif self.bival and self.strong_links:
-        #     return f"{base}, bival={self.bival})"
-        # return f"{base}, strong_links=[{', '.join([f'Cell(r={c.row}, c={c.col}, h={c.house})' for c in self.strong_links]) if self.strong_links else ''}], bival={self.bival})"
         elif self.bival:
             return f"{base}, bival={self.bival})"
         else:
             return f"{base})"
 
     def __str__(self) -> str:
+        """String output of the :type:`Cell`.
+
+        Returns:
+            str: :type:`str` representation of :attr:`solution` if :attr:`solved`, else the :attr:`can`/:attr:`exc` lists.
+        """
         if self.solved:
             return str(self.solution)
         return f"[{','.join(str(c) for c in self.can)}] / [{','.join(str(e) for e in self.exc)}]"
 
     def __hash__(self) -> int:
+        """_summary_
+
+        Returns:
+            int: _description_
+        """
         return hash((self.idx, self.solved, self.solution))
 
-    def __eq__(self, other: Cell) -> bool:
+    def __eq__(self, other: Cell | int) -> bool:
+        """Compares the :attr:`can` attribute of one :type:`Cell` to another.
+
+        Args:
+            other (Cell | int): The :type:`Cell` to which to compare if not :attr:`self.solved`. If
+                :attr:`self.solved`, compares :attr:`self.solution` to an :type:`int`.
+
+        Returns:
+            bool: :const:`True` if equal, else :const:`False`.
+        """
+        if self.solved and isinstance(other, int):
+            return self.solution == other
+
         return self.can == other.can
 
     def __contains__(self, i: int) -> bool:
+        """_summary_
+
+        Args:
+            i (int): _description_
+
+        Returns:
+            bool: _description_
+        """
         return i in self.can
 
     def __len__(self) -> int:
+        """Length of the cell's :attr:`can` list.
+
+        Returns:
+            int: Length of the cell's :attr:`can` list.
+        """
         return len(self.can)
 
     @singledispatchmethod
     def pop(self, can: int) -> None:
+        """_summary_
+
+        Args:
+            can (int | Iterable[int]): _description_
+
+        Raises:
+            EmptyCellError: _description_
+        """
         if not self._can:
             set_log(
                 msg=f"EmptyCellError: Cell {self.pos!r} is empty",
@@ -130,6 +228,14 @@ class Cell:
 
     @pop.register(Iterable)
     def _(self, can: Iterable[int]) -> None:
+        """_summary_
+
+        Args:
+            can (Iterable[int]): _description_
+
+        Raises:
+            EmptyCellError: _description_
+        """
         for c in can:
             if not self._can:
                 set_log(
@@ -169,14 +275,10 @@ class Cell:
                 level=logging.CRITICAL,
                 fn="solve",
             )
-            raise IllegalAnswerError(
-                f"{answer} is in Cell({self.pos!s})'s exclusion list"
-            )
+            raise IllegalAnswerError(f"{answer} is in Cell({self.pos!s})'s exclusion list")
 
     def sees(self, other: Cell) -> bool:
-        return any(
-            [self.row == other.row, self.col == other.col, self.house == other.house]
-        )
+        return any([self.row == other.row, self.col == other.col, self.house == other.house])
 
     def equals(self, other: Cell) -> bool:
         return (self.idx, self.row, self.col, self.house) == (
