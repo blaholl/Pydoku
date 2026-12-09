@@ -213,11 +213,11 @@ class Solver:
             else:
                 pass
 
-        # if self.board.check_hidden_rectangle_type_4():
-        #     if self.cleanup():
-        #         return True
-        #     else:
-        #         pass
+        if self.board.check_hidden_rectangle_type_4():
+            if self.cleanup():
+                return True
+            else:
+                pass
 
         return False
 

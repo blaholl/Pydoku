@@ -129,6 +129,14 @@ class HiddenRectangleType2(Technique):
                 if len(t_cell) != 1:
                     continue
 
+                if (
+                    len({sl_1.row, sl_2.row, target.row, next(iter(t_cell)).row}) != 2
+                    or len({sl_1.col, sl_2.col, target.col, next(iter(t_cell)).col}) != 2
+                    or len({sl_1.house, sl_2.house, target.house, next(iter(t_cell)).house}) != 2
+                    and not any([target.shares_col(next(iter(t_cell))), target.shares_col(next(iter(t_cell)))])
+                ):
+                    continue
+
                 yield Excluded(t_cell, diff)
 
             yield NoOp()
@@ -233,6 +241,20 @@ class HiddenRectangleType4(Technique):
                     continue
 
                 corner_cell = list(corner)
+
+                if not corner_cell[0].bival or corner_cell[0] != bival:
+                    continue
+
+                if (
+                    len({bival.row, bv_c1.row, bv_c2.row, corner_cell[0].row}) != 2
+                    or len({bival.col, bv_c1.col, bv_c2.col, corner_cell[0].col}) != 2
+                    or len({bival.house, bv_c1.house, bv_c2.house, corner_cell[0].house}) != 2
+                    and any([bv_c2.shares_row(corner_cell[0]), bv_c2.shares_col(corner_cell[0])])
+                ):
+                    continue
+
+                if len({c for c in bival_sl if i in c}) != 3:
+                    continue
 
                 if len(b1_c + corner_cell + [bival]) == 4:
                     bival.solve(i)

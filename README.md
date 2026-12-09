@@ -23,9 +23,9 @@ Current results:
 | <ul><li>- [x] </li></ul> | Advanced | 100 | 100 | 100% |
 | <ul><li>- [x] </li></ul> | Expert | 100 | 100 | 100% |
 | <ul><li>- [x] </li></ul> | Pro | 100 | 100 | 100% |
-| <ul><li>- [ ] </li></ul> | Impossible 1 (Core) | 20 | 30 | 66.67% |
+| <ul><li>- [ ] </li></ul> | Impossible 1 (Core) | 21 | 30 | 70% |
 | <ul><li>- [ ] </li></ul> | Impossible 2 (Extended) | - | - | - |
-|  | **Total** | **420** | **430** | **97.67%** |
+|  | **Total** | **421** | **430** | **97.91%** |
 
 ## TODO
 ### Application
@@ -47,34 +47,34 @@ Current results:
 * [ ] Add remaining Impossible 1 puzzles (starting at 131)
 * [ ] Add Impossible 2 puzzles
 * [ ] Abstract technique __call__ methods to iterate over an abstracted function in order to call a returning methods directly.
-* [ ] Add container attribute to `Result` clas.
+* [ ] Add container attribute to `Result` class.
 
 ## Techniques
 
 ### Implemented
 
-| 20 / 45 (44.44%) |
+| 21 / 45 (46.67%) |
 |-|
 
 <details>
 <summary>View all techniques</summary>
 
-* [x] Advanced (5)
+* [x] Advanced (5/5)
   * [x] Naked Single
   * [x] Hidden Single
   * [x] Naked Pair
   * [x] Locked Candidate
   * [x] Pointing Tuple
-* [x] Expert (3)
+* [x] Expert (3/3)
   * [x] Hidden Pair
   * [x] Naked Triple
   * [x] X-Wing
-* [x] Pro (4)
+* [x] Pro (4/4)
   * [x] Hidden Triple
   * [x] Naked Quadruple
   * [x] Y-Wing
   * [x] Avoidable Rectangle
-* [ ] Impossible 1 (Core) (16)
+* [ ] Impossible 1 (Core) (9/16)
   * [x] XYZ-Wing
   * [x] Hidden Quadruple
   * [ ] Unique Rectangle
@@ -86,14 +86,14 @@ Current results:
       * [ ] Type 3 (Pointing Rectangle)
       * [ ] Type 4
       * [ ] Type 5
-  * [ ] Hidden Rectangle
+  * [x] Hidden Rectangle
     * [x] Type 1
     * [x] Type 2
     * [x] Type 3 - UR Type 6
-    * [ ] Type 4
+    * [x] Type 4
   * [x] Swordfish
   * [x] Jellyfish
-* [ ] Impossible 2 (Extended) (7)
+* [ ] Impossible 2 (Extended) (0/7)
   * [ ] Skyscraper
   * [ ] 2-String Kite
   * [ ] Empty Rectangle
@@ -101,7 +101,7 @@ Current results:
   * [ ] Finned X-Wing
   * [ ] Finned Swordfish
   * [ ] Finned Jellyfish
-* [ ] Other (10)
+* [ ] Other (0/10)
   * [ ] Crane
   * [ ] 3D-Medusa
   * [ ] XY-Chain

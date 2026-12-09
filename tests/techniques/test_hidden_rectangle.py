@@ -216,3 +216,30 @@ def test_hidden_rectangle_8(get_board_from_file: Board) -> None:
     assert res is True
 
     assert board.houses[3][9] == 9
+
+
+@pytest.mark.parametrize(
+    "get_board_from_file",
+    [(9, "hidden_rectangle")],
+    indirect=True,
+)
+def test_hidden_rectangle_9(get_board_from_file: Board) -> None:
+    # type_4
+    board: Board = get_board_from_file
+
+    board.houses[5][4].pop([2, 4])
+    board.houses[5][7].pop([5, 8])
+    board.houses[8][3].pop(8)
+
+    assert all(5 in board.houses[5][i] for i in [4, 6])
+    assert all(8 in board.houses[5][i] for i in [4, 6])
+    assert all(5 in board.houses[8][i] for i in [7, 9])
+    assert all(8 in board.houses[8][i] for i in [7, 9])
+
+    res = board.check_hidden_rectangle_type_4()
+    assert res is True
+
+    assert all(5 in board.columns[4][i] for i in [5, 9])
+    assert all(8 in board.columns[4][i] for i in [5])
+    assert all(5 in board.columns[6][i] for i in [5, 7])
+    assert board.houses[8][9] == 8

@@ -1,6 +1,6 @@
 = Pydoku
 
-== 0.1.2 (2026-12-)
+== 0.1.2 (2026-12-09)
 
 === Added
 * Added `UniqueRectangle-Type1` technique and test puzzles.
@@ -14,6 +14,9 @@
 * Updated `solver` with new techniques.
 * Updated README.
 * Updated logger abstractions for less verbosity in common function calls.
+
+=== Fixed
+* Fixed several small logic errors across multiple techniques.
 
 == 0.1.1 (2026-12-04)
 
