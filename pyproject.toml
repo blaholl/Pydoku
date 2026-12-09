@@ -62,7 +62,7 @@ test = [
 ]
 
 [tool.pytest.ini_options]
-addopts = "-q --cov=tests/ --cov-report=xml:coverage.xml --cov-report=html:py-coverage --cov-report=term-missing:skip-covered"
+addopts = "-q --cov=tests/ --cov-report=json:coverage.json --cov-report=html:py-coverage --cov-report=term-missing:skip-covered"
 
 testpaths = [
     "tests"
