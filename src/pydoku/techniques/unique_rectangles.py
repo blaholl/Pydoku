@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING
 import more_itertools as mi
 
 from ..objects.containers import Chute, Column, Orient, Rank, Row
+from ..utils import set_log
 from ..utils.policies import Policy
 from ..utils.result import Excluded, NoOp, Result, Solved
 from .technique import Technique
@@ -51,21 +52,19 @@ class UniqueRectangle(Technique):
                 if p1.idx == p2.idx:
                     continue
 
-                if solution := self.type_1(p1, p2):
-                    yield solution
-                    continue
-                if solution := self.type_2(p1, p2):
-                    yield solution
-                    continue
-                if solution := self.type_3(p1, p2):
-                    yield solution
-                    continue
-                if solution := self.type_4(p1, p2):
-                    yield solution
-                    continue
-                if solution := self.type_5(p1, p2):
-                    yield solution
-                    continue
+                yield from self.type_1(p1, p2)
+                # if solution := self.type_2(p1, p2):
+                #     yield solution
+                #     continue
+                # if solution := self.type_3(p1, p2):
+                #     yield solution
+                #     continue
+                # if solution := self.type_4(p1, p2):
+                #     yield solution
+                #     continue
+                # if solution := self.type_5(p1, p2):
+                #     yield solution
+                #     continue
 
             yield NoOp()
 
@@ -76,9 +75,9 @@ class UniqueRectangle(Technique):
         super: Cell = None
         orient: str = Orient.COLUMN if self.ranks else Orient.ROW
 
-        if m1 := [c for c in self.get_sl(p1, orient, True) if c == p1 and not (c.shares_house(p1) and c == p2)]:
+        if m1 := [c for c in self.get_sl(p1, orient, True) if c == p1 and c == p2 and not (c.shares_house(p1))]:
             t: Cell = mi.only(m1)
-        if m2 := [c for c in self.get_sl(p2, orient, True) if c == p2 and not (c.shares_house(p2) and c == p1)]:
+        if m2 := [c for c in self.get_sl(p2, orient, True) if c == p2 and c == p1 and not (c.shares_house(p2))]:
             t: Cell = mi.only(m2)
 
         if not t:
@@ -90,15 +89,25 @@ class UniqueRectangle(Technique):
         if not super:
             return NoOp()
 
+        if (
+            len({p1.row, p2.row, super.row, t.row}) != 2
+            or len({p1.col, p2.col, super.col, t.col}) != 2
+            or len({p1.house, p2.house, super.house, t.house}) != 2
+            and not (super.shares_row(t) or super.shares_col(t))
+        ):
+            return NoOp()
+
         to_keep: set[int] = set(super.can).difference(set(p1.can), set(p2.can), set(t.can))
 
         if not to_keep:
             return NoOp()
+
+        set_log(f"{p1!r}\n{p2!r}\n{super!r}\n{t!r}", fn="unique_rectangle_type_1")
         if len(to_keep) == 1:
             super.solve(next(iter(to_keep)))
-            return Solved(super)
+            yield Solved(super)
         else:
-            return Excluded(cells=[super], to_exclude=p1.can)
+            yield Excluded(cells=[super], to_exclude=p1.can)
 
     def type_2(self, p1: Cell, p2: Cell) -> Result:
         return NoOp()

@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING, override
 import more_itertools as mi
 
 from ..objects.containers import Chute, Column, Rank, Row
+from ..utils import set_log
 from ..utils.policies import Policy
 from ..utils.result import Excluded, NoOp, Result
 from .technique import Technique
@@ -81,6 +82,8 @@ class AvoidableRectangle(Technique):
 
         if len(target) != 1:
             return NoOp()
+
+        set_log(f"{target!r}\n{p1!r}\n{p2!r}", fn="avoidable_rectangle")
 
         yield Excluded(target, [p1.solution, p2.solution])
 

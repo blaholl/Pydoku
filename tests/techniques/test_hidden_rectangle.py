@@ -148,13 +148,22 @@ def test_hidden_rectangle_5(get_board_from_file: Board) -> None:
 def test_hidden_rectangle_6(get_board_from_file: Board) -> None:
     # type_4
     board: Board = get_board_from_file
+    print()
+    board.check_pointing_tuple()
     board.houses[5][8].pop([4, 8])
     board.houses[5][7].pop([1, 9])
+    board.check_naked_double()
+
+    assert all(1 in board.houses[4][i] for i in [1, 7])
+    assert all(9 in board.houses[4][i] for i in [1, 7])
+    assert all(1 in board.houses[5][i] for i in [2, 5, 8])
+    assert all(9 in board.houses[5][i] for i in [2, 5, 8])
 
     res = board.check_hidden_rectangle_type_4()
-    print(res)
+    assert res is True
 
-    board.show()
+    assert board.houses[4][1] == 1
+    assert all(9 in board.houses[4][i] for i in [7])
 
 
 @pytest.mark.parametrize(
@@ -177,14 +186,13 @@ def test_hidden_rectangle_7(get_board_from_file: Board) -> None:
     assert res is True
 
     assert all(1 in board.houses[1][i] for i in [6])
-    assert board.houses[1][9].solution == 8
+    assert board.houses[1][9] == 8
     assert all(1 in board.houses[2][i] for i in [7])
-    assert board.houses[2][4].solution == 8
+    assert board.houses[2][4] == 8
 
     board.show()
 
 
-@pytest.mark.skip("not implemented")
 @pytest.mark.parametrize(
     "get_board_from_file",
     [(8, "hidden_rectangle")],
@@ -193,8 +201,18 @@ def test_hidden_rectangle_7(get_board_from_file: Board) -> None:
 def test_hidden_rectangle_8(get_board_from_file: Board) -> None:
     # type_4
     board: Board = get_board_from_file
+    board.check_locked_candidate()
+    board.check_pointing_tuple()
+
+    board.houses[1][4].pop([2, 4])
+    board.houses[1][8].pop(9)
+
+    assert all(9 in board.houses[3][i] for i in [7, 9])
+    assert all(6 in board.houses[3][i] for i in [7, 9])
+    assert all(9 in board.houses[6][i] for i in [7, 9])
+    assert all(6 in board.houses[6][i] for i in [7, 9])
 
     res = board.check_hidden_rectangle_type_4()
-    print(res)
+    assert res is True
 
-    board.show()
+    assert board.houses[3][9] == 9

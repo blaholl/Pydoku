@@ -142,8 +142,7 @@ class Cell:
         Returns:
             str: Repr string.
         """
-        base: str = f"{self.__class__.__name__}(idx={self.idx}, row={self.pos.r}, column={self.pos.c}, \
-            house={self.pos.h}, can={self.can}, exc={self.exc}"
+        base: str = f"{self.__class__.__name__}(idx={self.idx}, (r={self.pos.r}, c={self.pos.c}, h={self.pos.h}), can={self.can}, exc={self.exc}"
         if self.initial:
             return f"{base}, solved={self.solved}, solution={self.solution}, initial={self.initial})"
         elif self.solved:
@@ -171,15 +170,19 @@ class Cell:
         """
         return hash((self.idx, self.solved, self.solution))
 
-    def __eq__(self, other: Cell) -> bool:
+    def __eq__(self, other: Cell | int) -> bool:
         """Compares the :attr:`can` attribute of one :type:`Cell` to another.
 
         Args:
-            other (Cell): The :type:`Cell` to which to compare.
+            other (Cell | int): The :type:`Cell` to which to compare if not :attr:`self.solved`. If
+                :attr:`self.solved`, compares :attr:`self.solution` to an :type:`int`.
 
         Returns:
             bool: :const:`True` if equal, else :const:`False`.
         """
+        if self.solved and isinstance(other, int):
+            return self.solution == other
+
         return self.can == other.can
 
     def __contains__(self, i: int) -> bool:

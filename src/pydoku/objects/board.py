@@ -9,7 +9,7 @@ from typing import Self
 import more_itertools as mi
 
 from ..techniques import *
-from ..utils import set_log, set_result
+from ..utils import MultipleSolutionError, set_log, set_result
 from ..utils.construct_board import construct_cells, load_puzzle, set_board
 from ..utils.display import display_board, display_verify
 from ..utils.result import Excluded, NoOp, Solved
@@ -208,6 +208,10 @@ class Board:
         return self._bivals
 
     def _set_container_stats(self, container: Container) -> ContainerStats:
+        if len(container.known) != len(set(container.known)):
+            raise MultipleSolutionError(
+                f"{container.__class__.__name__}.{container.idx} has multiple solutions -> {container.known}"
+            )
         return ContainerStats(
             solutions=len([c for c in container if c.solved]),
             open=container.get_counts(),
@@ -662,7 +666,7 @@ class Board:
             if not isinstance(hr, NoOp):
                 set_log(
                     msg=set_result(hr),
-                    fn="check_unique_rectangle",
+                    fn="check_hidden_rectangle_type_1",
                 )
                 result = True
 
@@ -682,7 +686,7 @@ class Board:
             if not isinstance(hr, NoOp):
                 set_log(
                     msg=set_result(hr),
-                    fn="check_unique_rectangle",
+                    fn="check_hidden_rectangle_type_2",
                 )
                 result = True
 
@@ -701,13 +705,13 @@ class Board:
             if not isinstance(hr, NoOp):
                 set_log(
                     msg=set_result(hr),
-                    fn="check_unique_rectangle",
+                    fn="check_hidden_rectangle_type_3",
                 )
                 result = True
 
         return result
 
-    # @cleanup
+    @cleanup
     def check_hidden_rectangle_type_4(self) -> bool:
         result: bool = False
         self._get_all_bival_cells()
@@ -720,7 +724,7 @@ class Board:
             if not isinstance(hr, NoOp):
                 set_log(
                     msg=set_result(hr),
-                    fn="check_unique_rectangle",
+                    fn="check_hidden_rectangle_type_4",
                 )
                 result = True
 

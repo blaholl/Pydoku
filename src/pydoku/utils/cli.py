@@ -1,7 +1,7 @@
 import click
 
 from ..__version__ import __version__
-from ..commands import add, run_all, solve
+from ..commands import add, get, run_all, solve
 
 CONTEXT_SETTINGS = {"help_option_names": ["-h", "--help"]}
 
@@ -22,3 +22,4 @@ def cli() -> None:
 cli.add_command(solve)
 cli.add_command(add)
 cli.add_command(run_all)
+cli.add_command(get)

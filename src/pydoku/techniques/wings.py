@@ -4,6 +4,7 @@ from typing import TYPE_CHECKING
 
 import more_itertools as mi
 
+from ..utils import set_log
 from ..utils.policies import Policy
 from ..utils.result import Excluded, NoOp, Result
 from .technique import Technique
@@ -21,9 +22,7 @@ class XWing(Technique):
         self.container_type = container_type
 
     def __call__(self) -> Generator[Result]:
-        links: list[StrongLink] = list(
-            mi.flatten(con.get_strong_links() for con in self.containers)
-        )
+        links: list[StrongLink] = list(mi.flatten(con.get_strong_links() for con in self.containers))
         if not links:
             return NoOp()
 
@@ -43,18 +42,16 @@ class XWing(Technique):
             match self.container_type:
                 case "row":
                     for cell in candidates:
-                        exclusion_cells.extend(
-                            [c for c in cell.sightline.col.open if link_1.link in c]
-                        )
+                        exclusion_cells.extend([c for c in cell.sightline.col.open if link_1.link in c])
                 case "col":
                     for cell in candidates:
-                        exclusion_cells.extend(
-                            [c for c in cell.sightline.row.open if link_1.link in c]
-                        )
+                        exclusion_cells.extend([c for c in cell.sightline.row.open if link_1.link in c])
 
             exclusions: set[Cell] = set(exclusion_cells) - set(candidates)
-            if not exclusions:
+            if not (exclusions and to_exclude):
                 continue
+
+            set_log(f"{exclusions} | {to_exclude}")
 
             yield Excluded(exclusions, to_exclude)
 
@@ -71,9 +68,7 @@ class YWing(Technique):
             if len(pivot) != 2:
                 continue
             pivot_sl: set[Cell] = {
-                cell
-                for cell in pivot.sightline.open
-                if cell.bival and not set(cell.can) <= set(pivot.can)
+                cell for cell in pivot.sightline.open if cell.bival and not set(cell.can) <= set(pivot.can)
             }
 
             for pin1, pin2 in it.product(pivot_sl, repeat=2):
@@ -93,17 +88,13 @@ class YWing(Technique):
                 exclusion_candidate: int = next(iter(counts - set(pivot.can)))
 
                 intersection: set[Cell] = {
-                    c
-                    for c in pin1.sightline.open
-                    if exclusion_candidate in c and c != pivot
-                } & {
-                    c
-                    for c in pin2.sightline.open
-                    if exclusion_candidate in c and c != pivot
-                }
+                    c for c in pin1.sightline.open if exclusion_candidate in c and c != pivot
+                } & {c for c in pin2.sightline.open if exclusion_candidate in c and c != pivot}
 
-                if not intersection:
+                if not (intersection and exclusion_candidate):
                     continue
+
+                set_log(f"\n{pivot!r}\n{pin1!r}\n{pin2!r}\n{intersection}", fn="y_wing")
 
                 yield Excluded(cells=intersection, to_exclude=[exclusion_candidate])
 
@@ -118,20 +109,14 @@ class XYZWing(Technique):
     def __call__(self) -> Generator[Result]:
         for pivot in self.trivals:
             house: list[Cell] = pivot.sightline.house.open
-            if len(house) < 4:
+            if len(house) < 3:
                 continue
 
-            house_bivals: list[Cell] = [
-                c for c in house if c.bival and set(c.can) < set(pivot.can)
-            ]
+            house_bivals: list[Cell] = [c for c in house if c.bival and set(c.can) < set(pivot.can)]
 
-            outer: list[Cell] = mi.flatten(
-                [pivot.sightline.row.open, pivot.sightline.col.open]
-            )
+            outer: list[Cell] = mi.flatten([pivot.sightline.row.open, pivot.sightline.col.open])
             outer_bivals: list[Cell] = [
-                c
-                for c in outer
-                if c.bival and set(c.can) < set(pivot.can) and c.house != pivot.house
+                c for c in outer if c.bival and set(c.can) < set(pivot.can) and c.house != pivot.house
             ]
 
             for pin1, pin2 in it.product(house_bivals, outer_bivals):
@@ -141,11 +126,14 @@ class XYZWing(Technique):
                 exclusion_candidate: int = next(iter(set(pin1.can) & set(pin2.can)))
 
                 intersection: set[Cell] = {
-                    c
-                    for c in house
-                    if all([c.sees(pin1), c.sees(pin2), exclusion_candidate in c])
+                    c for c in house if all([c.sees(pin1), c.sees(pin2), exclusion_candidate in c, not c.equals(pivot)])
                 }
+
+                if not (intersection and exclusion_candidate):
+                    continue
+
+                set_log(f"\n{pivot!r}\n{pin1!r}\n{pin2!r}\n{intersection}", fn="xyz_wing")
 
                 yield Excluded(cells=intersection, to_exclude=[exclusion_candidate])
 
-        yield NoOp()
+            yield NoOp()

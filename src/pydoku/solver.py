@@ -14,11 +14,12 @@ class Solver:
         self.board: Board = board
 
     @classmethod
-    def open(cls, puzzle_path: Path, level: Level, puzzle: int) -> Board:
+    def open(cls, puzzle_path: Path, level: Level, puzzle: int, populate: bool = True) -> Board:
         from .objects import Board
 
         board: Board = Board.from_puzzle(puzzle_path=puzzle_path, level=level, num=puzzle)
-        board.populate()
+        if populate:
+            board.populate()
 
         return cls(board)
 
@@ -67,6 +68,13 @@ class Solver:
                 solved = True
                 set_log(msg=f"Puzzle solved, round: {round}", level=logging.INFO, fn="solve")
                 break
+
+            # set_log(msg="Executing hidden rectangles", level=logging.INFO, fn="solve")
+            # res = self.find_hidden_rectangles()
+            # if res is True:
+            #     solved = True
+            #     set_log(msg=f"Puzzle solved, round: {round}", level=logging.INFO, fn="solve")
+            #     break
 
             if round >= rounds:
                 set_log(
@@ -175,11 +183,7 @@ class Solver:
             else:
                 pass
 
-        self.board.check_hidden_double()
-        self.board.check_naked_double()
         if self.board.check_unique_rectangle():
-            self.board.check_hidden_double()
-            self.board.check_naked_double()
             if self.cleanup():
                 return True
             else:
@@ -191,7 +195,52 @@ class Solver:
             else:
                 pass
 
-        if self.board.check_hidden_rectangle():
+        if self.board.check_hidden_rectangle_type_1():
+            if self.cleanup():
+                return True
+            else:
+                pass
+
+        if self.board.check_hidden_rectangle_type_2():
+            if self.cleanup():
+                return True
+            else:
+                pass
+
+        if self.board.check_hidden_rectangle_type_3():
+            if self.cleanup():
+                return True
+            else:
+                pass
+
+        # if self.board.check_hidden_rectangle_type_4():
+        #     if self.cleanup():
+        #         return True
+        #     else:
+        #         pass
+
+        return False
+
+    def find_hidden_rectangles(self) -> bool:
+        if self.board.check_hidden_rectangle_type_1():
+            if self.cleanup():
+                return True
+            else:
+                pass
+
+        if self.board.check_hidden_rectangle_type_2():
+            if self.cleanup():
+                return True
+            else:
+                pass
+
+        if self.board.check_hidden_rectangle_type_3():
+            if self.cleanup():
+                return True
+            else:
+                pass
+
+        if self.board.check_hidden_rectangle_type_4():
             if self.cleanup():
                 return True
             else:

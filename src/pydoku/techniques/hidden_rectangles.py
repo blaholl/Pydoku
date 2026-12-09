@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING
 import more_itertools as mi
 
 from ..objects.containers import House
+from ..utils import set_log
 from ..utils.policies import Policy
 from ..utils.result import Excluded, NoOp, Result, Solved
 from .technique import Technique
@@ -57,6 +58,16 @@ class HiddenRectangleType1(Technique):
 
             house_2_counts = {k: v for k, v in house_2.get_counts().items() if k in candidates if v != 2}
 
+            if (
+                len({c1.row, c2.row, cells2[0].row, cells2[1].row}) != 2
+                or len({c1.col, c2.col, cells2[0].col, cells2[1].col}) != 2
+                or len({c1.house, c2.house, cells2[0].house, cells2[1].house}) != 2
+                and any([cells2[0].shares_col(cells2[1]), cells2[0].shares_col(cells2[1])])
+            ):
+                continue
+
+            set_log(f"{c1!r}\n{c2!r}\n{cells2[0]!r}\n{cells2[1]!r}", fn="hidden_rectangle_type_1")
+
             yield Excluded(cells2, house_2_counts.keys())
 
         yield NoOp()
@@ -72,7 +83,7 @@ class HiddenRectangleType2(Technique):
             candidates: list[int] = []
             counts = {k: v for k, v in house.get_counts().items() if v == 2}
             if not counts:
-                return NoOp()
+                continue
 
             for i in counts:
                 candidates: list[Cell] = [c for c in house if i in c]
@@ -84,8 +95,8 @@ class HiddenRectangleType2(Technique):
                     sl1 = [c for c in c1.sightline.col.open if i in c and c not in candidates]
                     sl2 = [c for c in c2.sightline.col.open if i in c and c not in candidates]
                 elif c1.shares_col(c2):
-                    sl1 = [c for c in c1.sightline.row.open if i in c not in candidates]
-                    sl2 = [c for c in c2.sightline.row.open if i in c not in candidates]
+                    sl1 = [c for c in c1.sightline.row.open if i in c and c not in candidates]
+                    sl2 = [c for c in c2.sightline.row.open if i in c and c not in candidates]
                 else:
                     continue
 
@@ -103,9 +114,13 @@ class HiddenRectangleType2(Technique):
                 if len(intersects) != 2:
                     continue
 
+                target = None
                 for cell in all_cells:
                     if len(cell) == 2:
                         target, diff = cell, set(cell.can) - {i}
+
+                if not target:
+                    continue
 
                 all_sl: set[Cell] = {c for c in target.sightline.row.open + target.sightline.col.open if c in all_cells}
 
@@ -175,7 +190,7 @@ class HiddenRectangleType4(Technique):
             candidates: list[int] = []
             counts = {k: v for k, v in house.get_counts().items() if v == 2}
             if not counts:
-                return NoOp()
+                continue
 
             for i in counts:
                 candidates: list[Cell] = [c for c in house if i in c]
@@ -183,17 +198,46 @@ class HiddenRectangleType4(Technique):
                     continue
 
                 c1, c2 = candidates[0], candidates[1]
-                if c1.shares_row(c2):
-                    sl1 = [c for c in c1.sightline.col.open if i in c]
-                    sl2 = [c for c in c2.sightline.col.open if i in c]
-                elif c1.shares_col(c2):
-                    sl1 = [c for c in c1.sightline.row.open if i in c]
-                    sl2 = [c for c in c2.sightline.row.open if i in c]
+                bival = None
+                if c1.bival:
+                    bival = c1
+                elif c2.bival:
+                    bival = c2
+
+                if not bival:
+                    continue
+
+                b1, b2 = bival.can[0], bival.can[1]
+                bival_sl = bival.sightline.row.open + bival.sightline.col.open + [bival]
+
+                b1_c = [
+                    c for c in bival_sl if b1 in c and b2 in c and set(c.can) >= set(bival.can) and not c.equals(bival)
+                ]
+
+                if len(b1_c) != 2:
+                    continue
+
+                bv_c1, bv_c2 = b1_c[0], b1_c[1]
+
+                bv_sl = {c for c in bv_c1.sightline.open} & {c for c in bv_c2.sightline.open}
+
+                corner = {
+                    c
+                    for c in bv_sl
+                    if (c.shares_row(bv_c1) and c.shares_col(bv_c2))
+                    or (c.shares_row(bv_c2) and c.shares_col(bv_c1))
+                    and c.idx != bival.idx
+                } - {bival}
+
+                if len(corner) != 1:
+                    continue
+
+                corner_cell = list(corner)
+
+                if len(b1_c + corner_cell + [bival]) == 4:
+                    bival.solve(i)
+                    yield Solved(bival)
                 else:
                     continue
 
-                if not (len(sl1) == 1 and len(sl2) == 1):
-                    return NoOp()
-
-                print(sl1, sl2)
-        yield NoOp()
+            yield NoOp()

@@ -67,6 +67,9 @@ class Swordfish(Technique):
             if i in c and c.row not in candidates and c.col in set(mi.flatten(candidates.values())):
                 exclusion_candidates.add(c)
 
+        if not exclusion_candidates:
+            return NoOp()
+
         yield Excluded(exclusion_candidates, {i})
 
     def process_col_wise(self, i: int) -> Generator[Result, None, NoOp]:
@@ -105,5 +108,8 @@ class Swordfish(Technique):
         for c in self.cells:
             if i in c and c.col not in candidates and c.row in set(mi.flatten(candidates.values())):
                 exclusion_candidates.add(c)
+
+        if not exclusion_candidates:
+            return NoOp()
 
         yield Excluded(exclusion_candidates, {i})

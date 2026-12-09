@@ -23,9 +23,9 @@ Current results:
 | <ul><li>- [x] </li></ul> | Advanced | 100 | 100 | 100% |
 | <ul><li>- [x] </li></ul> | Expert | 100 | 100 | 100% |
 | <ul><li>- [x] </li></ul> | Pro | 100 | 100 | 100% |
-| <ul><li>- [ ] </li></ul> | Impossible 1 (Core) | 16 | 30 | 53.33% |
+| <ul><li>- [ ] </li></ul> | Impossible 1 (Core) | 20 | 30 | 66.67% |
 | <ul><li>- [ ] </li></ul> | Impossible 2 (Extended) | - | - | - |
-|  | **Total** | **416** | **430** | **96.74%** |
+|  | **Total** | **420** | **430** | **97.67%** |
 
 ## TODO
 ### Application

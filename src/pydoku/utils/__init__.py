@@ -1,6 +1,7 @@
 from .exceptions import (  # noqa: I001
     EmptyCellError as EmptyCellError,
     IllegalAnswerError as IllegalAnswerError,
+    MultipleSolutionError as MultipleSolutionError,
     PuzzleNotFoundError as PuzzleNotFoundError,
 )
 

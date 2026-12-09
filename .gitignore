@@ -13,3 +13,4 @@ pytest.ini
 
 *cache.py
 test-puzzles_copy.json
+notes.txt
