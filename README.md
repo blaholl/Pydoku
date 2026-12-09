@@ -40,6 +40,7 @@ Current results:
   * [x] Add `All` command
   * [ ] Add tests for `All` command
   * [ ] Add tests for `Solve` command
+* [ ] Build cache for storing technique results
 
 ### Gameplay
 * [ ] Build remainder of techniques
