@@ -93,14 +93,14 @@ class Orient(StrEnum):
 
 
 class Container[T](UserList):
-    """Container object parent class representing individual :type:`Row`, :type:`Column`, and :type:`House` \
+    """Container object parent class representing individual :class:`Row`, :class:`Column`, and :class:`House`
         objects.
 
-    All :type:`Container` objects are **1-indexed** in order to better align with how gameplay functions.
+    All :class:`Container` objects are **1-indexed** in order to better align with how gameplay functions.
 
     Attributes:
         idx (int): Number, 1-9, of the container.
-        cells (list[Cell]): :type:`list` of :type:`Cell` objects.
+        cells (list[Cell]): :type:`list` of :class:`Cell` objects.
     """
 
     def __init__(self, idx: int, cells: Iterable[Cell]) -> None:
@@ -275,7 +275,7 @@ class Row[T](Container):
     def __init__(self, idx: int, cells: Iterable[Cell]) -> None:
         super().__init__(idx, cells)
         self.intersections: list[int] = self._get_intersections()
-        """:type:`House` IDs intersecting the :type:`Column`."""
+        """:class:`House` IDs intersecting the :class:`Column`."""
 
     def _get_intersections(self) -> list[int]:
         return sorted({c.house for c in self.cells})
@@ -286,7 +286,7 @@ class Column[T](Container):
     def __init__(self, idx: int, cells: Iterable[Cell]) -> None:
         super().__init__(idx, cells)
         self.intersections: list[int] = self._get_intersections()
-        """:type:`House` IDs intersecting the :type:`Column`."""
+        """:class:`House` IDs intersecting the :class:`Column`."""
 
     def _get_intersections(self) -> list[int]:
         return sorted({c.house for c in self.cells})

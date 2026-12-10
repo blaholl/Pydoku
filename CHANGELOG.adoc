@@ -11,6 +11,7 @@
 * Updated `solver` with new techniques.
 * Updated README.
 * Updated docstrings and other documentation.
+* Updated cli commandx and arguments.
 
 == 0.1.2 (2026-12-09)
 

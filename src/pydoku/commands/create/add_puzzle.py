@@ -2,7 +2,7 @@ import sys
 
 SPECIAL_CHARACTERS: str = ".+-*/="
 
-MAP: dict[str, str] = {".": "000", "=": "00"}
+MAP: dict[str, str] = {".": "000", "=": "00", "*": "0000"}
 
 
 def input_row(row_num: int) -> list[int]:

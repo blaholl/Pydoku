@@ -23,9 +23,9 @@ Current results:
 | <ul><li>- [x] </li></ul> | Advanced | 100 | 100 | 100% |
 | <ul><li>- [x] </li></ul> | Expert | 100 | 100 | 100% |
 | <ul><li>- [x] </li></ul> | Pro | 100 | 100 | 100% |
-| <ul><li>- [ ] </li></ul> | Impossible 1 (Core) | 40 | 50 | 80% |
+| <ul><li>- [ ] </li></ul> | Impossible 1 (Core) | 41 | 50 | 82% |
 | <ul><li>- [ ] </li></ul> | Impossible 2 (Extended) | - | - | - |
-|  | **Total** | **440** | **450** | **97.78%** |
+|  | **Total** | **441** | **450** | **98%** |
 
 ## TODO
 ### Application
@@ -117,7 +117,10 @@ Pydoku uses a JSON file to store its puzzles as a list-of-lists. The file is org
 
 ### Solve
 ```python
-Usage: pydoku solve [OPTIONS]
+Usage: pydoku solve [OPTIONS] [FILEPATH]
+
+Positional arguments:
+  [FILEPATH]  Path of the file to import. [Default: puzzles.json]
 
 Options:
   -l, --level [beginner|advanced|expert|pro|impossible|extended]
@@ -129,7 +132,7 @@ Options:
   --verify                        Flag to display container-level verification
                                   at end of run.
   -v, --verbose                   Flag to log level to INFO.
-  -d, --debug                     Flag to log level to DEBUG.
+  -d, --debug                     Flag to log level to DEBUG
   -h, --help                      Show this message and exit.
 ```
 
@@ -147,9 +150,9 @@ Options:
   -h, --help        Show this message and exit.
 ```
 
-### Run_all
+### Run-all
 ```python
-Usage: pydoku run_all [OPTIONS] [FILEPATH]
+Usage: pydoku run-all [OPTIONS] [FILEPATH]
 
 Positional arguments:
   [FILEPATH]  Path of the file to import. [Default: puzzles.json]
@@ -165,5 +168,22 @@ Options:
                                   at end of run.
   --loglevel [debug|info|warning|error|critical]
                                   Level of the puzzle to retrieve.
+  -h, --help                      Show this message and exit.
+```
+
+### Check
+```python
+Usage: pydoku check [OPTIONS] [FILEPATH]
+
+Positional arguments:
+  [FILEPATH]  Path of the file to import. [Default: puzzles.json]
+
+Options:
+  -l, --level [beginner|advanced|expert|pro|impossible|extended]
+                                  Level of the puzzle to retrieve.
+  -p, --puzzle INTEGER            Number of the puzzle to retrieve under each
+                                  level's top-level key.
+  --populate                      Populate the board or leave only initial
+                                  values.
   -h, --help                      Show this message and exit.
 ```
