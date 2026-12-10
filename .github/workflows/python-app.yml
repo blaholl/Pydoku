@@ -30,4 +30,11 @@ jobs:
         uv run ruff check
     - name: Test with pytest
       run: |
-        uv run pytest
+        uv run pytest -q -p no:warnings --cov=. --cov-report=xml
+    - name: Upload coverage report
+      uses: actions/upload-code-coverage@v1
+      with:
+        file: coverage.xml
+        language: Python
+        label: code-coverage/pytest
+        fail-on-error: false

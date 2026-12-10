@@ -36,17 +36,16 @@ class LockedCandidate(Technique):
                 if not mi.all_equal(h):
                     continue
                 house: House = self.houses[mi.only(set(h))]
-                h_counts = {
-                    h_k: h_v for h_k, h_v in house.get_counts().items() if h_v >= 3
-                }
+                h_counts = {h_k: h_v for h_k, h_v in house.get_counts().items() if h_v >= 3}
 
                 if h_counts.get(k, 0) <= v:
                     continue
 
                 to_exclude: set[int] = {k}
-                exclusion_cells: list[Cell] = [
-                    c for c in house.open if c not in candidate_cells
-                ]
+                exclusion_cells: list[Cell] = [c for c in house.open if c not in candidate_cells]
+
+                if not (exclusion_cells or to_exclude):
+                    continue
 
                 set_log(
                     level=logging.DEBUG,
@@ -94,29 +93,17 @@ class PointingTuple(Technique):
                     continue
 
                 if one_row and isinstance(container, Row):
-                    candidate_cells = [
-                        c for c in self.house.open if k in c and c.row == container.idx
-                    ]
+                    candidate_cells = [c for c in self.house.open if k in c and c.row == container.idx]
                 elif one_col and isinstance(container, Column):
-                    candidate_cells = [
-                        c for c in self.house.open if k in c and c.col == container.idx
-                    ]
+                    candidate_cells = [c for c in self.house.open if k in c and c.col == container.idx]
 
-                if (
-                    not candidate_cells
-                    or len(candidate_cells) not in [2, 3]
-                    or v > len(candidate_cells)
-                ):
+                if not candidate_cells or len(candidate_cells) not in [2, 3] or v > len(candidate_cells):
                     continue
 
                 to_exclude: set[int] = {k}
-                exclusion_cells = [
-                    cell
-                    for cell in container.open
-                    if cell not in candidate_cells and k in cell
-                ]
+                exclusion_cells = [cell for cell in container.open if cell not in candidate_cells and k in cell]
 
-                if not exclusion_cells:
+                if not (exclusion_cells or to_exclude):
                     continue
 
                 set_log(

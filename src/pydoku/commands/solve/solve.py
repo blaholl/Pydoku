@@ -29,8 +29,12 @@ PUZZLES: Path = Path("./tests/data/puzzles.json")
 CONTEXT_SETTINGS = {"help_option_names": ["-h", "--help"]}
 
 
-@click.command(
-    "solve", short_help="execute the Pydoku solver", context_settings=CONTEXT_SETTINGS
+@click.command("solve", short_help="execute the Pydoku solver", context_settings=CONTEXT_SETTINGS)
+@click.argument(
+    "filepath",
+    type=click.Path(exists=True),
+    default=PUZZLES,
+    help=f"Path of the file to import. [Default: {str(PUZZLES).split('/')[-1]}]",
 )
 @click.option(
     "-l",
@@ -73,7 +77,7 @@ CONTEXT_SETTINGS = {"help_option_names": ["-h", "--help"]}
     help="Flag to log level to DEBUG",
 )
 def solve(
-    level: Level, puzzle: int, rounds: int, verbose: bool, debug: bool, verify: bool
+    filepath: Path, level: Level, puzzle: int, rounds: int, verbose: bool, debug: bool, verify: bool
 ) -> list[list[int]]:
     """
 
@@ -89,7 +93,7 @@ def solve(
         log_level = LogLevel.DEBUG
 
     logger.setLevel(log_level.upper())
-    solver: Solver = Solver.open(PUZZLES, level, puzzle)
+    solver: Solver = Solver.open(filepath, level, puzzle)
     board = solver.board
     solver.solve(rounds)
 

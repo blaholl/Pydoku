@@ -190,8 +190,6 @@ def test_hidden_rectangle_7(get_board_from_file: Board) -> None:
     assert all(1 in board.houses[2][i] for i in [7])
     assert board.houses[2][4] == 8
 
-    board.show()
-
 
 @pytest.mark.parametrize(
     "get_board_from_file",

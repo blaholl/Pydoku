@@ -33,7 +33,7 @@ class NakedDouble(Technique):
         """
         candidate_cells: list[Cell] = list(mi.flatten(it.product(cell for cell in self.container.open if cell.bival)))
         if len(candidate_cells) < 2:
-            yield NoOp()
+            return NoOp()
 
         if len(candidate_cells) > 2:
             for g in it.combinations(candidate_cells, r=2):
@@ -42,7 +42,7 @@ class NakedDouble(Technique):
                 candidate_cells = list(g)
 
         if len(candidate_cells) != 2 or not mi.all_equal(candidate_cells):
-            yield NoOp()
+            return NoOp()
         else:
             to_exclude: set[int] = set(mi.flatten(c.can for c in candidate_cells))
             exclusion_cells = [cell for cell in self.container.open if cell not in candidate_cells]

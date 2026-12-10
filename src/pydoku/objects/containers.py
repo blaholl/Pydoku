@@ -7,7 +7,7 @@ from typing import Generic, Self, override
 
 import more_itertools as mi
 
-# from ..utils import set_log
+from ..utils import set_log
 from .aux_containers import ConjugatePair, StrongLink
 from .cell import Cell
 
@@ -18,6 +18,15 @@ type U = Generic[U]
 
 @dataclass
 class Sightline:
+    """:class:`Sightline` holds all the :class:`Cell` objects that a given :class:`Cell` can see.
+
+    Args:
+        row (Row): The :class:`Row` the :class:`Cell` belongs to.
+        col (Column): The :class:`Column` the :class:`Cell` belongs to.
+        house (House): The :class:`House` the :class:`Cell` belongs to.
+        idx (int): The index of the :class:`Cell`.
+    """
+
     row: Row
     col: Column
     house: House
@@ -28,18 +37,36 @@ class Sightline:
 
     @property
     def open(self) -> Iterator[Cell]:
+        """Property method to return all open :class:`Cell` objects in the :class:`Sightline`.
+
+        Returns:
+            Iterator[Cell]: An :type:`Iterator` of open :class:`Cell` objects.
+        """
         return mi.flatten([self.row.open, self.col.open, self.house.open])
 
     @property
     def solved(self) -> Iterator[Cell]:
-        return mi.flatten([self.row.open, self.col.open, self.house.open])
+        """Property method to return all solved :class:`Cell` objects in the :class:`Sightline`.
+
+        Returns:
+            Iterator[Cell]: An :type:`Iterator` of solved/closed :class:`Cell` objects.
+        """
+        return mi.flatten([self.row.closed, self.col.closed, self.house.closed])
 
     def propagate(self, ans: int) -> bool:
         result = False
-        open = {c for c in self.open if len(c) > 1}
+        open = {c for c in self.open if len(c) > 1 and ans in c}
         for cell in open:
-            # set_log(msg=f"Removing `{ans}` from Cell(idx={cell.idx}, {cell.pos})", fn="propagate")
+            set_log(msg=f"Removing `{ans}` from Cell({cell.pos})", fn="propagate")
             cell.pop(ans)
+            # result = True
+            # if len(cell) == 1:
+            # cell.solve(mi.only(cell.can))
+            # s = Solved(cell)
+            # set_log(
+            #     msg=f"Setting solution {set_result(s)}",
+            #     fn="propagate",
+            # )
 
         return result
 
@@ -67,14 +94,14 @@ class Orient(StrEnum):
 
 
 class Container[T](UserList):
-    """Container object parent class representing individual :type:`Row`, :type:`Column`, and :type:`House` \
+    """Container object parent class representing individual :class:`Row`, :class:`Column`, and :class:`House`
         objects.
 
-    All :type:`Container` objects are **1-indexed** in order to better align with how gameplay functions.
+    All :class:`Container` objects are **1-indexed** in order to better align with how gameplay functions.
 
     Attributes:
         idx (int): Number, 1-9, of the container.
-        cells (list[Cell]): :type:`list` of :type:`Cell` objects.
+        cells (list[Cell]): :type:`list` of :class:`Cell` objects.
     """
 
     def __init__(self, idx: int, cells: Iterable[Cell]) -> None:
@@ -249,7 +276,7 @@ class Row[T](Container):
     def __init__(self, idx: int, cells: Iterable[Cell]) -> None:
         super().__init__(idx, cells)
         self.intersections: list[int] = self._get_intersections()
-        """:type:`House` IDs intersecting the :type:`Column`."""
+        """:class:`House` IDs intersecting the :class:`Column`."""
 
     def _get_intersections(self) -> list[int]:
         return sorted({c.house for c in self.cells})
@@ -260,7 +287,7 @@ class Column[T](Container):
     def __init__(self, idx: int, cells: Iterable[Cell]) -> None:
         super().__init__(idx, cells)
         self.intersections: list[int] = self._get_intersections()
-        """:type:`House` IDs intersecting the :type:`Column`."""
+        """:class:`House` IDs intersecting the :class:`Column`."""
 
     def _get_intersections(self) -> list[int]:
         return sorted({c.house for c in self.cells})

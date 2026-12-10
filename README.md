@@ -1,10 +1,10 @@
-                                 _____  __   __ ______   _____  _     _ _     _
-                                |_____]   \_/   |     \ |     | |____/  |     |
-                                |          |    |_____/ |_____| |    \_ |_____|
+                             _____  __   __ ______   _____  _     _ _     _
+                            |_____]   \_/   |     \ |     | |____/  |     |
+                            |          |    |_____/ |_____| |    \_ |_____|
 
 # Pydoku Sudoku Solver
 
-[![CodeQL Advanced](https://github.com/blaholl/Pydoku/actions/workflows/codeql.yml/badge.svg)](https://github.com/blaholl/Pydoku/actions/workflows/codeql.yml)  [![Python application](https://github.com/blaholl/Pydoku/actions/workflows/python-app.yml/badge.svg)](https://github.com/blaholl/Pydoku/actions/workflows/python-app.yml)
+[![CodeQL Advanced](https://github.com/blaholl/Pydoku/actions/workflows/codeql.yml/badge.svg)](https://github.com/blaholl/Pydoku/actions/workflows/codeql.yml)  [![Python application](https://github.com/blaholl/Pydoku/actions/workflows/python-app.yml/badge.svg)](https://github.com/blaholl/Pydoku/actions/workflows/python-app.yml)  ![Python Version](https://img.shields.io/python/required-version-toml?tomlFilePath=https%3A%2F%2Fraw.githubusercontent.com%2Fblaholl%2FPydoku%2Fmain%2Fpyproject.toml)
 
 A complex, automated Sudoku puzzle solver that uses programmatic implementations of known Sudoku techniques rather than brute force.
 
@@ -14,7 +14,7 @@ To create a Sudoku solver that relies solely on logic, rather than any sort of p
 ## Test Status
 Testing is based on running the application against puzzles taken from the `Good Sudoku` app.  In the `Good` section of the app, every tenth puzzle is a more difficult "skull" puzzle that still only uses the techniques appropriate to that puzzle's level.
 
-The goal is to test against 100 games per category and then a further 100 "skull" games in each category.
+The goal is to test against 100 games per category and then a further 100 "skull" games for the `Pro`, `Impossible 1`, and `Impossible 2` categories, for a total of 800 test games.
 
 Current results:
 |  Complete | Level | Solves | Total | % |
@@ -23,9 +23,9 @@ Current results:
 | <ul><li>- [x] </li></ul> | Advanced | 100 | 100 | 100% |
 | <ul><li>- [x] </li></ul> | Expert | 100 | 100 | 100% |
 | <ul><li>- [x] </li></ul> | Pro | 100 | 100 | 100% |
-| <ul><li>- [ ] </li></ul> | Impossible 1 (Core) | 21 | 30 | 70% |
+| <ul><li>- [ ] </li></ul> | Impossible 1 (Core) | 43 | 50 | 86% |
 | <ul><li>- [ ] </li></ul> | Impossible 2 (Extended) | - | - | - |
-|  | **Total** | **421** | **430** | **97.91%** |
+|  | **Total** | **443** | **450** | **98.44%** |
 
 ## TODO
 ### Application
@@ -34,17 +34,18 @@ Current results:
   * [ ] Add module-level docs
   * [ ] Add sphinx pages
 * [ ] Logging
-  * [ ] Add logging to already-built commands
+  * [ ] Add logging to existing commands
 * [ ] CLI Options
   * [ ] Add tests for `Add` command
   * [x] Add `All` command
   * [ ] Add tests for `All` command
   * [ ] Add tests for `Solve` command
+* [ ] Build cache for storing technique results
 
 ### Gameplay
 * [ ] Build remainder of techniques
 * [ ] Add option to Board techniques to process individual containers and full sightlines
-* [ ] Add remaining Impossible 1 puzzles (starting at 131)
+* [ ] Add remaining Impossible 1 puzzles (50/100)
 * [ ] Add Impossible 2 puzzles
 * [ ] Abstract technique __call__ methods to iterate over an abstracted function in order to call a returning methods directly.
 * [ ] Add container attribute to `Result` class.
@@ -53,7 +54,7 @@ Current results:
 
 ### Implemented
 
-| 21 / 45 (46.67%) |
+| 22 / 42 (52.38%) |
 |-|
 
 <details>
@@ -74,15 +75,12 @@ Current results:
   * [x] Naked Quadruple
   * [x] Y-Wing
   * [x] Avoidable Rectangle
-* [ ] Impossible 1 (Core) (9/16)
+* [ ] Impossible 1 (Core) (10/13)
   * [x] XYZ-Wing
   * [x] Hidden Quadruple
   * [ ] Unique Rectangle
       * [x] Type 1
-      * [ ] Type 2a
-      * [ ] Type 2b
-      * [ ] Type 2c
-      * [ ] Type 2d
+      * [x] Type 2
       * [ ] Type 3 (Pointing Rectangle)
       * [ ] Type 4
       * [ ] Type 5
@@ -115,11 +113,14 @@ Current results:
 </details>
 
 ## Usage
-Pydoku uses a JSON-file to store its puzzles as a list-of-lists. The file is organized with the `level` of the puzzle as the top-level key and numbered keys corresponding with puzzle.
+Pydoku uses a JSON file to store its puzzles as a list-of-lists. The file is organized with the `level` of the puzzle as the top-level key and numbered keys corresponding with puzzle.
 
 ### Solve
 ```python
-Usage: pydoku solve [OPTIONS]
+Usage: pydoku solve [OPTIONS] [FILEPATH]
+
+Positional arguments:
+  [FILEPATH]  Path of the file to import. [Default: puzzles.json]
 
 Options:
   -l, --level [beginner|advanced|expert|pro|impossible|extended]
@@ -131,7 +132,7 @@ Options:
   --verify                        Flag to display container-level verification
                                   at end of run.
   -v, --verbose                   Flag to log level to INFO.
-  -d, --debug                     Flag to log level to DEBUG.
+  -d, --debug                     Flag to log level to DEBUG
   -h, --help                      Show this message and exit.
 ```
 
@@ -149,9 +150,9 @@ Options:
   -h, --help        Show this message and exit.
 ```
 
-### Run_all
+### Run-all
 ```python
-Usage: pydoku run_all [OPTIONS] [FILEPATH]
+Usage: pydoku run-all [OPTIONS] [FILEPATH]
 
 Positional arguments:
   [FILEPATH]  Path of the file to import. [Default: puzzles.json]
@@ -167,5 +168,22 @@ Options:
                                   at end of run.
   --loglevel [debug|info|warning|error|critical]
                                   Level of the puzzle to retrieve.
+  -h, --help                      Show this message and exit.
+```
+
+### Check
+```python
+Usage: pydoku check [OPTIONS] [FILEPATH]
+
+Positional arguments:
+  [FILEPATH]  Path of the file to import. [Default: puzzles.json]
+
+Options:
+  -l, --level [beginner|advanced|expert|pro|impossible|extended]
+                                  Level of the puzzle to retrieve.
+  -p, --puzzle INTEGER            Number of the puzzle to retrieve under each
+                                  level's top-level key.
+  --populate                      Populate the board or leave only initial
+                                  values.
   -h, --help                      Show this message and exit.
 ```
