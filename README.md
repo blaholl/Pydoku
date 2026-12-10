@@ -14,7 +14,7 @@ To create a Sudoku solver that relies solely on logic, rather than any sort of p
 ## Test Status
 Testing is based on running the application against puzzles taken from the `Good Sudoku` app.  In the `Good` section of the app, every tenth puzzle is a more difficult "skull" puzzle that still only uses the techniques appropriate to that puzzle's level.
 
-The goal is to test against 100 games per category and then a further 100 "skull" games in each category.
+The goal is to test against 100 games per category and then a further 100 "skull" games for the `Pro`, `Impossible 1`, and `Impossible 2` categories, for a total of 800 test games.
 
 Current results:
 |  Complete | Level | Solves | Total | % |
