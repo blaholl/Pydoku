@@ -23,9 +23,9 @@ Current results:
 | <ul><li>- [x] </li></ul> | Advanced | 100 | 100 | 100% |
 | <ul><li>- [x] </li></ul> | Expert | 100 | 100 | 100% |
 | <ul><li>- [x] </li></ul> | Pro | 100 | 100 | 100% |
-| <ul><li>- [ ] </li></ul> | Impossible 1 (Core) | 21 | 30 | 70% |
+| <ul><li>- [ ] </li></ul> | Impossible 1 (Core) | 40 | 50 | 80% |
 | <ul><li>- [ ] </li></ul> | Impossible 2 (Extended) | - | - | - |
-|  | **Total** | **421** | **430** | **97.91%** |
+|  | **Total** | **440** | **450** | **97.78%** |
 
 ## TODO
 ### Application
@@ -34,7 +34,7 @@ Current results:
   * [ ] Add module-level docs
   * [ ] Add sphinx pages
 * [ ] Logging
-  * [ ] Add logging to already-built commands
+  * [ ] Add logging to existing commands
 * [ ] CLI Options
   * [ ] Add tests for `Add` command
   * [x] Add `All` command
@@ -45,7 +45,7 @@ Current results:
 ### Gameplay
 * [ ] Build remainder of techniques
 * [ ] Add option to Board techniques to process individual containers and full sightlines
-* [ ] Add remaining Impossible 1 puzzles (starting at 131)
+* [ ] Add remaining Impossible 1 puzzles (50/100)
 * [ ] Add Impossible 2 puzzles
 * [ ] Abstract technique __call__ methods to iterate over an abstracted function in order to call a returning methods directly.
 * [ ] Add container attribute to `Result` class.
@@ -54,7 +54,7 @@ Current results:
 
 ### Implemented
 
-| 21 / 45 (46.67%) |
+| 22 / 42 (52.38%) |
 |-|
 
 <details>
@@ -75,15 +75,12 @@ Current results:
   * [x] Naked Quadruple
   * [x] Y-Wing
   * [x] Avoidable Rectangle
-* [ ] Impossible 1 (Core) (9/16)
+* [ ] Impossible 1 (Core) (10/13)
   * [x] XYZ-Wing
   * [x] Hidden Quadruple
   * [ ] Unique Rectangle
       * [x] Type 1
-      * [ ] Type 2a
-      * [ ] Type 2b
-      * [ ] Type 2c
-      * [ ] Type 2d
+      * [x] Type 2
       * [ ] Type 3 (Pointing Rectangle)
       * [ ] Type 4
       * [ ] Type 5

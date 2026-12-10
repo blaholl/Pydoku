@@ -70,7 +70,7 @@ def test_pro_puzzles(get_boards_from_file: Board) -> None:
 
 
 # @pytest.mark.skip("not yet implemented")
-@pytest.mark.parametrize("get_boards_from_file", [(i, "impossible") for i in range(1, 31)], indirect=True)
+@pytest.mark.parametrize("get_boards_from_file", [(i, "impossible") for i in range(1, 51)], indirect=True)
 def test_impossible_puzzles(get_boards_from_file: Board) -> None:
     board = get_boards_from_file
 

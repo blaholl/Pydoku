@@ -7,7 +7,7 @@ from typing import Generic, Self, override
 
 import more_itertools as mi
 
-# from ..utils import set_log
+from ..utils import set_log
 from .aux_containers import ConjugatePair, StrongLink
 from .cell import Cell
 
@@ -55,10 +55,17 @@ class Sightline:
 
     def propagate(self, ans: int) -> bool:
         result = False
-        open = {c for c in self.open if len(c) > 1}
+        open = {c for c in self.open if len(c) > 1 and ans in c}
         for cell in open:
-            # set_log(msg=f"Removing `{ans}` from Cell(idx={cell.idx}, {cell.pos})", fn="propagate")
+            set_log(msg=f"Removing `{ans}` from Cell({cell.pos})", fn="propagate")
             cell.pop(ans)
+            # if len(cell) == 1:
+            # cell.solve(mi.only(cell.can))
+            # s = Solved(cell)
+            # set_log(
+            #     msg=f"Setting solution {set_result(s)}",
+            #     fn="propagate",
+            # )
 
         return result
 

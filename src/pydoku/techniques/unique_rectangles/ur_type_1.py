@@ -58,7 +58,7 @@ class UniqueRectangleType1(Technique):
 
         yield NoOp()
 
-    def type_1(self, p1: Cell, p2: Cell) -> Result:
+    def type_1(self, p1: Cell, p2: Cell) -> Generator[Excluded, None, NoOp]:
         t: Cell = None
         super: Cell = None
         orient: str = Orient.COLUMN if self.ranks else Orient.ROW
@@ -97,9 +97,6 @@ class UniqueRectangleType1(Technique):
         else:
             yield Excluded(cells=[super], to_exclude=p1.can)
 
-    def type_2(self, p1: Cell, p2: Cell) -> Result:
-        return NoOp()
-
     def type_3(self, p1: Cell, p2: Cell) -> Result:
         return NoOp()
 
@@ -110,15 +107,15 @@ class UniqueRectangleType1(Technique):
         return NoOp()
 
     def get_sl(self, cell: Cell, orientation: Orient, open_cells: bool = False) -> list[Cell]:
-        """Retrieves the partial :type:`Sightline` of a :type:`Cell` based on the orientation.
+        """Retrieves the partial :class:`Sightline` of a :class:`Cell` based on the orientation.
 
         Args:
-            cell (Cell): :type:`Cell` for which to retrieve the partial :type:`Sightline`.
-            orientation (Orient): _description_
-            open_cells (bool, optional): _description_. Defaults to False.
+            cell (Cell): :class:`Cell` for which to retrieve the partial :class:`Sightline`.
+            orientation (Orient): If the :class:`Chute` runs along :class:`Row`-wise or :class:`Column`-wise.
+            open_cells (bool, optional): If only open cells should be returned. Defaults to False.
 
         Returns:
-            list[Cell]: Cells in the specified :type:`Container`.
+            list[Cell]: Cells in the specified :class:`Container`.
         """
         match orientation:
             case Orient.ROW:

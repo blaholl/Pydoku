@@ -1,5 +1,4 @@
 import itertools as it
-import logging
 from collections.abc import Callable, Iterable
 from functools import singledispatchmethod
 from pathlib import Path
@@ -17,7 +16,7 @@ from .cell import Cell
 from .containers import *
 
 type Puzzle = list[int]
-"""Generic puzzle type"""
+"""Generic puzzle type alias"""
 
 
 class Board:
@@ -220,7 +219,6 @@ class Board:
         )
 
     def _gather_stats(self) -> Stats:
-        set_log(msg="Collecting stats", level=logging.INFO, fn="gather_stats")
         solutions = {i: 0 for i in range(1, 10)}
         rows, cols, houses = {}, {}, {}
         for cell in self.index.values():

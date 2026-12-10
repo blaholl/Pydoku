@@ -1,5 +1,9 @@
 import sys
 
+SPECIAL_CHARACTERS: str = ".+-*/="
+
+MAP: dict[str, str] = {".": "000", "=": "00"}
+
 
 def input_row(row_num: int) -> list[int]:
     row = input(f"Row {row_num} > ")
@@ -11,6 +15,9 @@ def input_row(row_num: int) -> list[int]:
             print("help")
             sys.exit(0)
         case _:
+            if any(char in row for char in MAP):
+                row = check_special_characters(row)
+
             if not row.isnumeric():
                 print("Invalid input, please try again.")
                 input_row(row_num)
@@ -20,6 +27,13 @@ def input_row(row_num: int) -> list[int]:
                 return valid_row
             else:
                 input_row(row_num)
+
+
+def check_special_characters(row: str) -> str:
+    for char in row:
+        row = row.replace(char, MAP.get(char, char))
+
+    return row
 
 
 def validate_row(row_str: str) -> list[int]:

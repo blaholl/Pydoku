@@ -163,10 +163,10 @@ class Cell:
         return f"[{','.join(str(c) for c in self.can)}] / [{','.join(str(e) for e in self.exc)}]"
 
     def __hash__(self) -> int:
-        """_summary_
+        """Internal hashing function for allowing :class:`Cell` objects to become :set:`set` members.
 
         Returns:
-            int: _description_
+            int: Derived hash value.
         """
         return hash((self.idx, self.solved, self.solution))
 
@@ -273,17 +273,25 @@ class Cell:
             raise IllegalAnswerError(f"{answer} is in Cell({self.pos!s})'s exclusion list")
 
     def sees(self, other: Cell) -> bool:
-        """_summary_
+        """Checks if one :class:`Cell` can see another.
 
         Args:
-            other (Cell): _description_
+            other (Cell): The :class:`Cell` to check against.
 
         Returns:
-            bool: _description_
+            bool: :const:`True` if the cells can see each other.
         """
         return any([self.row == other.row, self.col == other.col, self.house == other.house])
 
     def equals(self, other: Cell) -> bool:
+        """Checks if two :class:`Cell` objects are identical.
+
+        Args:
+            other (Cell): The :class:`Cell` to check against.
+
+        Returns:
+            bool: :const:`True` if the cells are identical.
+        """
         return (self.idx, self.row, self.col, self.house) == (
             other.idx,
             other.row,
@@ -292,34 +300,34 @@ class Cell:
         )
 
     def shares_row(self, other: Cell) -> bool:
-        """_summary_
+        """Checks if a :class:`Cell` shaares a :class:`Row` with another :class:`Cell`.
 
         Args:
-            other (Cell): _description_
+            other (Cell): The :class:`Cell` to check against.
 
         Returns:
-            bool: _description_
+            bool: :const:`True` if the cells share a :class:`Row`.
         """
         return self.row == other.row
 
     def shares_col(self, other: Cell) -> bool:
-        """_summary_
+        """Checks if a :class:`Cell` shaares a :class:`Column` with another :class:`Cell`.
 
         Args:
-            other (Cell): _description_
+            other (Cell): The :class:`Cell` to check against.
 
         Returns:
-            bool: _description_
+            bool:  :const:`True` if the cells share a :class:`Column`.
         """
         return self.col == other.col
 
     def shares_house(self, other: Cell) -> bool:
-        """_summary_
+        """Checks if a :class:`Cell` shaares a :class:`House` with another :class:`Cell`.
 
         Args:
-            other (Cell): _description_
+            other (Cell): The :class:`Cell` to check against.
 
         Returns:
-            bool: _description_
+            bool:  :const:`True` if the cells share a :class:`House`.
         """
         return self.house == other.house

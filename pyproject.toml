@@ -1,7 +1,7 @@
 [project]
 name = "pydoku"
 dynamic = ['version']
-description = "Add your description here"
+description = "A complex, automated Sudoku puzzle solver that uses programmatic implementations of known Sudoku techniques rather than brute force."
 readme = "README.md"
 authors = [
     { name = "TrailM1x", email = "narcissismsmiles@gmail.com" }
