@@ -50,7 +50,7 @@ class UniqueRectangleType2(Technique):
             for p1, p2 in it.chain.from_iterable(pairs):
                 p1: Cell
                 p2: Cell
-                if p1.idx == p2.idx:
+                if p1.idx == p2.idx or not p1.shares_house(p2):
                     continue
 
                 yield from self.type_2(p1, p2)
@@ -88,6 +88,9 @@ class UniqueRectangleType2(Technique):
                 t2 = next(iter(t2))
 
         if not (t1 and t2):
+            return NoOp()
+
+        if not t1.shares_house(t2):
             return NoOp()
 
         diff = (set(t1.can) - set(p1.can)) | (set(t2.can) - set(p2.can))

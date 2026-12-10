@@ -244,12 +244,8 @@ class Board:
             fn="evaluate_result",
         )
         if result.cell.sightline.propagate(result.cell.solution):
-            self.check_hidden_single(
-                self.rows[result.cell.row].open
-                + self.columns[result.cell.col].open
-                + self.houses[result.cell.house].open
-            )
             self.check_naked_single()
+            # self.check_hidden_single()
 
     @evaluate_result.register(Excluded)
     def _(self, result: Excluded) -> None:
@@ -285,6 +281,7 @@ class Board:
 
         return wrapper
 
+    # @cleanup
     def check_naked_single(self) -> bool:
         result: bool = False
 
@@ -299,13 +296,11 @@ class Board:
 
         return result
 
-    @cleanup
-    def check_hidden_single(self, containers: list[Container] | None = None) -> bool:
+    # @cleanup
+    def check_hidden_single(self) -> bool:
         result: bool = False
-        if not containers:
-            containers = self.open
 
-        for container in containers:
+        for container in self.open:
             for hs in HiddenSingle(container):
                 hs: Solved | NoOp
                 self.evaluate_result(hs)

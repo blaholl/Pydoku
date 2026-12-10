@@ -92,13 +92,13 @@ def run_all(
         try:
             solver.solve()
         except (MultipleSolutionError, IllegalAnswerError, EmptyCellError) as e:
-            print(f"{i}: Failed - {e}")
+            print(f"{i:02d}: Failed - {e}")
             continue
 
         if view:
-            print(f"{i}: {board.show(verify=False, print_verify=verify)}")
+            print(f"{i:02d}: {board.show(verify=False, print_verify=verify)}")
         else:
-            print(f"{i}: {board.verify()}")
+            print(f"{i:02d}: {board.verify()}")
 
 
 def open_file(filename: Path, level: Level) -> dict[int, list[list[int]]]:

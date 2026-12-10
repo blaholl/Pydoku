@@ -105,16 +105,16 @@ class Solver:
                 pass
 
         if self.board.check_locked_candidate():
-            self.board.check_hidden_double()
-            self.board.check_naked_double()
+            # self.board.check_hidden_double()
+            # self.board.check_naked_double()
             if self.cleanup():
                 return True
             else:
                 pass
 
         if self.board.check_pointing_tuple():
-            self.board.check_hidden_double()
-            self.board.check_naked_double()
+            # self.board.check_hidden_double()
+            # self.board.check_naked_double()
             if self.cleanup():
                 return True
             else:

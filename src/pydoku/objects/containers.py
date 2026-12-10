@@ -59,6 +59,7 @@ class Sightline:
         for cell in open:
             set_log(msg=f"Removing `{ans}` from Cell({cell.pos})", fn="propagate")
             cell.pop(ans)
+            # result = True
             # if len(cell) == 1:
             # cell.solve(mi.only(cell.can))
             # s = Solved(cell)

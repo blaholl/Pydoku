@@ -10,7 +10,7 @@ from pydoku.utils.logger import logger
 logger.setLevel("ERROR")
 
 
-@pytest.skip("Large tests - skipping in bulk tests", allow_module_level=True)
+# @pytest.skip("Large tests - skipping in bulk tests", allow_module_level=True)
 @pytest.fixture(params=["puzzle", "level"])
 def get_boards_from_file(request: pytest.FixtureRequest) -> Generator[Board]:
     puzzle, level = request.param
