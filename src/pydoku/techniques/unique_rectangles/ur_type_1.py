@@ -5,11 +5,12 @@ from typing import TYPE_CHECKING
 
 import more_itertools as mi
 
-from ...objects.containers import Chute, Column, Orient, Rank, Row
+from ...objects.containers import Chute, Orient, Rank
 from ...utils import set_log
 from ...utils.policies import Policy
 from ...utils.result import Excluded, NoOp, Result, Solved
 from ..technique import Technique
+from .utils import get_sl
 
 if TYPE_CHECKING:
     from ...objects import Cell
@@ -63,15 +64,15 @@ class UniqueRectangleType1(Technique):
         super: Cell = None
         orient: str = Orient.COLUMN if self.ranks else Orient.ROW
 
-        if m1 := [c for c in self.get_sl(p1, orient, True) if c == p1 and c == p2 and not (c.shares_house(p1))]:
+        if m1 := [c for c in get_sl(p1, orient, True) if c == p1 and c == p2 and not (c.shares_house(p1))]:
             t: Cell = mi.only(m1)
-        if m2 := [c for c in self.get_sl(p2, orient, True) if c == p2 and c == p1 and not (c.shares_house(p2))]:
+        if m2 := [c for c in get_sl(p2, orient, True) if c == p2 and c == p1 and not (c.shares_house(p2))]:
             t: Cell = mi.only(m2)
 
         if not t:
             return NoOp()
 
-        if s := [c for c in self.get_sl(t, self.flip(orient), True) if set(c.can) > set(t.can) and c.shares_house(t)]:
+        if s := [c for c in get_sl(t, orient.flip(), True) if set(c.can) > set(t.can) and c.shares_house(t)]:
             super: Cell = mi.only(s) if len(s) == 1 else super
 
         if not super:
@@ -96,36 +97,3 @@ class UniqueRectangleType1(Technique):
             yield Solved(super)
         else:
             yield Excluded(cells=[super], to_exclude=p1.can)
-
-    def type_3(self, p1: Cell, p2: Cell) -> Result:
-        return NoOp()
-
-    def type_4(self, p1: Cell, p2: Cell) -> Result:
-        return NoOp()
-
-    def type_5(self, p1: Cell, p2: Cell) -> Result:
-        return NoOp()
-
-    def get_sl(self, cell: Cell, orientation: Orient, open_cells: bool = False) -> list[Cell]:
-        """Retrieves the partial :class:`Sightline` of a :class:`Cell` based on the orientation.
-
-        Args:
-            cell (Cell): :class:`Cell` for which to retrieve the partial :class:`Sightline`.
-            orientation (Orient): If the :class:`Chute` runs along :class:`Row`-wise or :class:`Column`-wise.
-            open_cells (bool, optional): If only open cells should be returned. Defaults to False.
-
-        Returns:
-            list[Cell]: Cells in the specified :class:`Container`.
-        """
-        match orientation:
-            case Orient.ROW:
-                sl: Row = cell.sightline.row
-            case Orient.COLUMN:
-                sl: Column = cell.sightline.col
-
-        return sl.open if open_cells else sl
-
-    def flip(self, orientation: Orient) -> str:
-        if orientation == Orient.ROW:
-            return Orient.COLUMN
-        return Orient.ROW

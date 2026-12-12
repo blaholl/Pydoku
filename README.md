@@ -23,9 +23,9 @@ Current results:
 | <ul><li>- [x] </li></ul> | Advanced | 100 | 100 | 100% |
 | <ul><li>- [x] </li></ul> | Expert | 100 | 100 | 100% |
 | <ul><li>- [x] </li></ul> | Pro | 100 | 100 | 100% |
-| <ul><li>- [ ] </li></ul> | Impossible 1 (Core) | 43 | 50 | 86% |
+| <ul><li>- [ ] </li></ul> | Impossible 1 (Core) | 61 | 75 | 81.33% |
 | <ul><li>- [ ] </li></ul> | Impossible 2 (Extended) | - | - | - |
-|  | **Total** | **443** | **450** | **98.44%** |
+|  | **Total** | **461** | **475** | **96.84%** |
 
 ## TODO
 ### Application
@@ -163,11 +163,13 @@ Options:
   -s, --start INTEGER             Puzzle to start from
   -r, --range INTEGER             Specified range to only run a subset of the
                                   total number of puzzles.
-  -t, --threads INTEGER           Number of threads to use.
   --verify                        Flag to display container-level verification
                                   at end of run.
   --loglevel [debug|info|warning|error|critical]
                                   Level of the puzzle to retrieve.
+  --view                          View the completed puzzle.
+  --stats                         View completion stats.
+  --timer                         View total time.
   -h, --help                      Show this message and exit.
 ```
 

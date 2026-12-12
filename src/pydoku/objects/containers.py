@@ -54,6 +54,14 @@ class Sightline:
         return mi.flatten([self.row.closed, self.col.closed, self.house.closed])
 
     def propagate(self, ans: int) -> bool:
+        """Remove a solution from the :class:`Cell`s within the :class:`Sightline` of a solved :class:`Cell`.
+
+        Args:
+            ans (int): The solution to a :class:`Cell` in the given :class:`Cell`'s :class:`Sightline`.
+
+        Returns:
+            bool: :const:`True` if the answer if removed from any cells.
+        """
         result = False
         open = {c for c in self.open if len(c) > 1 and ans in c}
         for cell in open:
@@ -70,23 +78,19 @@ class Sightline:
 
         return result
 
-    def collapse(self) -> set[Cell]:
-        return set(
-            mi.flatten(
-                [
-                    (c for c in self.row.open),
-                    (c for c in self.col.open),
-                    (c for c in self.house.open),
-                ]
-            )
-        )
-
 
 class Orient(StrEnum):
+    """Enum class to tracking the row-wise or column-wise orientation a set of :class:`Cell`s."""
+
     ROW = "row"
     COLUMN = "col"
 
     def flip(self) -> Self:
+        """Helper function to flip the orientation of a :class:`Cell` set in order to get an intersecting :class:`Sightline`.
+
+        Returns:
+            str: The opposite value.
+        """
         if self == self.ROW:
             return self.COLUMN
         else:

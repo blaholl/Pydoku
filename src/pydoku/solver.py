@@ -229,11 +229,11 @@ class Solver:
                 pass
 
     def find_hidden_rectangles(self) -> bool:
-        if self.board.check_hidden_rectangle_type_1():
-            if self.cleanup():
-                return True
-            else:
-                pass
+        # if self.board.check_hidden_rectangle_type_1():
+        #     if self.cleanup():
+        #         return True
+        #     else:
+        #         pass
 
         if self.board.check_hidden_rectangle_type_2():
             if self.cleanup():

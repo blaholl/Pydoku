@@ -23,6 +23,8 @@ from .tuples import LockedCandidate as LockedCandidate
 from .tuples import PointingTuple as PointingTuple
 from .unique_rectangles.ur_type_1 import UniqueRectangleType1 as UniqueRectangleType1
 from .unique_rectangles.ur_type_2 import UniqueRectangleType2 as UniqueRectangleType2
+from .unique_rectangles.ur_type_3 import UniqueRectangleType3 as UniqueRectangleType3
+from .unique_rectangles.ur_type_4 import UniqueRectangleType4 as UniqueRectangleType4
 from .wings import XWing as XWing
 from .wings import XYZWing as XYZWing
 from .wings import YWing as YWing
@@ -47,6 +49,8 @@ __all__ = [
     "Swordfish",
     "UniqueRectangleType1",
     "UniqueRectangleType2",
+    "UniqueRectangleType3",
+    "UniqueRectangleType4",
     "XWing",
     "XYZWing",
     "YWing",

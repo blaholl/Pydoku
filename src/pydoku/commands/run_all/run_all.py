@@ -1,4 +1,5 @@
 import json
+import time
 from pathlib import Path
 
 import click
@@ -59,6 +60,20 @@ CONTEXT_SETTINGS = {"help_option_names": ["-h", "--help"]}
     default=False,
     help="View the completed puzzle.",
 )
+@click.option(
+    "--stats",
+    type=click.BOOL,
+    is_flag=True,
+    default=False,
+    help="View completion stats.",
+)
+@click.option(
+    "--timer",
+    type=click.BOOL,
+    is_flag=True,
+    default=False,
+    help="View total time.",
+)
 def run_all(
     filepath: Path,
     level: str,
@@ -67,6 +82,8 @@ def run_all(
     start: int,
     loglevel: LogLevel = LogLevel.WARNING,
     view: bool = False,
+    stats: bool = False,
+    timer: bool = False,
 ) -> None:
     """
 
@@ -76,6 +93,9 @@ def run_all(
     |          |    |_____/ |_____| |    \_ |_____|
     """  # noqa: W605
     logger.setLevel(loglevel.upper())
+
+    stats_dict: dict[str, int] = {"solved": 0, "unsolved": 0, "failed": 0}
+    now = time.time()
     puzzles = open_file(filename=filepath, level=level)
     if range == -1:
         range = 101
@@ -91,14 +111,38 @@ def run_all(
 
         try:
             solver.solve()
+            if board.verify() is True:
+                stats_dict["solved"] += 1
+            if board.verify() is False:
+                stats_dict["unsolved"] += 1
         except (MultipleSolutionError, IllegalAnswerError, EmptyCellError) as e:
-            print(f"{i:02d}: Failed - {e}")
+            stats_dict["failed"] += 1
+            if view:
+                print(f"{i:02d}: Failed - {e}")
             continue
 
         if view:
-            print(f"{i:02d}: {board.show(verify=False, print_verify=verify)}")
-        else:
-            print(f"{i:02d}: {board.verify()}")
+            if verify:
+                print(f"{i:02d}: {board.show(verify=False, print_verify=verify)}")
+            else:
+                print(f"{i:02d}: {board.verify()}")
+
+    end = time.time()
+    if stats:
+        total: int = sum(stats_dict.values())
+        success: float = stats_dict.get("solved") / total
+        print()
+        print(f"Total puzzles: {total}")
+        print()
+        print(f"Successful solves: {stats_dict.get('solved')}")
+        print(f"Unsuccessful solves: {stats_dict.get('unsolved')}")
+        if stats_dict.get("failed"):
+            print(f"Failures: {stats_dict.get('solved')}")
+        print()
+        print(f"Success rate: {success * 100:.02f}%")
+
+    if timer:
+        print(f"Solve time: {end - now:.02f} seconds.")
 
 
 def open_file(filename: Path, level: Level) -> dict[int, list[list[int]]]:

@@ -5,12 +5,13 @@ from functools import cache
 import more_itertools as mi
 
 from ...objects.cell import Cell
-from ...objects.containers import Chute, Column, Orient, Rank, Row
+from ...objects.containers import Chute, Orient, Rank
 
 # from ...utils import set_log
 from ...utils.policies import Policy
 from ...utils.result import Excluded, NoOp, Result
 from ..technique import Technique
+from .utils import get_sl
 
 
 @cache
@@ -63,13 +64,13 @@ class UniqueRectangleType2(Technique):
 
         if m1 := [
             c
-            for c in self.get_sl(p1, orient, True)
+            for c in get_sl(p1, orient, True)
             if (set(c.can) > set(p1.can) and set(c.can) > set(p2.can)) and not (c.shares_house(p1))
         ]:
             t1: Cell = mi.only(m1) if len(m1) == 1 else m1
         if m2 := [
             c
-            for c in self.get_sl(p2, orient, True)
+            for c in get_sl(p2, orient, True)
             if (set(c.can) > set(p2.can) and set(c.can) > set(p1.can)) and not (c.shares_house(p2))
         ]:
             t2: Cell = mi.only(m2) if len(m2) == 1 else m2
@@ -110,22 +111,3 @@ class UniqueRectangleType2(Technique):
             return NoOp()
 
         yield Excluded(t_sl, diff)
-
-    def get_sl(self, cell: Cell, orientation: Orient, open_cells: bool = False) -> list[Cell]:
-        """Retrieves the partial :class:`Sightline` of a :class:`Cell` based on the orientation.
-
-        Args:
-            cell (Cell): :class:`Cell` for which to retrieve the partial :class:`Sightline`.
-            orientation (Orient): If the :class:`Chute` runs along :class:`Row`-wise or :class:`Column`-wise.
-            open_cells (bool, optional): If only open cells should be returned. Defaults to False.
-
-        Returns:
-            list[Cell]: Cells in the specified :class:`Container`.
-        """
-        match orientation:
-            case Orient.ROW:
-                sl: Row = cell.sightline.row
-            case Orient.COLUMN:
-                sl: Column = cell.sightline.col
-
-        return sl.open if open_cells else sl

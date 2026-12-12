@@ -5,13 +5,13 @@
 === Added
 * Added `UniqueRectangle-Type2` technique and test puzzles.
 * Added function to `add_puzzle` command to allow for inputting special characters that expand out to variable-length `0` replacements.
-* Added 20 more `Impossible` puzzles.
+* Added 45 more `Impossible` puzzles.
 
 === Updated
 * Updated `solver` with new techniques.
 * Updated README.
 * Updated docstrings and other documentation.
-* Updated cli commandx and arguments.
+* Updated cli commands and arguments.
 
 == 0.1.2 (2026-12-09)
 

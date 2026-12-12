@@ -62,7 +62,7 @@ class HiddenRectangleType1(Technique):
                 len({c1.row, c2.row, cells2[0].row, cells2[1].row}) != 2
                 or len({c1.col, c2.col, cells2[0].col, cells2[1].col}) != 2
                 or len({c1.house, c2.house, cells2[0].house, cells2[1].house}) != 2
-                and any([cells2[0].shares_col(cells2[1]), cells2[0].shares_col(cells2[1])])
+                and not (cells2[0].shares_row(cells2[1]) and cells2[0].shares_col(cells2[1]))
             ):
                 continue
 
@@ -155,6 +155,7 @@ class HiddenRectangleType3(Technique):
                 continue
 
             for i in counts:
+                i: int
                 candidates: list[Cell] = [c for c in house if i in c]
                 if len(candidates) != 2:
                     continue
@@ -180,6 +181,22 @@ class HiddenRectangleType3(Technique):
 
                 if bvcs[0] != bvcs[1] or Policy.shares_any(bvcs):
                     continue
+
+                if (
+                    len({c1.row, c2.row, bvcs[0].row, bvcs[1].row}) != 2
+                    or len({c1.col, c2.col, bvcs[0].col, bvcs[1].col}) != 2
+                    or len({c1.house, c2.house, bvcs[0].house, bvcs[1].house}) != 2
+                    or any(
+                        [
+                            (c1.shares_row(bvcs[1]) and c2.shares_row(bvcs[0]))
+                            or (c1.shares_col(bvcs[1]) and c2.shares_col(bvcs[0]))
+                        ]
+                    )
+                ):
+                    continue
+
+                # diff = [c.can for c in bvcs]
+                # print(diff)
 
                 for bvc in bvcs:
                     bvc.solve(i)

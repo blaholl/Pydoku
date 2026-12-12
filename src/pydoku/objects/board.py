@@ -270,13 +270,13 @@ class Board:
 
     def cleanup(func: Callable[...]) -> None:
         def wrapper(self) -> Callable[[None], bool]:
-            # set_log(msg=f"Entering {func.__name__}", fn="cleanup")
+            set_log(msg=f"Entering {func.__name__}", fn="cleanup")
             res: bool = func(self)
 
             if res is True:
                 self._get_all_bival_cells()
                 self._gather_stats()
-            # set_log(msg=f"Exiting {func.__name__}", fn="cleanup")
+            set_log(msg=f"Exiting {func.__name__}", fn="cleanup")
             return res
 
         return wrapper
@@ -733,10 +733,50 @@ class Board:
         for ur in UniqueRectangleType2(it.chain.from_iterable([files, ranks])):
             self.evaluate_result(ur)
             if not isinstance(ur, NoOp):
-                ur: Excluded | Solved
+                ur: Excluded
                 set_log(
                     msg=set_result(ur),
                     fn="check_unique_rectangle_type_2",
+                )
+                result = True
+
+        return result
+
+    @cleanup
+    def check_unique_rectangle_type_3(self) -> bool:
+        result: bool = False
+        self._get_all_bival_cells()
+
+        files: tuple[File] = it.combinations(self.files, r=2)
+        ranks: tuple[Rank] = it.combinations(self.ranks, r=2)
+
+        for ur in UniqueRectangleType3(it.chain.from_iterable([files, ranks])):
+            self.evaluate_result(ur)
+            if not isinstance(ur, NoOp):
+                ur: Excluded
+                set_log(
+                    msg=set_result(ur),
+                    fn="check_unique_rectangle_type_3",
+                )
+                result = True
+
+        return result
+
+    @cleanup
+    def check_unique_rectangle_type_4(self) -> bool:
+        result: bool = False
+        self._get_all_bival_cells()
+
+        files: tuple[File] = it.combinations(self.files, r=2)
+        ranks: tuple[Rank] = it.combinations(self.ranks, r=2)
+
+        for ur in UniqueRectangleType4(it.chain.from_iterable([files, ranks])):
+            self.evaluate_result(ur)
+            if not isinstance(ur, NoOp):
+                ur: Excluded
+                set_log(
+                    msg=set_result(ur),
+                    fn="check_unique_rectangle_type_4",
                 )
                 result = True
 
