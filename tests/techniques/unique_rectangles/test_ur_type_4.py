@@ -36,7 +36,6 @@ def test_ur_type_4_1(get_board_from_file: Board) -> None:
     assert all(4 in board.rows[7][i] for i in [6, 9])
     assert all(3 not in board.rows[8][i] for i in [6, 9])
     assert all(4 in board.rows[8][i] for i in [6, 9])
-    board.show()
 
 
 @pytest.mark.parametrize(
@@ -55,15 +54,12 @@ def test_ur_type_4_2(get_board_from_file: Board) -> None:
     assert all(7 in board.houses[5][i] for i in [2, 5])
 
     res = board.check_unique_rectangle_type_4()
-    print(res)
-    # assert res is True
+    assert res is True
 
-    # assert all(4 in board.houses[6][i] for i in [1, 4])
-    # assert all(7 in board.houses[6][i] for i in [1, 4])
-    # assert all(4 not in board.houses[5][i] for i in [2, 5])
-    # assert all(7 in board.houses[5][i] for i in [2, 5])
-
-    board.show()
+    assert all(4 in board.houses[6][i] for i in [1, 4])
+    assert all(7 in board.houses[6][i] for i in [1, 4])
+    assert all(4 not in board.houses[5][i] for i in [2, 5])
+    assert all(7 in board.houses[5][i] for i in [2, 5])
 
 
 @pytest.mark.parametrize(
