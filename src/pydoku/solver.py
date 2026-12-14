@@ -228,12 +228,30 @@ class Solver:
             else:
                 pass
 
-    def find_hidden_rectangles(self) -> bool:
-        # if self.board.check_hidden_rectangle_type_1():
+        # if self.board.check_unique_rectangle_type_3():
         #     if self.cleanup():
         #         return True
         #     else:
         #         pass
+
+        if self.board.check_unique_rectangle_type_4():
+            if self.cleanup():
+                return True
+            else:
+                pass
+
+        # if self.board.check_unique_rectangle_type_5():
+        #     if self.cleanup():
+        #         return True
+        #     else:
+        #         pass
+
+    def find_hidden_rectangles(self) -> bool:
+        if self.board.check_hidden_rectangle_type_1():
+            if self.cleanup():
+                return True
+            else:
+                pass
 
         if self.board.check_hidden_rectangle_type_2():
             if self.cleanup():

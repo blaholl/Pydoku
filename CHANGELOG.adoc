@@ -5,7 +5,8 @@
 === Added
 * Added `UniqueRectangle-Type2` technique and test puzzles.
 * Added function to `add_puzzle` command to allow for inputting special characters that expand out to variable-length `0` replacements.
-* Added 45 more `Impossible` puzzles.
+* Addedremaining 70 `Impossible` puzzles.
+* Added `UniqueRectangle-Type4` technique and test puzzles.
 
 === Updated
 * Updated `solver` with new techniques.

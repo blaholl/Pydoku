@@ -23,9 +23,9 @@ Current results:
 | <ul><li>- [x] </li></ul> | Advanced | 100 | 100 | 100% |
 | <ul><li>- [x] </li></ul> | Expert | 100 | 100 | 100% |
 | <ul><li>- [x] </li></ul> | Pro | 100 | 100 | 100% |
-| <ul><li>- [ ] </li></ul> | Impossible 1 (Core) | 61 | 75 | 81.33% |
+| <ul><li>- [ ] </li></ul> | Impossible 1 (Core) | 89 | 100 | 89% |
 | <ul><li>- [ ] </li></ul> | Impossible 2 (Extended) | - | - | - |
-|  | **Total** | **461** | **475** | **96.84%** |
+|  | **Total** | **489** | **500** | **97.80%** |
 
 ## TODO
 ### Application
@@ -37,7 +37,6 @@ Current results:
   * [ ] Add logging to existing commands
 * [ ] CLI Options
   * [ ] Add tests for `Add` command
-  * [x] Add `All` command
   * [ ] Add tests for `All` command
   * [ ] Add tests for `Solve` command
 * [ ] Build cache for storing technique results
@@ -45,7 +44,6 @@ Current results:
 ### Gameplay
 * [ ] Build remainder of techniques
 * [ ] Add option to Board techniques to process individual containers and full sightlines
-* [ ] Add remaining Impossible 1 puzzles (50/100)
 * [ ] Add Impossible 2 puzzles
 * [ ] Abstract technique __call__ methods to iterate over an abstracted function in order to call a returning methods directly.
 * [ ] Add container attribute to `Result` class.
@@ -54,7 +52,7 @@ Current results:
 
 ### Implemented
 
-| 22 / 42 (52.38%) |
+| 23 / 42 (54.76%) |
 |-|
 
 <details>
@@ -82,7 +80,7 @@ Current results:
       * [x] Type 1
       * [x] Type 2
       * [ ] Type 3 (Pointing Rectangle)
-      * [ ] Type 4
+      * [x] Type 4
       * [ ] Type 5
   * [x] Hidden Rectangle
     * [x] Type 1
@@ -166,10 +164,10 @@ Options:
   --verify                        Flag to display container-level verification
                                   at end of run.
   --loglevel [debug|info|warning|error|critical]
-                                  Level of the puzzle to retrieve.
+                                  Log level.
   --view                          View the completed puzzle.
   --stats                         View completion stats.
-  --timer                         View total time.
+  --timer                         View total execution time.
   -h, --help                      Show this message and exit.
 ```
 

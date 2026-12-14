@@ -51,7 +51,7 @@ CONTEXT_SETTINGS = {"help_option_names": ["-h", "--help"]}
     "--loglevel",
     type=click.Choice(LogLevel, case_sensitive=False),
     default=LogLevel.WARNING,
-    help="Level of the puzzle to retrieve.",
+    help="Log level.",
 )
 @click.option(
     "--view",
@@ -72,7 +72,7 @@ CONTEXT_SETTINGS = {"help_option_names": ["-h", "--help"]}
     type=click.BOOL,
     is_flag=True,
     default=False,
-    help="View total time.",
+    help="View total execution time.",
 )
 def run_all(
     filepath: Path,
