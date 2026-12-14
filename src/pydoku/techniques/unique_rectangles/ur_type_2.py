@@ -88,7 +88,7 @@ class UniqueRectangleType2(Technique):
             if len(t2) == 1:
                 t2 = next(iter(t2))
 
-        if not (t1 and t2):  # or any([isinstance(t1, set), isinstance(t2, set)]):
+        if not (t1 and t2):
             return NoOp()
 
         if not t1.shares_house(t2):

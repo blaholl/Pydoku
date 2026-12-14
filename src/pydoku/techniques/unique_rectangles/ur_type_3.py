@@ -12,8 +12,9 @@ from ..technique import Technique
 from .utils import get_orientation, get_sl
 
 
-@cache
 class UniqueRectangleType3(Technique):
+    """Callable class to check for Unique Rectangle Type 3."""
+
     def __init__(self, chutes: tuple[Chute]) -> None:
         super().__init__(chutes)
         self.chutes: tuple[Chute] = chutes

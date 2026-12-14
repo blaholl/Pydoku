@@ -29,7 +29,7 @@ def test_ur_type_2_1(get_board_from_file: Board) -> None:
     assert all(5 in board.houses[6][i] for i in [8, 9])
     assert all(8 in board.houses[6][i] for i in [7, 8, 9])
 
-    res = board.check_unique_rectangle_type_2()
+    res = board.unique_rectangle_type_2()
     assert res is True
 
     assert all(5 in board.houses[9][i] for i in [5, 6])
@@ -51,7 +51,7 @@ def test_ur_type_2_2(get_board_from_file: Board) -> None:
     # House 4 4,7
     # House 7 3,4,7
     board.houses[7][2].pop(8)
-    board.check_naked_double()
+    board.naked_double()
     assert all(4 in board.houses[4][i] for i in [8, 9])
     assert all(7 in board.houses[4][i] for i in [8, 9])
 
@@ -59,7 +59,7 @@ def test_ur_type_2_2(get_board_from_file: Board) -> None:
     assert all(4 in board.houses[7][i] for i in [2, 3])
     assert all(7 in board.houses[7][i] for i in [2, 3])
 
-    res = board.check_unique_rectangle_type_2()
+    res = board.unique_rectangle_type_2()
     assert res is True
 
     assert all(4 in board.houses[4][i] for i in [8, 9])
@@ -80,7 +80,7 @@ def test_ur_type_2_3(get_board_from_file: Board) -> None:
     board: Board = get_board_from_file
     # House 1 1,8
     # House 3 1,2,8
-    board.check_hidden_double()
+    board.hidden_double()
     board.houses[3][1].pop(7)
 
     assert all(1 in board.houses[1][i] for i in [2, 5])
@@ -91,7 +91,7 @@ def test_ur_type_2_3(get_board_from_file: Board) -> None:
     assert all(1 in board.houses[3][i] for i in [1, 4])
     assert all(8 in board.houses[3][i] for i in [1, 4])
 
-    res = board.check_unique_rectangle_type_2()
+    res = board.unique_rectangle_type_2()
     assert res is True
 
     assert all(1 in board.houses[1][i] for i in [2, 5])
@@ -120,7 +120,7 @@ def test_ur_type_2_4(get_board_from_file: Board) -> None:
     assert all(6 in board.houses[5][i] for i in [7, 8])
     assert all(9 in board.houses[5][i] for i in [7, 8])
 
-    res = board.check_unique_rectangle_type_2()
+    res = board.unique_rectangle_type_2()
     assert res is True
 
     assert all(6 in board.houses[2][i] for i in [1, 2])
@@ -141,7 +141,7 @@ def test_ur_type_2_5(get_board_from_file: Board) -> None:
     board: Board = get_board_from_file
     # House 3 4,2
     # House 1 2,4,5
-    board.check_hidden_double()
+    board.hidden_double()
 
     assert all(4 in board.houses[3][i] for i in [4, 7])
     assert all(2 in board.houses[3][i] for i in [4, 7])
@@ -151,7 +151,7 @@ def test_ur_type_2_5(get_board_from_file: Board) -> None:
     assert all(5 in board.columns[1][i] for i in [2, 3, 4])
     assert all(5 in board.columns[2][i] for i in [2, 3])
 
-    res = board.check_unique_rectangle_type_2()
+    res = board.unique_rectangle_type_2()
     assert res is True
 
     assert all(4 in board.houses[3][i] for i in [4, 7])

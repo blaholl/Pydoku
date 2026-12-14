@@ -20,7 +20,7 @@ def test_naked_single(get_board_from_file: Board) -> None:
     board: Board = get_board_from_file
 
     init_count = len([cell for cell in board.cells if cell.solved])
-    result: bool = board.check_naked_single()
+    result: bool = board.naked_single()
 
     assert isinstance(result, bool)
     assert result is True
@@ -34,8 +34,8 @@ def test_hidden_single(get_board_from_file: Board) -> None:
     board: Board = get_board_from_file
 
     init_count = len([cell for cell in board.cells if cell.solved])
-    board.check_naked_single()
-    result: bool = board.check_hidden_single()
+    board.naked_single()
+    result: bool = board.hidden_single()
 
     assert isinstance(result, bool)
     assert result is True

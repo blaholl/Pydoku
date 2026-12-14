@@ -216,17 +216,6 @@ class Container[T](UserList):
             ]
         )
 
-    def _check_open_cells(self) -> list[Cell]:
-        """_summary_
-
-        Returns:
-            list[Cell]: _description_
-        """
-        self._known = [cell.solution for cell in self.closed]
-        self._unknown = sorted(set(range(1, 10)) - set(self.known))
-
-        return [cell for cell in self.cells if not cell.solved]
-
     def get_counts(self) -> Counter:
         return Counter(it.chain.from_iterable(cell.can for cell in self.open))
 

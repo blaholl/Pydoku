@@ -27,7 +27,7 @@ def test_ur_type_3_1(get_board_from_file: Board) -> None:
     assert all(7 in board.houses[8][i] for i in [6, 9])
     assert all(9 in board.houses[8][i] for i in [6, 9])
 
-    res = board.check_unique_rectangle_type_3()
+    res = board.unique_rectangle_type_3()
     assert res is True
 
     assert all(7 in board.houses[7][i] for i in [4, 7])
@@ -46,14 +46,14 @@ def test_ur_type_3_1(get_board_from_file: Board) -> None:
 )
 def test_ur_type_3_2(get_board_from_file: Board) -> None:
     board: Board = get_board_from_file
-    board.check_locked_candidate()
-    board.check_hidden_double()
-    board.check_pointing_tuple()
+    board.locked_candidate()
+    board.hidden_double()
+    board.pointing_tuple()
     # board.houses[7][3].pop(4)
     # House 1, 7,9
     # House 7 1,3
 
-    res = board.check_unique_rectangle_type_3()
+    res = board.unique_rectangle_type_3()
     print(res)
 
     board.show()
@@ -66,11 +66,11 @@ def test_ur_type_3_2(get_board_from_file: Board) -> None:
 )
 def test_ur_type_3_3(get_board_from_file: Board) -> None:
     board: Board = get_board_from_file
-    # board.check_locked_candidate()
-    # board.check_hidden_double()
-    board.check_pointing_tuple()
+    # board.locked_candidate()
+    # board.hidden_double()
+    board.pointing_tuple()
 
-    res = board.check_unique_rectangle_type_3()
+    res = board.unique_rectangle_type_3()
     print(res)
 
     board.show()
@@ -83,9 +83,9 @@ def test_ur_type_3_3(get_board_from_file: Board) -> None:
 )
 def test_ur_type_3_4(get_board_from_file: Board) -> None:
     board: Board = get_board_from_file
-    board.check_locked_candidate()
-    board.check_hidden_double()
-    board.check_pointing_tuple()
+    board.locked_candidate()
+    board.hidden_double()
+    board.pointing_tuple()
     board.houses[9][5].pop(9)
     # House 8 36
     # House 9 2,5
@@ -98,7 +98,7 @@ def test_ur_type_3_4(get_board_from_file: Board) -> None:
     assert 2 not in board.columns[6][6]
     assert 5 not in board.columns[6][6]
 
-    res = board.check_unique_rectangle_type_3()
+    res = board.unique_rectangle_type_3()
     assert res is True
 
     assert all(3 in board.houses[8][i] for i in [3, 6])
@@ -119,13 +119,13 @@ def test_ur_type_3_4(get_board_from_file: Board) -> None:
 )
 def test_ur_type_3_5(get_board_from_file: Board) -> None:
     board: Board = get_board_from_file
-    board.check_locked_candidate()
-    board.check_hidden_double()
-    board.check_pointing_tuple()
+    board.locked_candidate()
+    board.hidden_double()
+    board.pointing_tuple()
     # House 6 7,9
     # House 9 1,3
     # Row 7 5,6 - 3,7,8
-    res = board.check_unique_rectangle_type_3()
+    res = board.unique_rectangle_type_3()
     print(res)
 
     board.show()

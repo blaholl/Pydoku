@@ -23,14 +23,14 @@ def get_board_from_file(request: pytest.FixtureRequest) -> Board:
 def test_locked_candidate_1(get_board_from_file: Board) -> None:
     board: Board = get_board_from_file
 
-    board.check_naked_double()
+    board.naked_double()
     house_6 = board.houses[6]
     house_9 = board.houses[9]
     assert all(2 in house_6[i] for i in [2, 4, 5, 7, 8])
     assert all(3 in house_9[i] for i in [1, 3, 5, 7, 8, 9])
 
     # board.show()
-    res = board.check_locked_candidate()
+    res = board.locked_candidate()
     assert res is True
 
     assert all(2 in house_6[i] for i in [4, 7])
@@ -52,7 +52,7 @@ def test_locked_candidate_2(get_board_from_file: Board) -> None:
     assert all(5 in house[i] for i in [5, 6, 8, 9])
     assert all(7 in house_7[i] for i in [1, 3, 5, 7, 8, 9])
 
-    res = board.check_locked_candidate()
+    res = board.locked_candidate()
     assert res is True
 
     assert all(5 in house[i] for i in [6, 9])
@@ -72,7 +72,7 @@ def test_locked_candidate_3(get_board_from_file: Board) -> None:
     house = board.houses[9]
     assert all(1 in house[i] for i in [1, 3, 4, 6, 7, 8])
 
-    res = board.check_locked_candidate()
+    res = board.locked_candidate()
     assert res is True
 
     assert all(1 in house[i] for i in [3, 6])
@@ -90,7 +90,7 @@ def test_pointing_tuple_1(get_board_from_file: Board) -> None:
 
     col = board.columns[2]
     assert all(1 in col[i] for i in [3, 5, 6])
-    res = board.check_pointing_tuple()
+    res = board.pointing_tuple()
     assert res is True
 
     assert all(1 in col[i] for i in [5, 6])
@@ -113,7 +113,7 @@ def test_pointing_tuple_2(get_board_from_file: Board) -> None:
     col = board.columns[5]
     assert all(4 in col[i] for i in [4, 6, 8])
 
-    res = board.check_pointing_tuple()
+    res = board.pointing_tuple()
     assert res is True
 
     assert all(4 in col[i] for i in [4, 6])
@@ -129,21 +129,21 @@ def test_pointing_tuple_2(get_board_from_file: Board) -> None:
 def test_pointing_tuple_3(get_board_from_file: Board) -> None:
     board: Board = get_board_from_file
 
-    board.check_naked_single()
-    board.check_hidden_single()
-    board.check_locked_candidate()
-    board.check_naked_double()
-    board.check_hidden_single()
-    board.check_naked_single()
+    board.naked_single()
+    board.hidden_single()
+    board.locked_candidate()
+    board.naked_double()
+    board.hidden_single()
+    board.naked_single()
 
-    board.check_pointing_tuple()
-    board.check_hidden_single()
-    board.check_naked_single()
+    board.pointing_tuple()
+    board.hidden_single()
+    board.naked_single()
 
-    board.check_hidden_single()
-    board.check_naked_single()
+    board.hidden_single()
+    board.naked_single()
 
     # board.show(print_verify=True)
 
-    res = board.check_pointing_tuple()
+    res = board.pointing_tuple()
     assert res is False

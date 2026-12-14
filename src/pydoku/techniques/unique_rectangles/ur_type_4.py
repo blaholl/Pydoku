@@ -1,6 +1,7 @@
+""":class:`UniqueRectangleType4` checks the :class:`Board` for a Unique Rectangle Type 4."""
+
 import itertools as it
 from collections.abc import Generator, Iterable
-from functools import cache
 
 import more_itertools as mi
 
@@ -11,17 +12,24 @@ from ..technique import Technique
 from .utils import get_orientation, get_sl
 
 
-@cache
 class UniqueRectangleType4(Technique):
+    """Callable class to check for Unique Rectangle Type 4.
+
+    Attributes:
+        containers (list[Row | Column]): :type:`list` of open :class:`Row` and :class:`Column` objects.
+    """
+
     def __init__(self, containers: list[Row | Column]) -> None:
         super().__init__(containers)
         self.containers: list[Row | Column] = containers
-        self.ranks: bool = False
 
     def __call__(self) -> Generator[Result]:
-        for container in self.containers:
-            self.ranks = isinstance(container, Row)
+        """Runs the basic sorting iterations for dicovering Unique Rectangle Type 4 exclusions.
 
+        Yields:
+            Generator[Result]: Yields either :class:`NoOp` if nothing found or :class:`Excluded` if exclusions are found.
+        """
+        for container in self.containers:
             bivals: Iterable[Cell] = [c for c in container if c.bival]
 
             if not bivals or len(bivals) < 2 or mi.all_unique(bivals, key=lambda x: x.can):
@@ -37,7 +45,16 @@ class UniqueRectangleType4(Technique):
 
         yield NoOp()
 
-    def type_4(self, p1: Cell, p2: Cell) -> Generator[Excluded, None, NoOp]:
+    def type_4(self, p1: Cell, p2: Cell) -> Excluded | NoOp:
+        """Filters bivalue cell pairs to discover Unique Rectangle Type 4 candidates.
+
+        Args:
+            p1 (Cell): :class:`Cell` 1 of a pair of Bivalue Cells.
+            p2 (Cell): :class:`Cell` 2 of a pair of Bivalue Cells.
+
+        Returns:
+            Excluded | NoOp: Returns :class:`Excluded` is exclusions are discovered, else :class:`NoOp`.
+        """
         t1, t2 = None, None
         orient: Orient = get_orientation(p1, p2)
 

@@ -35,7 +35,7 @@ def test_avoidable_rectangle_1(get_board_from_file: Board) -> None:
 
     assert 4 in board.houses[6][5]
 
-    res = board.check_avoidable_rectangle()
+    res = board.avoidable_rectangle()
     assert res is True
 
     assert 4 not in board.houses[6][5]
@@ -53,7 +53,7 @@ def test_avoidable_rectangle_2(get_board_from_file: Board) -> None:
 
     assert 4 in board.houses[4][2]
 
-    res = board.check_avoidable_rectangle()
+    res = board.avoidable_rectangle()
     assert res is True
 
     assert 4 not in board.houses[4][2]
@@ -71,7 +71,7 @@ def test_avoidable_rectangle_3(get_board_from_file: Board) -> None:
 
     assert 3 in board.houses[9][4]
 
-    res = board.check_avoidable_rectangle()
+    res = board.avoidable_rectangle()
     assert res is True
 
     assert 3 not in board.houses[9][4]
@@ -89,7 +89,7 @@ def test_avoidable_rectangle_4(get_board_from_file: Board) -> None:
 
     assert 3 in board.houses[6][8]
 
-    res = board.check_avoidable_rectangle()
+    res = board.avoidable_rectangle()
     assert res is True
 
     assert 3 not in board.houses[6][8]
@@ -148,7 +148,7 @@ def test_avoidable_rectangle_5(get_board_from_file: Board) -> None:
 
     assert 5 in board.houses[2][8]
 
-    res = board.check_avoidable_rectangle()
+    res = board.avoidable_rectangle()
     assert res is True
 
     assert 5 not in board.houses[2][8]

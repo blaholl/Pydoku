@@ -30,7 +30,7 @@ def test_swordfish_1(get_board_from_file: Board) -> None:
     assert all(8 in board.rows[9][i] for i in [1, 3])
     assert all(8 in board.rows[4][i] for i in [1, 3])
 
-    res = board.check_swordfish()
+    res = board.swordfish()
     assert res is True
 
     assert all(8 in board.rows[3][i] for i in [1, 3, 8])
@@ -59,7 +59,7 @@ def test_swordfish_2(get_board_from_file: Board) -> None:
     assert all(7 in board.columns[7][i] for i in [6, 7, 8, 9])
     assert all(7 in board.columns[9][i] for i in [2, 3, 4, 6])
 
-    res = board.check_swordfish()
+    res = board.swordfish()
     assert res is True
 
     assert all(7 in board.columns[2][i] for i in [3, 7, 8])
@@ -90,7 +90,7 @@ def test_swordfish_3(get_board_from_file: Board) -> None:
     assert all(3 in board.columns[7][i] for i in [3, 4, 9])
     assert all(3 in board.columns[8][i] for i in [3, 6, 9])
 
-    res = board.check_swordfish()
+    res = board.swordfish()
     assert res is True
 
     assert all(3 in board.columns[3][i] for i in [6, 8])
@@ -113,9 +113,9 @@ def test_swordfish_3(get_board_from_file: Board) -> None:
 )
 def test_swordfish_4(get_board_from_file: Board) -> None:
     board: Board = get_board_from_file
-    board.check_hidden_double()
-    board.check_pointing_tuple()
-    board.check_locked_candidate()
+    board.hidden_double()
+    board.pointing_tuple()
+    board.locked_candidate()
     board.houses[4][7].pop(3)
 
     assert all(3 in board.rows[1][i] for i in [3, 7])
@@ -126,7 +126,7 @@ def test_swordfish_4(get_board_from_file: Board) -> None:
     assert all(3 in board.rows[5][i] for i in [1, 3, 4, 8])
     assert all(3 in board.rows[7][i] for i in [8, 9])
 
-    res = board.check_swordfish()
+    res = board.swordfish()
     assert res is True
 
     assert all(3 in board.rows[1][i] for i in [3, 7])
@@ -160,7 +160,7 @@ def test_swordfish_5(get_board_from_file: Board) -> None:
     assert all(7 in board.rows[6][i] for i in [1, 3])
     assert all(7 in board.rows[7][i] for i in [2, 3, 5])
 
-    res = board.check_swordfish()
+    res = board.swordfish()
     assert res is True
 
     assert all(7 in board.rows[1][i] for i in [2, 7])

@@ -1,4 +1,5 @@
-# import itertools as it
+"""Checks the :class:`Board` for four types of Hidden Rectangles."""
+
 from collections.abc import Generator, Iterable
 from typing import TYPE_CHECKING
 
@@ -15,6 +16,12 @@ if TYPE_CHECKING:
 
 
 class HiddenRectangleType1(Technique):
+    """Callable class to check for Hidden Rectangle Type 1.
+
+    Attributes:
+        houses (Iterable[House]): An iteerable of open :class:`House` objects.
+    """
+
     def __init__(self, houses: Iterable[House]) -> None:
         super().__init__(houses)
         self.houses: Iterable[House] = list(houses)
@@ -89,6 +96,12 @@ class HiddenRectangleType1(Technique):
 
 
 class HiddenRectangleType2(Technique):
+    """Callable class to check for Hidden Rectangle Type 2.
+
+    Attributes:
+        houses (Iterable[House]): An iteerable of open :class:`House` objects.
+    """
+
     def __init__(self, houses: Iterable[House]) -> None:
         super().__init__(houses)
         self.houses: Iterable[House] = list(houses)
@@ -160,6 +173,12 @@ class HiddenRectangleType2(Technique):
 
 
 class HiddenRectangleType3(Technique):
+    """Callable class to check for Hidden Rectangle Type 3.
+
+    Attributes:
+        houses (Iterable[House]): An iteerable of open :class:`House` objects.
+    """
+
     def __init__(self, houses: Iterable[House]) -> None:
         super().__init__(houses)
         self.houses: Iterable[House] = list(houses)
@@ -222,6 +241,12 @@ class HiddenRectangleType3(Technique):
 
 
 class HiddenRectangleType4(Technique):
+    """Callable class to check for Hidden Rectangle Type 4.
+
+    Attributes:
+        houses (Iterable[House]): An iteerable of open :class:`House` objects.
+    """
+
     def __init__(self, houses: Iterable[House]) -> None:
         super().__init__(houses)
         self.houses: Iterable[House] = list(houses)

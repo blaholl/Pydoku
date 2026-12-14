@@ -31,7 +31,7 @@ def test_x_wing_1(get_board_from_file: Board) -> None:
     assert all(3 in col_1[i] for i in [1, 4, 5, 6])
     assert all(3 in col_2[i] for i in [1, 4, 5, 6, 9])
 
-    res = board.check_x_wing()
+    res = board.x_wing()
     assert res is True
 
     assert all(3 in row_1[i] for i in [3, 4])
@@ -49,16 +49,16 @@ def test_x_wing_1(get_board_from_file: Board) -> None:
 def test_x_wing_2(get_board_from_file: Board) -> None:
     board: Board = get_board_from_file
 
-    board.check_naked_double()
-    board.check_hidden_double()
+    board.naked_double()
+    board.hidden_double()
     col = board.columns[4]
     col[1].pop(5)
     col[6].pop(5)
     col[9].pop(5)
-    board.check_locked_candidate()
-    board.check_pointing_tuple()
-    board.check_naked_double()
-    board.check_pointing_tuple()
+    board.locked_candidate()
+    board.pointing_tuple()
+    board.naked_double()
+    board.pointing_tuple()
 
     row_1 = board.rows[6]
     row_2 = board.rows[8]
@@ -66,7 +66,7 @@ def test_x_wing_2(get_board_from_file: Board) -> None:
     assert all(4 in row_1[i] for i in [5, 8])
     assert all(4 in row_2[i] for i in [5, 8])
 
-    res = board.check_x_wing()
+    res = board.x_wing()
     assert res is True
 
     col_1 = board.columns[5]
@@ -93,7 +93,7 @@ def test_x_wing_3(get_board_from_file: Board) -> None:
     row_1 = board.rows[1]
     row_2 = board.rows[6]
     assert all([(4 in row_1[i] for i in [5, 6, 7, 9]), (4 in row_2[i] for i in [5, 6, 7, 9])])
-    res = board.check_x_wing()
+    res = board.x_wing()
     assert res is True
 
     assert all([(4 in col_1[i] for i in [1, 6]), (4 in col_2[i] for i in [1, 6])])
@@ -115,7 +115,7 @@ def test_x_wing_4(get_board_from_file: Board) -> None:
     col_2 = board.columns[8]
     assert all([(4 in col_1[i] for i in [5, 6, 9]), (4 in col_2[i] for i in [1, 2, 5, 9])])
 
-    res = board.check_x_wing()
+    res = board.x_wing()
     assert res is True
 
     assert all([(4 in row_1[i] for i in [6, 8]), (4 in row_2[i] for i in [6, 8])])
@@ -139,7 +139,7 @@ def test_x_wing_5(get_board_from_file: Board) -> None:
     col_2 = board.columns[8]
     assert all([(2 in col_1[i] for i in x + [3, 8]), (2 in col_2[i] for i in x)])
 
-    res = board.check_x_wing()
+    res = board.x_wing()
     assert res is True
 
     assert all([(2 in row_1[i] for i in x), (2 in row_2[i] for i in x)])
@@ -154,8 +154,8 @@ def test_x_wing_5(get_board_from_file: Board) -> None:
 def test_x_wing_6(get_board_from_file: Board) -> None:
     board: Board = get_board_from_file
 
-    board.check_hidden_double()
-    board.check_pointing_tuple()
+    board.hidden_double()
+    board.pointing_tuple()
 
     row_1 = board.rows[2]
     row_2 = board.rows[9]
@@ -172,7 +172,7 @@ def test_x_wing_6(get_board_from_file: Board) -> None:
         ]
     )
 
-    res = board.check_x_wing()
+    res = board.x_wing()
     assert res is True
 
     assert all([(target in row_1[i] for i in x), (target in row_2[i] for i in x)])
@@ -194,7 +194,7 @@ def test_y_wing_1(get_board_from_file: Board) -> None:
 
     assert 6 in board.rows[9][6]
 
-    res = board.check_y_wing()
+    res = board.y_wing()
     assert res is True
 
     assert 6 not in board.rows[9][6]
@@ -213,7 +213,7 @@ def test_y_wing_2(get_board_from_file: Board) -> None:
     assert 5 in board.rows[9][6]
     assert 5 in board.rows[7][6]
 
-    res = board.check_y_wing()
+    res = board.y_wing()
     assert res is True
 
     assert 5 not in board.rows[9][6]
@@ -233,7 +233,7 @@ def test_y_wing_3(get_board_from_file: Board) -> None:
 
     assert 8 in board.houses[8][6]
 
-    res = board.check_y_wing()
+    res = board.y_wing()
     assert res is True
 
     assert 8 not in board.houses[8][6]
@@ -249,7 +249,7 @@ def test_y_wing_4(get_board_from_file: Board) -> None:
 
     assert 7 in board.houses[7][3]
     assert 7 in board.houses[7][6]
-    res = board.check_y_wing()
+    res = board.y_wing()
     assert res is True
 
     assert 7 not in board.houses[7][6]
@@ -268,7 +268,7 @@ def test_y_wing_5(get_board_from_file: Board) -> None:
 
     assert 3 in board.houses[8][8]
     assert 3 in board.houses[7][2]
-    res = board.check_y_wing()
+    res = board.y_wing()
     assert res is True
 
     assert 3 not in board.houses[8][8]
@@ -289,7 +289,7 @@ def test_xyz_wing_1(get_board_from_file: Board) -> None:
     assert 1 in board.houses[6][6]
     assert 7 in board.houses[6][5]
 
-    res = board.check_xyz_wing()
+    res = board.xyz_wing()
     assert res is True
 
     assert 1 not in board.houses[6][6]
@@ -306,7 +306,7 @@ def test_xyz_wing_2(get_board_from_file: Board) -> None:
 
     assert 7 in board.houses[2][8]
 
-    res = board.check_xyz_wing()
+    res = board.xyz_wing()
     assert res is True
 
     assert 7 not in board.houses[2][8]
@@ -322,7 +322,7 @@ def test_xyz_wing_3(get_board_from_file: Board) -> None:
 
     assert 8 in board.houses[8][1]
 
-    res = board.check_xyz_wing()
+    res = board.xyz_wing()
     assert res is True
 
     assert 8 not in board.houses[8][1]
@@ -342,7 +342,7 @@ def test_xyz_wing_4(get_board_from_file: Board) -> None:
 
     assert 3 in board.houses[8][9]
 
-    res = board.check_xyz_wing()
+    res = board.xyz_wing()
     assert res is True
 
     assert 3 not in board.houses[8][9]
@@ -363,7 +363,7 @@ def test_xyz_wing_5(get_board_from_file: Board) -> None:
 
     assert 2 in house[9]
 
-    res = board.check_xyz_wing()
+    res = board.xyz_wing()
     assert res is True
 
     assert 2 not in house[9]

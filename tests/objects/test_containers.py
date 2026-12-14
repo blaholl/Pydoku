@@ -229,9 +229,9 @@ def test_set_phisto_ring(get_populated_board: Board) -> None:
     assert phisto.diff() == 2
     assert len(phisto.count_diff()) == 2
 
-    board.check_naked_single()
-    board.check_hidden_single()
-    board.check_naked_single()
+    board.naked_single()
+    board.hidden_single()
+    board.naked_single()
 
     phisto: PhistomefelRing = board.phistomefel_ring
     assert phisto.compare() is True

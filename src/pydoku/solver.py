@@ -33,12 +33,12 @@ class Solver:
         return cls(board)
 
     def cleanup(self) -> bool:
-        if self.board.check_naked_single():
+        if self.board.naked_single():
             if v := self.board.verify():
                 return v
             self.cleanup()
 
-        if self.board.check_hidden_single():
+        if self.board.hidden_single():
             if v := self.board.verify():
                 return v
             self.cleanup()
@@ -91,70 +91,68 @@ class Solver:
         if self.cleanup():
             return True
 
-        if self.board.check_naked_double():
+        if self.board.naked_double():
             if self.cleanup():
                 return True
             else:
                 pass
 
-        if self.board.check_hidden_double():
-            self.board.check_naked_double()
+        if self.board.hidden_double():
+            self.board.naked_double()
             if self.cleanup():
                 return True
             else:
                 pass
 
-        if self.board.check_locked_candidate():
-            # self.board.check_hidden_double()
-            # self.board.check_naked_double()
+        if self.board.locked_candidate():
+            # self.board.hidden_double()
+            # self.board.naked_double()
             if self.cleanup():
                 return True
             else:
                 pass
 
-        if self.board.check_pointing_tuple():
-            # self.board.check_hidden_double()
-            # self.board.check_naked_double()
+        if self.board.pointing_tuple():
+            # self.board.hidden_double()
+            # self.board.naked_double()
             if self.cleanup():
                 return True
             else:
                 pass
 
-        if self.board.check_naked_triple():
+        if self.board.naked_triple():
             if self.cleanup():
                 return True
             else:
                 pass
 
-        if self.board.check_hidden_triple():
+        if self.board.hidden_triple():
             if self.cleanup():
                 return True
             else:
                 pass
 
-        if self.board.check_locked_candidate():
-            if any(
-                [self.board.check_pointing_tuple(), self.board.check_hidden_double(), self.board.check_naked_double()]
-            ):
+        if self.board.locked_candidate():
+            if any([self.board.pointing_tuple(), self.board.hidden_double(), self.board.naked_double()]):
                 self.find_hidden_rectangles()
             if self.cleanup():
                 return True
             else:
                 pass
 
-        if self.board.check_x_wing():
+        if self.board.x_wing():
+            if self.cleanup():
+                return
+            else:
+                pass
+
+        if self.board.y_wing():
             if self.cleanup():
                 return True
             else:
                 pass
 
-        if self.board.check_y_wing():
-            if self.cleanup():
-                return True
-            else:
-                pass
-
-        if self.board.check_swordfish():
+        if self.board.swordfish():
             if self.cleanup():
                 return True
             else:
@@ -163,41 +161,39 @@ class Solver:
         return False
 
     def mid_1(self) -> bool:
-        if self.board.check_hidden_triple():
+        if self.board.hidden_triple():
             if self.cleanup():
                 return True
             else:
                 pass
 
-        if self.board.check_xyz_wing():
+        if self.board.xyz_wing():
             if self.cleanup():
                 return True
             else:
                 pass
 
-        if self.board.check_naked_quadruple():
+        if self.board.naked_quadruple():
             if self.cleanup():
                 return True
             else:
                 pass
 
-        if self.board.check_hidden_quadruple():
+        if self.board.hidden_quadruple():
             if self.cleanup():
                 return True
             else:
                 pass
 
-        if self.board.check_locked_candidate():
-            if any(
-                [self.board.check_pointing_tuple(), self.board.check_hidden_double(), self.board.check_naked_double()]
-            ):
+        if self.board.locked_candidate():
+            if any([self.board.pointing_tuple(), self.board.hidden_double(), self.board.naked_double()]):
                 self.find_hidden_rectangles()
             if self.cleanup():
                 return True
             else:
                 pass
 
-        if self.board.check_avoidable_rectangle():
+        if self.board.avoidable_rectangle():
             if self.cleanup():
                 return True
             else:
@@ -205,7 +201,7 @@ class Solver:
 
         self.find_unique_rectangles()
 
-        if self.board.check_jellyfish():
+        if self.board.jellyfish():
             if self.cleanup():
                 return True
             else:
@@ -216,56 +212,56 @@ class Solver:
         return False
 
     def find_unique_rectangles(self) -> bool:
-        if self.board.check_unique_rectangle_type_1():
+        if self.board.unique_rectangle_type_1():
             if self.cleanup():
                 return True
             else:
                 pass
 
-        if self.board.check_unique_rectangle_type_2():
+        if self.board.unique_rectangle_type_2():
             if self.cleanup():
                 return True
             else:
                 pass
 
-        # if self.board.check_unique_rectangle_type_3():
+        # if self.board.unique_rectangle_type_3():
         #     if self.cleanup():
         #         return True
         #     else:
         #         pass
 
-        if self.board.check_unique_rectangle_type_4():
+        if self.board.unique_rectangle_type_4():
             if self.cleanup():
                 return True
             else:
                 pass
 
-        # if self.board.check_unique_rectangle_type_5():
+        # if self.board.unique_rectangle_type_5():
         #     if self.cleanup():
         #         return True
         #     else:
         #         pass
 
     def find_hidden_rectangles(self) -> bool:
-        if self.board.check_hidden_rectangle_type_1():
+        if self.board.hidden_rectangle_type_1():
             if self.cleanup():
                 return True
             else:
                 pass
 
-        if self.board.check_hidden_rectangle_type_2():
+        if self.board.hidden_rectangle_type_2():
             if self.cleanup():
                 return True
             else:
                 pass
 
-        if self.board.check_hidden_rectangle_type_3():
+        if self.board.hidden_rectangle_type_3():
             if self.cleanup():
                 return True
             else:
                 pass
 
-        if self.board.check_hidden_rectangle_type_4():
+        if self.board.hidden_rectangle_type_4():
             if self.cleanup():
                 return True
             else:
