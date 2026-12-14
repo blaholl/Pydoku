@@ -1,6 +1,5 @@
 import itertools as it
 from collections.abc import Generator, Iterable
-from functools import cache
 
 import more_itertools as mi
 
