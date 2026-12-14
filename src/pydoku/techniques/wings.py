@@ -39,6 +39,7 @@ class XWing(Technique):
             cell_1, cell_2 = link_1.get_cells()
             cell_3, cell_4 = link_2.get_cells()
             candidates: list[Cell] = [cell_1, cell_2, cell_3, cell_4]
+
             match self.container_type:
                 case "row":
                     for cell in candidates:
@@ -48,10 +49,11 @@ class XWing(Technique):
                         exclusion_cells.extend([c for c in cell.sightline.row.open if link_1.link in c])
 
             exclusions: set[Cell] = set(exclusion_cells) - set(candidates)
+
             if not (exclusions and to_exclude):
                 continue
 
-            set_log(f"{exclusions} | {to_exclude}")
+            set_log(f"{exclusions} | {to_exclude}", fn="x_wing")
 
             yield Excluded(exclusions, to_exclude)
 

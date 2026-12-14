@@ -1,5 +1,4 @@
 import itertools as it
-import logging
 from collections.abc import Callable, Iterable
 from functools import singledispatchmethod
 from pathlib import Path
@@ -17,7 +16,7 @@ from .cell import Cell
 from .containers import *
 
 type Puzzle = list[int]
-"""Generic puzzle type"""
+"""Generic puzzle type alias"""
 
 
 class Board:
@@ -220,7 +219,6 @@ class Board:
         )
 
     def _gather_stats(self) -> Stats:
-        set_log(msg="Collecting stats", level=logging.INFO, fn="gather_stats")
         solutions = {i: 0 for i in range(1, 10)}
         rows, cols, houses = {}, {}, {}
         for cell in self.index.values():
@@ -246,12 +244,8 @@ class Board:
             fn="evaluate_result",
         )
         if result.cell.sightline.propagate(result.cell.solution):
-            self.check_hidden_single(
-                self.rows[result.cell.row].open
-                + self.columns[result.cell.col].open
-                + self.houses[result.cell.house].open
-            )
-            self.check_naked_single()
+            self.naked_single()
+            # self.hidden_single()
 
     @evaluate_result.register(Excluded)
     def _(self, result: Excluded) -> None:
@@ -265,12 +259,12 @@ class Board:
     def verify(self) -> bool:
         return all([(con.solved for con in self.containers), self.phistomefel_ring.compare()])
 
-    def show(self, verify: bool = False, *, print_verify: bool = False) -> None:
+    def show(self, verify: bool = True, *, print_verify: bool = False) -> None:
         if print_verify:
             display_verify(self)
 
         if verify:
-            print(self.verify())
+            print(f"\n{self.verify()}")
 
         display_board(self)
 
@@ -288,7 +282,7 @@ class Board:
         return wrapper
 
     # @cleanup
-    def check_naked_single(self) -> bool:
+    def naked_single(self) -> bool:
         result: bool = False
 
         for ns in NakedSingle(c for c in self.index.values() if len(c) == 1):
@@ -296,33 +290,31 @@ class Board:
             if not isinstance(ns, NoOp):
                 set_log(
                     msg=f"Set {set_result(ns)}",
-                    fn="check_naked_single",
+                    fn="naked_single",
                 )
                 result = True
 
         return result
 
-    @cleanup
-    def check_hidden_single(self, containers: list[Container] | None = None) -> bool:
+    # @cleanup
+    def hidden_single(self) -> bool:
         result: bool = False
-        if not containers:
-            containers = self.open
 
-        for container in containers:
+        for container in self.open:
             for hs in HiddenSingle(container):
                 hs: Solved | NoOp
                 self.evaluate_result(hs)
                 if not isinstance(hs, NoOp):
                     set_log(
                         msg=f"Set {set_result(hs)}",
-                        fn="check_hidden_single",
+                        fn="hidden_single",
                     )
                     result = True
 
         return result
 
     @cleanup
-    def check_naked_double(self) -> bool:
+    def naked_double(self) -> bool:
         result: bool = False
 
         for container in self.open:
@@ -334,14 +326,14 @@ class Board:
                 if not isinstance(nd, NoOp):
                     set_log(
                         msg=set_result(nd),
-                        fn="check_naked_double",
+                        fn="naked_double",
                     )
                     result = True
 
         return result
 
     @cleanup
-    def check_hidden_double(self) -> bool:
+    def hidden_double(self) -> bool:
         result: bool = False
 
         for container in self.open:
@@ -353,14 +345,14 @@ class Board:
                 if not isinstance(hd, NoOp):
                     set_log(
                         msg=set_result(hd),
-                        fn="check_hidden_double",
+                        fn="hidden_double",
                     )
                     result = True
 
         return result
 
     @cleanup
-    def check_naked_triple(self) -> bool:
+    def naked_triple(self) -> bool:
         result: bool = False
 
         for container in self.open:
@@ -372,14 +364,14 @@ class Board:
                 if not isinstance(nt, NoOp):
                     set_log(
                         msg=set_result(nt),
-                        fn="check_naked_triple",
+                        fn="naked_triple",
                     )
                     result = True
 
         return result
 
     @cleanup
-    def check_hidden_triple(self) -> bool:
+    def hidden_triple(self) -> bool:
         result: bool = False
 
         for container in self.open:
@@ -391,14 +383,14 @@ class Board:
                 if not isinstance(ht, NoOp):
                     set_log(
                         msg=set_result(ht),
-                        fn="check_hidden_triple",
+                        fn="hidden_triple",
                     )
                     result = True
 
         return result
 
     @cleanup
-    def check_pointing_tuple(self) -> bool:
+    def pointing_tuple(self) -> bool:
         result: bool = False
 
         houses: list[House] = [house for house in self.houses if not house.solved]
@@ -410,7 +402,7 @@ class Board:
                 if not isinstance(pt, NoOp):
                     set_log(
                         msg=set_result(pt),
-                        fn="check_pointing_tuple",
+                        fn="pointing_tuple",
                     )
                     result = True
 
@@ -425,14 +417,14 @@ class Board:
                 if not isinstance(pt, NoOp):
                     set_log(
                         msg=set_result(pt),
-                        fn="check_pointing_tuple",
+                        fn="pointing_tuple",
                     )
                     result = True
 
         return result
 
     @cleanup
-    def check_locked_candidate(self) -> bool:
+    def locked_candidate(self) -> bool:
         result: bool = False
 
         containers = self.rows.open + self.columns.open
@@ -442,14 +434,14 @@ class Board:
             if not isinstance(lc, NoOp):
                 set_log(
                     msg=set_result(lc),
-                    fn="check_locked_candidate",
+                    fn="locked_candidate",
                 )
                 result = True
 
         return result
 
     @cleanup
-    def check_x_wing(self) -> bool:
+    def x_wing(self) -> bool:
         result = False
         self._get_all_bival_cells()
 
@@ -462,7 +454,7 @@ class Board:
                 xw: Excluded
                 set_log(
                     msg=set_result(xw),
-                    fn="check_x_wing",
+                    fn="x_wing",
                 )
                 result = True
 
@@ -472,14 +464,14 @@ class Board:
                 xw: Excluded
                 set_log(
                     msg=set_result(xw),
-                    fn="check_x_wing",
+                    fn="x_wing",
                 )
                 result = True
 
         return result
 
     @cleanup
-    def check_y_wing(self) -> bool:
+    def y_wing(self) -> bool:
         result = False
         self._get_all_bival_cells()
 
@@ -489,14 +481,14 @@ class Board:
                 yw: Excluded
                 set_log(
                     msg=set_result(yw),
-                    fn="check_y_wing",
+                    fn="y_wing",
                 )
                 result = True
 
         return result
 
     @cleanup
-    def check_xyz_wing(self) -> bool:
+    def xyz_wing(self) -> bool:
         result = False
 
         for xyzw in XYZWing(c for c in self.index.values() if len(c) == 3 and not c.solved):
@@ -505,14 +497,14 @@ class Board:
                 xyzw: Excluded
                 set_log(
                     msg=set_result(xyzw),
-                    fn="check_xyz_wing",
+                    fn="xyz_wing",
                 )
                 result = True
 
         return result
 
     @cleanup
-    def check_naked_quadruple(self) -> bool:
+    def naked_quadruple(self) -> bool:
         result: bool = False
 
         for container in self.open:
@@ -524,14 +516,14 @@ class Board:
                     nq: Excluded
                     set_log(
                         msg=set_result(nq),
-                        fn="check_naked_quadruple",
+                        fn="naked_quadruple",
                     )
                     result = True
 
         return result
 
     @cleanup
-    def check_hidden_quadruple(self) -> bool:
+    def hidden_quadruple(self) -> bool:
         result: bool = False
 
         for container in self.open:
@@ -543,14 +535,14 @@ class Board:
                     hq: Excluded
                     set_log(
                         msg=set_result(hq),
-                        fn="check_hidden_quadruple",
+                        fn="hidden_quadruple",
                     )
                     result = True
 
         return result
 
     @cleanup
-    def check_avoidable_rectangle(self) -> bool:
+    def avoidable_rectangle(self) -> bool:
         result: bool = False
 
         files: tuple[File] = it.combinations(self.files, r=2)
@@ -562,34 +554,14 @@ class Board:
                 ar: Excluded
                 set_log(
                     msg=set_result(ar),
-                    fn="check_avoidable_rectangle",
+                    fn="avoidable_rectangle",
                 )
                 result = True
 
         return result
 
     @cleanup
-    def check_unique_rectangle(self) -> bool:
-        result: bool = False
-        self._get_all_bival_cells()
-
-        files: tuple[File] = it.combinations(self.files, r=2)
-        ranks: tuple[Rank] = it.combinations(self.ranks, r=2)
-
-        for ur in UniqueRectangle(it.chain.from_iterable([files, ranks])):
-            self.evaluate_result(ur)
-            if not isinstance(ur, NoOp):
-                ur: Excluded | Solved
-                set_log(
-                    msg=set_result(ur),
-                    fn="check_unique_rectangle",
-                )
-                result = True
-
-        return result
-
-    @cleanup
-    def check_swordfish(self) -> bool:
+    def swordfish(self) -> bool:
         result: bool = False
 
         for sf in Swordfish(
@@ -601,7 +573,7 @@ class Board:
             if not isinstance(sf, NoOp):
                 set_log(
                     msg=set_result(sf),
-                    fn="check_swordfish",
+                    fn="swordfish",
                 )
                 result = True
 
@@ -614,14 +586,14 @@ class Board:
             if not isinstance(sf, NoOp):
                 set_log(
                     msg=set_result(sf),
-                    fn="check_swordfish",
+                    fn="swordfish",
                 )
                 result = True
 
         return result
 
     @cleanup
-    def check_jellyfish(self) -> bool:
+    def jellyfish(self) -> bool:
         result: bool = False
 
         for jf in Jellyfish(
@@ -633,7 +605,7 @@ class Board:
             if not isinstance(jf, NoOp):
                 set_log(
                     msg=set_result(jf),
-                    fn="check_jellyfish",
+                    fn="jellyfish",
                 )
                 result = True
 
@@ -646,14 +618,14 @@ class Board:
             if not isinstance(jf, NoOp):
                 set_log(
                     msg=set_result(jf),
-                    fn="check_jellyfish",
+                    fn="jellyfish",
                 )
                 result = True
 
         return result
 
     @cleanup
-    def check_hidden_rectangle_type_1(self) -> bool:
+    def hidden_rectangle_type_1(self) -> bool:
         result: bool = False
         self._get_all_bival_cells()
 
@@ -666,14 +638,14 @@ class Board:
             if not isinstance(hr, NoOp):
                 set_log(
                     msg=set_result(hr),
-                    fn="check_hidden_rectangle_type_1",
+                    fn="hidden_rectangle_type_1",
                 )
                 result = True
 
         return result
 
     @cleanup
-    def check_hidden_rectangle_type_2(self) -> bool:
+    def hidden_rectangle_type_2(self) -> bool:
         result: bool = False
         self._get_all_bival_cells()
 
@@ -686,14 +658,14 @@ class Board:
             if not isinstance(hr, NoOp):
                 set_log(
                     msg=set_result(hr),
-                    fn="check_hidden_rectangle_type_2",
+                    fn="hidden_rectangle_type_2",
                 )
                 result = True
 
         return result
 
     @cleanup
-    def check_hidden_rectangle_type_3(self) -> bool:
+    def hidden_rectangle_type_3(self) -> bool:
         result: bool = False
         self._get_all_bival_cells()
 
@@ -705,14 +677,14 @@ class Board:
             if not isinstance(hr, NoOp):
                 set_log(
                     msg=set_result(hr),
-                    fn="check_hidden_rectangle_type_3",
+                    fn="hidden_rectangle_type_3",
                 )
                 result = True
 
         return result
 
     @cleanup
-    def check_hidden_rectangle_type_4(self) -> bool:
+    def hidden_rectangle_type_4(self) -> bool:
         result: bool = False
         self._get_all_bival_cells()
 
@@ -724,7 +696,87 @@ class Board:
             if not isinstance(hr, NoOp):
                 set_log(
                     msg=set_result(hr),
-                    fn="check_hidden_rectangle_type_4",
+                    fn="hidden_rectangle_type_4",
+                )
+                result = True
+
+        return result
+
+    @cleanup
+    def unique_rectangle_type_1(self) -> bool:
+        result: bool = False
+        self._get_all_bival_cells()
+
+        files: tuple[File] = it.combinations(self.files, r=2)
+        ranks: tuple[Rank] = it.combinations(self.ranks, r=2)
+
+        for ur in UniqueRectangleType1(it.chain.from_iterable([files, ranks])):
+            self.evaluate_result(ur)
+            if not isinstance(ur, NoOp):
+                ur: Excluded | Solved
+                set_log(
+                    msg=set_result(ur),
+                    fn="unique_rectangle_type_1",
+                )
+                result = True
+
+        return result
+
+    @cleanup
+    def unique_rectangle_type_2(self) -> bool:
+        result: bool = False
+        self._get_all_bival_cells()
+
+        files: tuple[File] = it.combinations(self.files, r=2)
+        ranks: tuple[Rank] = it.combinations(self.ranks, r=2)
+
+        for ur in UniqueRectangleType2(it.chain.from_iterable([files, ranks])):
+            self.evaluate_result(ur)
+            if not isinstance(ur, NoOp):
+                ur: Excluded
+                set_log(
+                    msg=set_result(ur),
+                    fn="unique_rectangle_type_2",
+                )
+                result = True
+
+        return result
+
+    @cleanup
+    def unique_rectangle_type_3(self) -> bool:
+        result: bool = False
+        self._get_all_bival_cells()
+
+        files: tuple[File] = it.combinations(self.files, r=2)
+        ranks: tuple[Rank] = it.combinations(self.ranks, r=2)
+
+        for ur in UniqueRectangleType3(it.chain.from_iterable([files, ranks])):
+            self.evaluate_result(ur)
+            if not isinstance(ur, NoOp):
+                ur: Excluded
+                set_log(
+                    msg=set_result(ur),
+                    fn="unique_rectangle_type_3",
+                )
+                result = True
+
+        return result
+
+    @cleanup
+    def unique_rectangle_type_4(self) -> bool:
+        result: bool = False
+        self._get_all_bival_cells()
+
+        rows: list[Row] = [row.open for row in self.rows]
+        cols: list[Column] = [col.open for col in self.columns]
+
+        for ur in UniqueRectangleType4(it.chain.from_iterable([rows, cols])):
+            self.evaluate_result(ur)
+            if not isinstance(ur, NoOp):
+                ur: Excluded
+                set_log(
+                    msg=set_result(ur),
+                    fn="unique_rectangle_type_4",
                 )
                 result = True
 

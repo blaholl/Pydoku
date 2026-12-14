@@ -1,10 +1,11 @@
-# import itertools as it
+"""Checks the :class:`Board` for four types of Hidden Rectangles."""
+
 from collections.abc import Generator, Iterable
 from typing import TYPE_CHECKING
 
 import more_itertools as mi
 
-from ..objects.containers import House
+from ..objects.containers import Column, House, Row
 from ..utils import set_log
 from ..utils.policies import Policy
 from ..utils.result import Excluded, NoOp, Result, Solved
@@ -15,6 +16,12 @@ if TYPE_CHECKING:
 
 
 class HiddenRectangleType1(Technique):
+    """Callable class to check for Hidden Rectangle Type 1.
+
+    Attributes:
+        houses (Iterable[House]): An iteerable of open :class:`House` objects.
+    """
+
     def __init__(self, houses: Iterable[House]) -> None:
         super().__init__(houses)
         self.houses: Iterable[House] = list(houses)
@@ -35,6 +42,9 @@ class HiddenRectangleType1(Technique):
                 continue
 
             c1, c2 = cells[0], cells[1]
+            if not c1.shares_house(c2):
+                continue
+
             if c1.shares_col(c2):
                 sl1: list[Cell] = [c for c in c1.sightline.row.open if all(i in c for i in c1.can) and c not in cells]
                 sl2: list[Cell] = [c for c in c2.sightline.row.open if all(i in c for i in c2.can) and c not in cells]
@@ -58,11 +68,23 @@ class HiddenRectangleType1(Technique):
 
             house_2_counts = {k: v for k, v in house_2.get_counts().items() if k in candidates if v != 2}
 
+            ce2_sightline: Row | Column = None
+            if cells2[0].shares_col(cells2[1]):
+                ce2_sightline = cells2[0].sightline.col
+            elif cells2[0].shares_row(cells2[1]):
+                ce2_sightline = cells2[0].sightline.row
+
+            if ce2_sightline:
+                counts_2 = [
+                    k for k, v in ce2_sightline.get_counts().items() if k in mi.flatten([c1.can, c2.can]) and v > 2
+                ]
+                if sorted(counts_2) == c1.can:
+                    continue
+
             if (
                 len({c1.row, c2.row, cells2[0].row, cells2[1].row}) != 2
                 or len({c1.col, c2.col, cells2[0].col, cells2[1].col}) != 2
                 or len({c1.house, c2.house, cells2[0].house, cells2[1].house}) != 2
-                and any([cells2[0].shares_col(cells2[1]), cells2[0].shares_col(cells2[1])])
             ):
                 continue
 
@@ -74,6 +96,12 @@ class HiddenRectangleType1(Technique):
 
 
 class HiddenRectangleType2(Technique):
+    """Callable class to check for Hidden Rectangle Type 2.
+
+    Attributes:
+        houses (Iterable[House]): An iteerable of open :class:`House` objects.
+    """
+
     def __init__(self, houses: Iterable[House]) -> None:
         super().__init__(houses)
         self.houses: Iterable[House] = list(houses)
@@ -137,12 +165,20 @@ class HiddenRectangleType2(Technique):
                 ):
                     continue
 
+                set_log(f"{c1!r}\n{c2!r}\n{target!r}\n{next(iter(t_cell))!r}", fn="hidden_rectangle_type_2")
+
                 yield Excluded(t_cell, diff)
 
             yield NoOp()
 
 
 class HiddenRectangleType3(Technique):
+    """Callable class to check for Hidden Rectangle Type 3.
+
+    Attributes:
+        houses (Iterable[House]): An iteerable of open :class:`House` objects.
+    """
+
     def __init__(self, houses: Iterable[House]) -> None:
         super().__init__(houses)
         self.houses: Iterable[House] = list(houses)
@@ -155,6 +191,7 @@ class HiddenRectangleType3(Technique):
                 continue
 
             for i in counts:
+                i: int
                 candidates: list[Cell] = [c for c in house if i in c]
                 if len(candidates) != 2:
                     continue
@@ -181,6 +218,21 @@ class HiddenRectangleType3(Technique):
                 if bvcs[0] != bvcs[1] or Policy.shares_any(bvcs):
                     continue
 
+                if (
+                    len({c1.row, c2.row, bvcs[0].row, bvcs[1].row}) != 2
+                    or len({c1.col, c2.col, bvcs[0].col, bvcs[1].col}) != 2
+                    or len({c1.house, c2.house, bvcs[0].house, bvcs[1].house}) != 2
+                    or any(
+                        [
+                            (c1.shares_row(bvcs[1]) and c2.shares_row(bvcs[0]))
+                            or (c1.shares_col(bvcs[1]) and c2.shares_col(bvcs[0]))
+                        ]
+                    )
+                ):
+                    continue
+
+                set_log(f"{c1!r}\n{c2!r}\n{bvcs[0]!r}\n{bvcs[1]!r}", fn="hidden_rectangle_type_3")
+
                 for bvc in bvcs:
                     bvc.solve(i)
                     yield Solved(bvc)
@@ -189,6 +241,12 @@ class HiddenRectangleType3(Technique):
 
 
 class HiddenRectangleType4(Technique):
+    """Callable class to check for Hidden Rectangle Type 4.
+
+    Attributes:
+        houses (Iterable[House]): An iteerable of open :class:`House` objects.
+    """
+
     def __init__(self, houses: Iterable[House]) -> None:
         super().__init__(houses)
         self.houses: Iterable[House] = list(houses)
@@ -255,6 +313,8 @@ class HiddenRectangleType4(Technique):
 
                 if len({c for c in bival_sl if i in c}) != 3:
                     continue
+
+                set_log(f"{c1!r}\n{c2!r}\n{bv_c2!r}\n{corner_cell[0]!r}", fn="hidden_rectangle_type_4")
 
                 if len(b1_c + corner_cell + [bival]) == 4:
                     bival.solve(i)

@@ -5,18 +5,19 @@ from typing import TYPE_CHECKING
 
 import more_itertools as mi
 
-from ..objects.containers import Chute, Column, Orient, Rank, Row
-from ..utils import set_log
-from ..utils.policies import Policy
-from ..utils.result import Excluded, NoOp, Result, Solved
-from .technique import Technique
+from ...objects.containers import Chute, Orient, Rank
+from ...utils import set_log
+from ...utils.policies import Policy
+from ...utils.result import Excluded, NoOp, Result, Solved
+from ..technique import Technique
+from .utils import get_sl
 
 if TYPE_CHECKING:
-    from ..objects import Cell
+    from ...objects import Cell
 
 
 @cache
-class UniqueRectangle(Technique):
+class UniqueRectangleType1(Technique):
     def __init__(self, chutes: tuple[Chute]) -> None:
         super().__init__(chutes)
         self.chutes: tuple[Chute] = chutes
@@ -53,37 +54,25 @@ class UniqueRectangle(Technique):
                     continue
 
                 yield from self.type_1(p1, p2)
-                # if solution := self.type_2(p1, p2):
-                #     yield solution
-                #     continue
-                # if solution := self.type_3(p1, p2):
-                #     yield solution
-                #     continue
-                # if solution := self.type_4(p1, p2):
-                #     yield solution
-                #     continue
-                # if solution := self.type_5(p1, p2):
-                #     yield solution
-                #     continue
 
             yield NoOp()
 
         yield NoOp()
 
-    def type_1(self, p1: Cell, p2: Cell) -> Result:
+    def type_1(self, p1: Cell, p2: Cell) -> Generator[Excluded, None, NoOp]:
         t: Cell = None
         super: Cell = None
         orient: str = Orient.COLUMN if self.ranks else Orient.ROW
 
-        if m1 := [c for c in self.get_sl(p1, orient, True) if c == p1 and c == p2 and not (c.shares_house(p1))]:
+        if m1 := [c for c in get_sl(p1, orient, True) if c == p1 and c == p2 and not (c.shares_house(p1))]:
             t: Cell = mi.only(m1)
-        if m2 := [c for c in self.get_sl(p2, orient, True) if c == p2 and c == p1 and not (c.shares_house(p2))]:
+        if m2 := [c for c in get_sl(p2, orient, True) if c == p2 and c == p1 and not (c.shares_house(p2))]:
             t: Cell = mi.only(m2)
 
         if not t:
             return NoOp()
 
-        if s := [c for c in self.get_sl(t, self.flip(orient), True) if set(c.can) > set(t.can) and c.shares_house(t)]:
+        if s := [c for c in get_sl(t, orient.flip(), True) if set(c.can) > set(t.can) and c.shares_house(t)]:
             super: Cell = mi.only(s) if len(s) == 1 else super
 
         if not super:
@@ -108,39 +97,3 @@ class UniqueRectangle(Technique):
             yield Solved(super)
         else:
             yield Excluded(cells=[super], to_exclude=p1.can)
-
-    def type_2(self, p1: Cell, p2: Cell) -> Result:
-        return NoOp()
-
-    def type_3(self, p1: Cell, p2: Cell) -> Result:
-        return NoOp()
-
-    def type_4(self, p1: Cell, p2: Cell) -> Result:
-        return NoOp()
-
-    def type_5(self, p1: Cell, p2: Cell) -> Result:
-        return NoOp()
-
-    def get_sl(self, cell: Cell, orientation: Orient, open_cells: bool = False) -> list[Cell]:
-        """Retrieves the partial :type:`Sightline` of a :type:`Cell` based on the orientation.
-
-        Args:
-            cell (Cell): :type:`Cell` for which to retrieve the partial :type:`Sightline`.
-            orientation (Orient): _description_
-            open_cells (bool, optional): _description_. Defaults to False.
-
-        Returns:
-            list[Cell]: Cells in the specified :type:`Container`.
-        """
-        match orientation:
-            case Orient.ROW:
-                sl: Row = cell.sightline.row
-            case Orient.COLUMN:
-                sl: Column = cell.sightline.col
-
-        return sl.open if open_cells else sl
-
-    def flip(self, orientation: Orient) -> str:
-        if orientation == Orient.ROW:
-            return Orient.COLUMN
-        return Orient.ROW

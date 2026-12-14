@@ -1,3 +1,8 @@
+"""
+:class:`Policy` is a class of staticmethods that hold longer, more complicated boolean expressions in order to
+avoid cluttering Pydoku's main program files.
+"""
+
 from collections.abc import Iterable
 from typing import TYPE_CHECKING
 

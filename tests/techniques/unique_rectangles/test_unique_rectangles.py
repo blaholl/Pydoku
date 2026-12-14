@@ -22,11 +22,11 @@ def get_board_from_file(request: pytest.FixtureRequest) -> Board:
 )
 def test_ur_type_1_1(get_board_from_file: Board) -> None:
     board: Board = get_board_from_file
-    board.check_naked_double()
+    board.naked_double()
 
     assert 5 in board.houses[7][8]
 
-    res = board.check_unique_rectangle()
+    res = board.unique_rectangle_type_1()
     assert res is True
 
     assert board.houses[7][8].solved
@@ -40,11 +40,11 @@ def test_ur_type_1_1(get_board_from_file: Board) -> None:
 )
 def test_ur_type_1_2(get_board_from_file: Board) -> None:
     board: Board = get_board_from_file
-    board.check_naked_double()
+    board.naked_double()
 
     assert 7 in board.houses[1][2]
 
-    res = board.check_unique_rectangle()
+    res = board.unique_rectangle_type_1()
     assert res is True
 
     assert board.houses[1][2].solved
@@ -58,11 +58,11 @@ def test_ur_type_1_2(get_board_from_file: Board) -> None:
 )
 def test_ur_type_1_3(get_board_from_file: Board) -> None:
     board: Board = get_board_from_file
-    board.check_naked_double()
+    board.naked_double()
 
     assert all(i in board.houses[6][8] for i in [1, 3, 6, 7])
 
-    res = board.check_unique_rectangle()
+    res = board.unique_rectangle_type_1()
     assert res is True
 
     assert all(i not in board.houses[6][8] for i in [3, 7])
@@ -78,7 +78,7 @@ def test_ur_type_1_4(get_board_from_file: Board) -> None:
     board: Board = get_board_from_file
     assert all(i in board.houses[9][5] for i in [3, 6, 7])
 
-    res = board.check_unique_rectangle()
+    res = board.unique_rectangle_type_1()
     assert res is True
 
     assert board.houses[9][5].solved
@@ -98,7 +98,7 @@ def test_ur_type_1_5(get_board_from_file: Board) -> None:
     board.houses[7][8].pop(7)
     assert all(i in board.houses[7][2] for i in [4, 5, 7])
 
-    res = board.check_unique_rectangle()
+    res = board.unique_rectangle_type_1()
     assert res is True
 
     assert board.houses[7][2].solved

@@ -12,5 +12,5 @@ py-coverage
 pytest.ini
 
 *cache.py
-test-puzzles_copy.json
+*_copy.json
 notes.txt

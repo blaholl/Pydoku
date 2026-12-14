@@ -5,6 +5,7 @@ import pytest
 from pydoku.objects import Board
 
 
+@pytest.skip("For trouble shooting", allow_module_level=True)
 @pytest.fixture(params=["puzzle", "level"])
 def get_board_from_file(request: pytest.FixtureRequest) -> Board:
     puzzle, level = request.param
@@ -15,37 +16,42 @@ def get_board_from_file(request: pytest.FixtureRequest) -> Board:
     return board
 
 
-@pytest.skip("For trouble shooting", allow_module_level=True)
 @pytest.mark.parametrize(
     "get_board_from_file",
-    [(21, "impossible")],
+    [(13, "impossible")],
     indirect=True,
 )
-def test_impossible_puzzle_2(get_board_from_file: Board) -> None:
+def test_steps(get_board_from_file: Board) -> None:
     board: Board = get_board_from_file
     board.populate()
 
-    board.check_hidden_single()
-    board.check_hidden_single()
-    board.check_hidden_single()
-    board.check_naked_single()
+    board.naked_single()
+    board.hidden_single()
+    board.naked_single()
+    board.naked_single()
 
-    board.check_naked_double()
-    board.check_hidden_double()
-    board.check_hidden_single()
-    board.check_locked_candidate()
+    board.hidden_double()
+    board.naked_double()
+    board.locked_candidate()
+    board.naked_triple()
+    board.swordfish()
 
-    board.check_naked_double()
-    board.check_hidden_single()
-    board.check_naked_triple()
+    board.unique_rectangle_type_1()
+    board.unique_rectangle_type_2()
 
-    board.check_hidden_rectangle_type_2()
-    # board.houses[3][9].solve(1)
-    board.check_hidden_rectangle_type_4()
-    # board.check_hidden_single()
-    # board.check_naked_single()
-    # board.check_naked_single()
-    # board.check_naked_single()
+    board.naked_single()
+    board.naked_single()
+    board.naked_single()
+    board.naked_single()
+    board.naked_single()
+    board.naked_single()
+    board.hidden_single()
+    board.naked_single()
+    board.naked_single()
 
-    print(board.verify())
+    board.naked_double()
+
+    board.unique_rectangle_type_1()
+    # board.unique_rectangle_type_4()
+
     board.show()
