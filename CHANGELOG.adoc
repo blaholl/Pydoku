@@ -1,6 +1,6 @@
 = Pydoku
 
-== 0.1.4 (2026-12-)
+== 0.1.4 (2026-12-15)
 
 === Added
 * Added `UniqueRectangle-Type5` technique and test puzzles.
