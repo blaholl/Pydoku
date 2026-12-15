@@ -23,9 +23,9 @@ Current results:
 | <ul><li>- [x] </li></ul> | Advanced | 100 | 100 | 100% |
 | <ul><li>- [x] </li></ul> | Expert | 100 | 100 | 100% |
 | <ul><li>- [x] </li></ul> | Pro | 100 | 100 | 100% |
-| <ul><li>- [ ] </li></ul> | Impossible 1 (Core) | 89 | 100 | 89% |
+| <ul><li>- [ ] </li></ul> | Impossible 1 (Core) | 100 | 100 | 100% |
 | <ul><li>- [ ] </li></ul> | Impossible 2 (Extended) | - | - | - |
-|  | **Total** | **489** | **500** | **97.80%** |
+|  | **Total** | **500** | **500** | **100%** |
 
 ## TODO
 ### Application
@@ -52,7 +52,7 @@ Current results:
 
 ### Implemented
 
-| 23 / 42 (54.76%) |
+| 25 / 42 (59.52%) |
 |-|
 
 <details>
@@ -73,15 +73,15 @@ Current results:
   * [x] Naked Quadruple
   * [x] Y-Wing
   * [x] Avoidable Rectangle
-* [ ] Impossible 1 (Core) (10/13)
+* [x] Impossible 1 (Core) (13/13)
   * [x] XYZ-Wing
   * [x] Hidden Quadruple
-  * [ ] Unique Rectangle
+  * [x] Unique Rectangle
       * [x] Type 1
       * [x] Type 2
-      * [ ] Type 3 (Pointing Rectangle)
+      * [x] Type 3 (Pointing Rectangle)
       * [x] Type 4
-      * [ ] Type 5
+      * [x] Type 5
   * [x] Hidden Rectangle
     * [x] Type 1
     * [x] Type 2

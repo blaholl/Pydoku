@@ -72,8 +72,16 @@ class UniqueRectangleType1(Technique):
         if not t:
             return NoOp()
 
-        if s := [c for c in get_sl(t, orient.flip(), True) if set(c.can) > set(t.can) and c.shares_house(t)]:
-            super: Cell = mi.only(s) if len(s) == 1 else super
+        if s := [
+            c
+            for c in get_sl(t, orient.flip(), True)
+            if set(c.can) > set(t.can) or any(i in c.can for i in p1.can) and c.shares_house(t) and c not in [p1, p2]
+        ]:
+            if len(s) == 1:
+                super: Cell = mi.only(s)
+            else:
+                filtered = [c for c in s if c.shares_col(p1) or c.shares_row(p1)]
+                super = mi.only(filtered)
 
         if not super:
             return NoOp()
@@ -82,7 +90,7 @@ class UniqueRectangleType1(Technique):
             len({p1.row, p2.row, super.row, t.row}) != 2
             or len({p1.col, p2.col, super.col, t.col}) != 2
             or len({p1.house, p2.house, super.house, t.house}) != 2
-            and not (super.shares_row(t) or super.shares_col(t))
+            and not (super.shares_row(t) and super.shares_col(t))
         ):
             return NoOp()
 

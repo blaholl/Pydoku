@@ -137,7 +137,7 @@ def run_all(
         print(f"Successful solves: {stats_dict.get('solved')}")
         print(f"Unsuccessful solves: {stats_dict.get('unsolved')}")
         if stats_dict.get("failed"):
-            print(f"Failures: {stats_dict.get('solved')}")
+            print(f"Failures: {stats_dict.get('failed')}")
         print()
         print(f"Success rate: {success * 100:.02f}%")
 

@@ -81,6 +81,14 @@ class UniqueRectangleType4(Technique):
             if sorted(counts) == p1.can:
                 return NoOp()
 
+        if (
+            len({p1.row, p2.row, t1.row, t2.row}) != 2
+            or len({p1.col, p2.col, t1.col, t2.col}) != 2
+            or len({p1.house, p2.house, t1.house, t2.house}) != 2
+            and any([t1.shares_row(p1), t1.shares_row(p2)])
+        ):
+            return NoOp()
+
         if not counts:
             return NoOp()
 

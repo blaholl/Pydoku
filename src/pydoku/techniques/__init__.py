@@ -25,6 +25,7 @@ from .unique_rectangles.ur_type_1 import UniqueRectangleType1 as UniqueRectangle
 from .unique_rectangles.ur_type_2 import UniqueRectangleType2 as UniqueRectangleType2
 from .unique_rectangles.ur_type_3 import UniqueRectangleType3 as UniqueRectangleType3
 from .unique_rectangles.ur_type_4 import UniqueRectangleType4 as UniqueRectangleType4
+from .unique_rectangles.ur_type_5 import UniqueRectangleType5 as UniqueRectangleType5
 from .wings import XWing as XWing
 from .wings import XYZWing as XYZWing
 from .wings import YWing as YWing
@@ -51,6 +52,7 @@ __all__ = [
     "UniqueRectangleType2",
     "UniqueRectangleType3",
     "UniqueRectangleType4",
+    "UniqueRectangleType5",
     "XWing",
     "XYZWing",
     "YWing",
