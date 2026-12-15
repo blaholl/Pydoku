@@ -23,7 +23,7 @@ Current results:
 | <ul><li>- [x] </li></ul> | Advanced | 100 | 100 | 100% |
 | <ul><li>- [x] </li></ul> | Expert | 100 | 100 | 100% |
 | <ul><li>- [x] </li></ul> | Pro | 100 | 100 | 100% |
-| <ul><li>- [ ] </li></ul> | Impossible 1 (Core) | 100 | 100 | 100% |
+| <ul><li>- [x] </li></ul> | Impossible 1 (Core) | 100 | 100 | 100% |
 | <ul><li>- [ ] </li></ul> | Impossible 2 (Extended) | - | - | - |
 |  | **Total** | **500** | **500** | **100%** |
 
