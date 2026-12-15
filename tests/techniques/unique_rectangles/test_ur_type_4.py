@@ -29,7 +29,9 @@ def test_ur_type_4_1(get_board_from_file: Board) -> None:
     assert all(3 in board.rows[8][i] for i in [6, 9])
     assert all(4 in board.rows[8][i] for i in [6, 9])
 
+    board.show()
     res = board.unique_rectangle_type_4()
+    board.show()
     assert res is True
 
     assert all(3 in board.rows[7][i] for i in [6, 9])

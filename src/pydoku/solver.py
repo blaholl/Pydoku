@@ -45,7 +45,7 @@ class Solver:
 
         return self.board.verify()
 
-    def solve(self, rounds: int = 3) -> None:
+    def solve(self, rounds: int = 5) -> None:
         solved: bool = False
         round: int = 1
         while solved is False or round <= rounds:
@@ -199,7 +199,13 @@ class Solver:
             else:
                 pass
 
-        self.find_unique_rectangles()
+        if self.find_unique_rectangles():
+            self.board.locked_candidate()
+            self.board.pointing_tuple()
+            if self.cleanup():
+                return True
+            else:
+                pass
 
         if self.board.jellyfish():
             if self.cleanup():
@@ -207,7 +213,13 @@ class Solver:
             else:
                 pass
 
-        self.find_hidden_rectangles()
+        if self.find_hidden_rectangles():
+            self.board.locked_candidate()
+            self.board.pointing_tuple()
+            if self.cleanup():
+                return True
+            else:
+                pass
 
         return False
 
@@ -224,11 +236,11 @@ class Solver:
             else:
                 pass
 
-        # if self.board.unique_rectangle_type_3():
-        #     if self.cleanup():
-        #         return True
-        #     else:
-        #         pass
+        if self.board.unique_rectangle_type_3():
+            if self.cleanup():
+                return True
+            else:
+                pass
 
         if self.board.unique_rectangle_type_4():
             if self.cleanup():
@@ -236,11 +248,11 @@ class Solver:
             else:
                 pass
 
-        # if self.board.unique_rectangle_type_5():
-        #     if self.cleanup():
-        #         return True
-        #     else:
-        #         pass
+        if self.board.unique_rectangle_type_5():
+            if self.cleanup():
+                return True
+            else:
+                pass
 
     def find_hidden_rectangles(self) -> bool:
         if self.board.hidden_rectangle_type_1():
@@ -266,5 +278,7 @@ class Solver:
                 return True
             else:
                 pass
+
+        self.board.avoidable_rectangle()
 
         return False

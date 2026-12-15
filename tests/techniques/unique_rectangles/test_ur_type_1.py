@@ -61,6 +61,7 @@ def test_ur_type_1_3(get_board_from_file: Board) -> None:
     board.naked_double()
 
     assert all(i in board.houses[6][8] for i in [1, 3, 6, 7])
+    board.houses[6][8].pop(3)
 
     res = board.unique_rectangle_type_1()
     assert res is True

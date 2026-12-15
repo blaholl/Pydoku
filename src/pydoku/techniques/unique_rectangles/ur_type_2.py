@@ -100,6 +100,7 @@ class UniqueRectangleType2(Technique):
             return NoOp()
 
         target_group = [p1, p2, t1, t2]
+
         t_sl = {
             c for c in t1.sightline.open if next(iter(diff)) in c and set(c.can) > diff and c not in target_group
         } & {c for c in t2.sightline.open if next(iter(diff)) in c and set(c.can) > diff and c not in target_group}

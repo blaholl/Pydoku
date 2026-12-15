@@ -138,6 +138,9 @@ class HiddenRectangleType2(Technique):
 
                 all_cells: list[Cell] = [c1, c2, sl_1, sl_2]
 
+                if not mi.all_unique(c.idx for c in all_cells):
+                    continue
+
                 intersects = set(c1.can).intersection(set(c2.can), set(sl_1.can), set(sl_2.can))
                 if len(intersects) != 2:
                     continue
@@ -157,15 +160,20 @@ class HiddenRectangleType2(Technique):
                 if len(t_cell) != 1:
                     continue
 
+                t1 = next(iter(t_cell))
+
                 if (
-                    len({sl_1.row, sl_2.row, target.row, next(iter(t_cell)).row}) != 2
-                    or len({sl_1.col, sl_2.col, target.col, next(iter(t_cell)).col}) != 2
-                    or len({sl_1.house, sl_2.house, target.house, next(iter(t_cell)).house}) != 2
-                    and not any([target.shares_col(next(iter(t_cell))), target.shares_col(next(iter(t_cell)))])
-                ):
+                    len({sl_1.row, sl_2.row, target.row, t1.row}) != 2
+                    or len({sl_1.col, sl_2.col, target.col, t1.col}) != 2
+                    or len({sl_1.house, sl_2.house, target.house, t1.house}) != 2
+                ) and not any([target.shares_col(t1), target.shares_col(t1)]):
                     continue
 
-                set_log(f"{c1!r}\n{c2!r}\n{target!r}\n{next(iter(t_cell))!r}", fn="hidden_rectangle_type_2")
+                bival = [c for c in {c1, c2, t1, target, sl_1, sl_2} if c.bival]
+                if len(bival) != 1:
+                    continue
+
+                set_log(f"{c1!r}\n{c2!r}\n{target!r}\n{t1!r}", fn="hidden_rectangle_type_2")
 
                 yield Excluded(t_cell, diff)
 
@@ -298,28 +306,39 @@ class HiddenRectangleType4(Technique):
                 if len(corner) != 1:
                     continue
 
-                corner_cell = list(corner)
+                corner_cell = mi.only(corner)
 
-                if not corner_cell[0].bival or corner_cell[0] != bival:
+                if not corner_cell.bival or corner_cell != bival:
                     continue
 
                 if (
-                    len({bival.row, bv_c1.row, bv_c2.row, corner_cell[0].row}) != 2
-                    or len({bival.col, bv_c1.col, bv_c2.col, corner_cell[0].col}) != 2
-                    or len({bival.house, bv_c1.house, bv_c2.house, corner_cell[0].house}) != 2
-                    and any([bv_c2.shares_row(corner_cell[0]), bv_c2.shares_col(corner_cell[0])])
+                    len({bival.row, bv_c1.row, bv_c2.row, corner_cell.row}) != 2
+                    or len({bival.col, bv_c1.col, bv_c2.col, corner_cell.col}) != 2
+                    or len({bival.house, bv_c1.house, bv_c2.house, corner_cell.house}) != 2
+                    and any([bv_c2.shares_row(corner_cell), bv_c2.shares_col(corner_cell)])
                 ):
                     continue
 
                 if len({c for c in bival_sl if i in c}) != 3:
                     continue
 
-                set_log(f"{c1!r}\n{c2!r}\n{bv_c2!r}\n{corner_cell[0]!r}", fn="hidden_rectangle_type_4")
-
-                if len(b1_c + corner_cell + [bival]) == 4:
-                    bival.solve(i)
-                    yield Solved(bival)
-                else:
+                if bival.equals(corner_cell):
                     continue
 
+                if len(b1_c + [corner_cell, bival]) != 4:
+                    continue
+
+                for cell in [bival, corner_cell]:
+                    cell: Cell
+                    v1, v2 = cell.can
+                    sl = [c for c in cell.sightline.open if v1 in c.can and c not in [bv_c1, bv_c2, bival, corner_cell]]
+                    if sl and len(sl) > 3:
+                        set_log(f"{c1!r}\n{c2!r}\n{bv_c2!r}\n{corner_cell!r}", fn="hidden_rectangle_type_4")
+                        yield Excluded([cell], {v1})
+                    sl = [c for c in cell.sightline.open if v2 in c.can and c not in [bv_c1, bv_c2, bival, corner_cell]]
+                    if sl and len(sl) > 3:
+                        set_log(f"{c1!r}\n{c2!r}\n{bv_c2!r}\n{corner_cell!r}", fn="hidden_rectangle_type_4")
+                        yield Excluded([cell], {v2})
+
+                yield NoOp()
             yield NoOp()

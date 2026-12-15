@@ -28,8 +28,9 @@ def test_ur_type_2_1(get_board_from_file: Board) -> None:
     assert all(2 in board.houses[6][i] for i in [7, 8, 9])
     assert all(5 in board.houses[6][i] for i in [8, 9])
     assert all(8 in board.houses[6][i] for i in [7, 8, 9])
-
+    board.show()
     res = board.unique_rectangle_type_2()
+    board.show()
     assert res is True
 
     assert all(5 in board.houses[9][i] for i in [5, 6])

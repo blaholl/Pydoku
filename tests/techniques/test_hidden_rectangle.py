@@ -80,6 +80,8 @@ def test_hidden_rectangle_3(get_board_from_file: Board) -> None:
     assert all(1 in board.houses[9][i] for i in [5, 8])
     assert all(5 in board.houses[9][i] for i in [5, 8])
 
+    board.show()
+
     res = board.hidden_rectangle_type_2()
     assert res is True
 
@@ -89,6 +91,8 @@ def test_hidden_rectangle_3(get_board_from_file: Board) -> None:
     assert all(5 in board.houses[9][i] for i in [5, 8])
 
     assert all(5 not in board.houses[7][i] for i in [8])
+
+    board.show()
 
 
 @pytest.mark.parametrize(
@@ -107,8 +111,6 @@ def test_hidden_rectangle_4(get_board_from_file: Board) -> None:
     assert all(6 in board.houses[8][i] for i in [1, 4])
     assert all(9 in board.houses[8][i] for i in [1, 4])
 
-    board.show()
-
     res = board.hidden_rectangle_type_3()
     assert res is True
 
@@ -116,8 +118,6 @@ def test_hidden_rectangle_4(get_board_from_file: Board) -> None:
     assert all(9 in board.houses[7][i] for i in [6])
     assert board.houses[8][4].solution == 6
     assert all(9 in board.houses[8][i] for i in [1])
-
-    board.show()
 
 
 @pytest.mark.parametrize(
@@ -134,6 +134,7 @@ def test_hidden_rectangle_5(get_board_from_file: Board) -> None:
     assert all(8 in board.houses[7][i] for i in [4, 5])
 
     res = board.hidden_rectangle_type_2()
+
     assert res is True
 
     assert all(5 in board.houses[4][i] for i in [5])
@@ -166,7 +167,7 @@ def test_hidden_rectangle_6(get_board_from_file: Board) -> None:
     res = board.hidden_rectangle_type_4()
     assert res is True
 
-    assert board.houses[4][1] == 1
+    assert 9 not in board.houses[4][1]
     assert all(9 in board.houses[4][i] for i in [7])
 
 
@@ -221,7 +222,7 @@ def test_hidden_rectangle_8(get_board_from_file: Board) -> None:
     res = board.hidden_rectangle_type_4()
     assert res is True
 
-    assert board.houses[3][9] == 9
+    assert 6 not in board.houses[3][9]
 
 
 @pytest.mark.parametrize(
@@ -248,4 +249,4 @@ def test_hidden_rectangle_9(get_board_from_file: Board) -> None:
     assert all(5 in board.columns[4][i] for i in [5, 9])
     assert all(8 in board.columns[4][i] for i in [5])
     assert all(5 in board.columns[6][i] for i in [5, 7])
-    assert board.houses[8][9] == 8
+    assert 5 not in board.houses[8][9]

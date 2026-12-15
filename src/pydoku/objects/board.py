@@ -747,10 +747,10 @@ class Board:
         result: bool = False
         self._get_all_bival_cells()
 
-        files: tuple[File] = it.combinations(self.files, r=2)
-        ranks: tuple[Rank] = it.combinations(self.ranks, r=2)
+        rows: list[Row] = [row.open for row in self.rows]
+        cols: list[Column] = [col.open for col in self.columns]
 
-        for ur in UniqueRectangleType3(it.chain.from_iterable([files, ranks])):
+        for ur in UniqueRectangleType3(it.chain.from_iterable([rows, cols])):
             self.evaluate_result(ur)
             if not isinstance(ur, NoOp):
                 ur: Excluded
@@ -777,6 +777,26 @@ class Board:
                 set_log(
                     msg=set_result(ur),
                     fn="unique_rectangle_type_4",
+                )
+                result = True
+
+        return result
+
+    @cleanup
+    def unique_rectangle_type_5(self) -> bool:
+        result: bool = False
+        self._get_all_bival_cells()
+
+        rows: list[Row] = [row.open for row in self.rows]
+        cols: list[Column] = [col.open for col in self.columns]
+
+        for ur in UniqueRectangleType5(it.chain.from_iterable([rows, cols])):
+            self.evaluate_result(ur)
+            if not isinstance(ur, NoOp):
+                ur: Excluded
+                set_log(
+                    msg=set_result(ur),
+                    fn="unique_rectangle_type_5",
                 )
                 result = True
 
