@@ -31,6 +31,7 @@ def test_hidden_rectangle_1(get_board_from_file: Board) -> None:
     assert all(4 in board.houses[1][i] for i in [3, 6])
 
     res = board.hidden_rectangle_type_1()
+    # board.show()
     assert res is True
 
     assert all(2 in board.houses[3][i] for i in [3, 6])
@@ -54,6 +55,7 @@ def test_hidden_rectangle_2(get_board_from_file: Board) -> None:
     assert all(4 in board.houses[1][i] for i in [5, 6])
 
     res = board.hidden_rectangle_type_1()
+    board.show()
     assert res is True
 
     assert all(2 in board.houses[4][i] for i in [2, 3])

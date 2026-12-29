@@ -1,5 +1,6 @@
 from pathlib import Path
 
+import networkx as nx
 import pytest
 
 from pydoku.objects import Board, Cell, Column, House, Row
@@ -220,3 +221,20 @@ def test_get_board_stats(get_board_from_file: Board) -> None:
     assert isinstance(stats.rows[4], ContainerStats)
     assert isinstance(stats.cols[3], ContainerStats)
     assert isinstance(stats.houses[8], ContainerStats)
+
+
+@pytest.mark.skip("not implemented")
+def test_get_all_strong_links() -> None:
+    file_path: Path = Path("./tests/data/test-puzzles.json")
+    level = "skyscraper"
+    puz = 1
+
+    board: Board = Board.from_puzzle(puzzle_path=file_path, level=level, num=puz)
+
+    board.populate()
+    board._get_all_bival_cells()
+
+    links: list[nx.Graph] = board.link_strong_links()
+    assert isinstance(links, list)
+    for l in links:
+        assert isinstance(l, nx.Graph)

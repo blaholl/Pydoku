@@ -24,8 +24,8 @@ Current results:
 | <ul><li>- [x] </li></ul> | Expert | 100 | 100 | 100% |
 | <ul><li>- [x] </li></ul> | Pro | 100 | 100 | 100% |
 | <ul><li>- [x] </li></ul> | Impossible 1 (Core) | 100 | 100 | 100% |
-| <ul><li>- [ ] </li></ul> | Impossible 2 (Extended) | - | - | - |
-|  | **Total** | **500** | **500** | **100%** |
+| <ul><li>- [ ] </li></ul> | Impossible 2 (Extended) | 89 | 100 | 80% |
+|  | **Total** | **589** | **600** | **98.17%** |
 
 ## TODO
 ### Application
@@ -40,19 +40,18 @@ Current results:
   * [ ] Add tests for `All` command
   * [ ] Add tests for `Solve` command
 * [ ] Build cache for storing technique results
+* [ ] Set operation overloading on cells
 
 ### Gameplay
 * [ ] Build remainder of techniques
 * [ ] Add option to Board techniques to process individual containers and full sightlines
-* [ ] Add Impossible 2 puzzles
-* [ ] Abstract technique __call__ methods to iterate over an abstracted function in order to call a returning methods directly.
-* [ ] Add container attribute to `Result` class.
+* [ ] Add return tuple attribute to `Result` class.
 
 ## Techniques
 
 ### Implemented
 
-| 25 / 42 (59.52%) |
+| 26 / 42 (61.9%) |
 |-|
 
 <details>
@@ -89,8 +88,8 @@ Current results:
     * [x] Type 4
   * [x] Swordfish
   * [x] Jellyfish
-* [ ] Impossible 2 (Extended) (0/7)
-  * [ ] Skyscraper
+* [ ] Impossible 2 (Extended) (1/7)
+  * [x] Skyscraper
   * [ ] 2-String Kite
   * [ ] Empty Rectangle
   * [ ] Color Chain - Remote Pairs?

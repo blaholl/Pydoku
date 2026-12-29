@@ -7,6 +7,12 @@ if TYPE_CHECKING:
 
 @dataclass
 class StrongLink:
+    """_summary_
+
+    Returns:
+        _type_: _description_
+    """
+
     link: int
     cell_1: Cell
     cell_2: Cell
@@ -33,6 +39,9 @@ class StrongLink:
 
     def __hash__(self) -> int:
         return hash((self.link, self.cell_1, self.cell_2))
+
+    def __repr__(self) -> str:
+        return f"{self.__class__.__name__}(Link={self.link}, c1=({self.cell_1.idx}, [{self.cell_1.pos}]), c2=({self.cell_2.idx}, [{self.cell_2.pos}]))"
 
     def get_cells(self) -> tuple[Cell, Cell]:
         return self.cell_1, self.cell_2

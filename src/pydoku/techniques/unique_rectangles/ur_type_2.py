@@ -81,12 +81,12 @@ class UniqueRectangleType2(Technique):
         if isinstance(t1, list) and isinstance(t2, Cell):
             t1 = {c for c in t1 if c == t2}
             if len(t1) == 1:
-                t1 = next(iter(t1))
+                t1: Cell = next(iter(t1))
 
         if isinstance(t2, list) and isinstance(t1, Cell):
             t2 = {c for c in t2 if c == t1}
             if len(t2) == 1:
-                t2 = next(iter(t2))
+                t2: Cell = next(iter(t2))
 
         if not (t1 and t2):
             return NoOp()
@@ -96,10 +96,18 @@ class UniqueRectangleType2(Technique):
 
         diff = (set(t1.can) - set(p1.can)) | (set(t2.can) - set(p2.can))
 
+        if len(diff) != 1:
+            return NoOp()
+
         if any(p for p in diff if p in [p1.can, p2.can]):
             return NoOp()
 
-        target_group = [p1, p2, t1, t2]
+        target_group: list[Cell] = [p1, p2, t1, t2]
+
+        # print([len(c) == 2 for c in target_group])
+
+        if sum([len(c) == 2 for c in target_group]) not in [1, 2]:
+            return NoOp()
 
         t_sl = {
             c for c in t1.sightline.open if next(iter(diff)) in c and set(c.can) > diff and c not in target_group

@@ -44,7 +44,7 @@ class LockedCandidate(Technique):
                 to_exclude: set[int] = {k}
                 exclusion_cells: list[Cell] = [c for c in house.open if c not in candidate_cells]
 
-                if not (exclusion_cells or to_exclude):
+                if not (exclusion_cells and to_exclude):
                     continue
 
                 set_log(
@@ -103,7 +103,7 @@ class PointingTuple(Technique):
                 to_exclude: set[int] = {k}
                 exclusion_cells = [cell for cell in container.open if cell not in candidate_cells and k in cell]
 
-                if not (exclusion_cells or to_exclude):
+                if not (exclusion_cells and to_exclude):
                     continue
 
                 set_log(

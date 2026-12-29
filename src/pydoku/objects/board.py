@@ -6,6 +6,7 @@ from types import NoneType
 from typing import Self
 
 import more_itertools as mi
+import networkx as nx
 
 from ..techniques import *
 from ..utils import MultipleSolutionError, set_log, set_result
@@ -231,7 +232,20 @@ class Board:
 
         return Stats(solutions=solutions, rows=rows, cols=cols, houses=houses)
 
-    def link_strong_links(self): ...
+    def link_strong_links(self) -> list[tuple[int, nx.Graph]]:
+        chains: list[nx.Graph] = []
+        self._get_all_bival_cells()
+
+        for cell in self.index.values():
+            if not cell.strong_links:
+                continue
+
+            chain: nx.Graph = nx.Graph()
+            for sl in cell.strong_links:
+                chain.add_weighted_edges_from([(*sl.get_cells(), sl.link)])
+            chains.append((sl.link, chain))
+
+        return chains
 
     @singledispatchmethod
     def evaluate_result(self, _: NoOp) -> None:
@@ -797,6 +811,34 @@ class Board:
                 set_log(
                     msg=set_result(ur),
                     fn="unique_rectangle_type_5",
+                )
+                result = True
+
+        return result
+
+    # @cleanup
+    def skyscraper(self) -> bool:
+        result: bool = False
+        self._get_all_bival_cells()
+
+        s_links: dict[int, set[StrongLink]] = defaultdict(set)
+
+        all_links: Iterable[StrongLink] = mi.flatten(con.strong_links for con in self.index.values() if not con.solved)
+
+        for link in all_links:
+            if link.diagonal:
+                continue
+            s1, s2 = link.get_cells()
+            s_links[link.link].add(s1)
+            s_links[link.link].add(s2)
+
+        for sk in Skyscraper(s_links):
+            self.evaluate_result(sk)
+            if not isinstance(sk, NoOp):
+                sk: Excluded
+                set_log(
+                    msg=set_result(sk),
+                    fn="skyscraper",
                 )
                 result = True
 

@@ -16,6 +16,7 @@ from .quadruples import NakedQuadruple as NakedQuadruple
 from .rectangles import AvoidableRectangle as AvoidableRectangle
 from .singles import HiddenSingle as HiddenSingle
 from .singles import NakedSingle as NakedSingle
+from .skyscraper import Skyscraper as Skyscraper
 from .swordfish import Swordfish as Swordfish
 from .triples import HiddenTriple as HiddenTriple
 from .triples import NakedTriple as NakedTriple
@@ -47,6 +48,7 @@ __all__ = [
     "NakedSingle",
     "NakedTriple",
     "PointingTuple",
+    "Skyscraper",
     "Swordfish",
     "UniqueRectangleType1",
     "UniqueRectangleType2",

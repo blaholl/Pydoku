@@ -149,6 +149,8 @@ class Cell:
             return f"{base}, solved={self.solved}, solution={self.solution})"
         elif self.bival:
             return f"{base}, bival={self.bival})"
+        # elif self.strong_links:
+        #     return f"{base}, bival={self.bival}, strong_links=[{', '.join(repr(sl) for sl in self.strong_links)}])"
         else:
             return f"{base})"
 
@@ -203,6 +205,18 @@ class Cell:
             int: Length of the cell's :attr:`self.can` list.
         """
         return len(self.can)
+
+    def __lt__(self, other: Cell) -> bool:  # is_subset
+        return self._can < set(other.can)
+
+    def __le__(self, other: Cell) -> bool:  # is_proper_subset
+        return self._can <= set(other.can)
+
+    def __gt__(self, other: Cell) -> bool:  # is_superset
+        return self._can > set(other.can)
+
+    def __ge__(self, other: Cell) -> bool:  # is_proper_superset
+        return self._can >= set(other.can)
 
     @singledispatchmethod
     def pop(self, can: int) -> None:

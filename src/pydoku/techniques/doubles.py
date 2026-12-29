@@ -47,7 +47,7 @@ class NakedDouble(Technique):
             to_exclude: set[int] = set(mi.flatten(c.can for c in candidate_cells))
             exclusion_cells = [cell for cell in self.container.open if cell not in candidate_cells]
 
-            if not (exclusion_cells or to_exclude):
+            if not (exclusion_cells and to_exclude):
                 return NoOp()
 
             set_log(
@@ -80,7 +80,7 @@ class HiddenDouble(Technique):
 
             to_exclude: set[int] = set(mi.flatten(set(c.can) - set(combi) for c in candidate_cells))
 
-            if not (candidate_cells or to_exclude):
+            if not (candidate_cells and to_exclude):
                 continue
 
             set_log(
