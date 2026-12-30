@@ -25,6 +25,7 @@ class HiddenRectangleType1(Technique):
     def __init__(self, houses: Iterable[House]) -> None:
         super().__init__(houses)
         self.houses: Iterable[House] = list(houses)
+        self._house_index: dict[int, House] = {h.idx: h for h in self.houses}
 
     def __call__(self) -> Generator[Result]:
         for house in self.houses:
@@ -46,33 +47,41 @@ class HiddenRectangleType1(Technique):
                 continue
 
             if c1.shares_col(c2):
-                sl1: list[Cell] = [c for c in c1.sightline.row.open if all(i in c for i in c1.can) and c not in cells]
-                sl2: list[Cell] = [c for c in c2.sightline.row.open if all(i in c for i in c2.can) and c not in cells]
+                sl1: list[Cell] = [
+                    c for c in c1.sightline.row.open if all([Policy.shares_all_candidates(c, c1.can), c not in cells])
+                ]
+                sl2: list[Cell] = [
+                    c for c in c2.sightline.row.open if all([Policy.shares_all_candidates(c, c2.can), c not in cells])
+                ]
             else:
-                sl1: list[Cell] = [c for c in c1.sightline.col.open if all(i in c for i in c1.can) and c not in cells]
-                sl2: list[Cell] = [c for c in c2.sightline.col.open if all(i in c for i in c2.can) and c not in cells]
+                sl1: list[Cell] = [
+                    c for c in c1.sightline.col.open if all([Policy.shares_all_candidates(c, c1.can), c not in cells])
+                ]
+                sl2: list[Cell] = [
+                    c for c in c2.sightline.col.open if all([Policy.shares_all_candidates(c, c2.can), c not in cells])
+                ]
 
             if not (len(sl1) == 1 and len(sl2) == 1):
                 continue
 
             cells2: list[Cell] = sl1 + sl2
+            c2_1, c2_2 = cells2
 
-            if not cells2[0].shares_house(cells2[1]):
+            if not c2_1.shares_house(c2_2):
                 continue
 
-            house_2_idx: int = cells2[0].house
-            house_2 = mi.only(h for h in self.houses if h.idx == house_2_idx)
+            house_2: House = self._house_index.get(c2_1.house, None)
 
             if not house_2 or house_2 is None:
                 continue
 
-            house_2_counts = {k: v for k, v in house_2.get_counts().items() if k in candidates if v != 2}
-
             ce2_sightline: Row | Column = None
-            if cells2[0].shares_col(cells2[1]):
-                ce2_sightline = cells2[0].sightline.col
-            elif cells2[0].shares_row(cells2[1]):
-                ce2_sightline = cells2[0].sightline.row
+            if c2_1.shares_col(c2_2):
+                ce2_sightline = c2_1.sightline.col
+            elif c2_1.shares_row(c2_2):
+                ce2_sightline = c2_1.sightline.row
+            else:
+                continue
 
             if ce2_sightline:
                 counts_2 = [
@@ -81,16 +90,15 @@ class HiddenRectangleType1(Technique):
                 if sorted(counts_2) == c1.can:
                     continue
 
-            if (
-                len({c1.row, c2.row, cells2[0].row, cells2[1].row}) != 2
-                or len({c1.col, c2.col, cells2[0].col, cells2[1].col}) != 2
-                or len({c1.house, c2.house, cells2[0].house, cells2[1].house}) != 2
-            ):
+            if not Policy.is_rectangle(c1, c2, c2_1, c2_2):
                 continue
 
-            set_log(f"{c1!r}\n{c2!r}\n{cells2[0]!r}\n{cells2[1]!r}", fn="hidden_rectangle_type_1")
+            set_log(
+                f"{', '.join(str(i) for i in counts_2)}\n\t{c1!r}\n\t{c2!r}\n\t{c2_1!r}\n\t{c2_2!r}",
+                fn="hidden_rectangle_type_1",
+            )
 
-            yield Excluded(cells2, house_2_counts.keys())
+            yield Excluded(cells2, counts_2)
 
         yield NoOp()
 
@@ -173,7 +181,10 @@ class HiddenRectangleType2(Technique):
                 if len(bival) != 1:
                     continue
 
-                set_log(f"{c1!r}\n{c2!r}\n{target!r}\n{t1!r}", fn="hidden_rectangle_type_2")
+                set_log(
+                    f"{', '.join(str(i) for i in diff)}\n\t{c1!r}\n\t{c2!r}\n\t{target!r}\n\t{t1!r}",
+                    fn="hidden_rectangle_type_2",
+                )
 
                 yield Excluded(t_cell, diff)
 
@@ -239,7 +250,11 @@ class HiddenRectangleType3(Technique):
                 ):
                     continue
 
-                set_log(f"{c1!r}\n{c2!r}\n{bvcs[0]!r}\n{bvcs[1]!r}", fn="hidden_rectangle_type_3")
+                set_log(
+                    # f"{', '.join(c.can for c in bvcs)}\n\t{c1!r}\n\t{c2!r}\n\t{bvcs[0]!r}\n\t{bvcs[1]!r}",
+                    msg=f"{', '.join(str(c) for c in bvcs[0].can)}\n\t{c1!r}\n\t{c2!r}\n\t{bvcs[0]!r}\n\t{bvcs[1]!r}",
+                    fn="hidden_rectangle_type_3",
+                )
 
                 for bvc in bvcs:
                     bvc.solve(i)
@@ -333,11 +348,15 @@ class HiddenRectangleType4(Technique):
                     v1, v2 = cell.can
                     sl = [c for c in cell.sightline.open if v1 in c.can and c not in [bv_c1, bv_c2, bival, corner_cell]]
                     if sl and len(sl) > 3:
-                        set_log(f"{c1!r}\n{c2!r}\n{bv_c2!r}\n{corner_cell!r}", fn="hidden_rectangle_type_4")
+                        set_log(
+                            f"{v1}\n\t{c1!r}\n\t{c2!r}\n\t{bv_c2!r}\n\t{corner_cell!r}", fn="hidden_rectangle_type_4"
+                        )
                         yield Excluded([cell], {v1})
                     sl = [c for c in cell.sightline.open if v2 in c.can and c not in [bv_c1, bv_c2, bival, corner_cell]]
                     if sl and len(sl) > 3:
-                        set_log(f"{c1!r}\n{c2!r}\n{bv_c2!r}\n{corner_cell!r}", fn="hidden_rectangle_type_4")
+                        set_log(
+                            f"{v2}\n\t{c1!r}\n\t{c2!r}\n\t{bv_c2!r}\n\t{corner_cell!r}", fn="hidden_rectangle_type_4"
+                        )
                         yield Excluded([cell], {v2})
 
                 yield NoOp()

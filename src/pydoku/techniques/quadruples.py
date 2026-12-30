@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING
 
 import more_itertools as mi
 
+from ..utils import set_log
 from ..utils.policies import Policy
 from ..utils.result import Excluded, NoOp, Result
 from .technique import Technique
@@ -25,9 +26,10 @@ class NakedQuadruple(Technique):
         NoOp: No operation.
     """
 
-    def __init__(self, container: Container) -> None:
+    def __init__(self, container: Container, ctx: dict[str, list[tuple[int]]] | None = None) -> None:
         super().__init__(container)
         self.container = container
+        self.ctx: dict[str, list[tuple[int]]] = ctx if ctx else {}
 
     def __call__(self) -> Generator[Result]:
         groups = [cell for cell in self.container.open if len(cell) in [2, 3, 4]]
@@ -45,21 +47,29 @@ class NakedQuadruple(Technique):
 
                 candidate_cells.append(cell)
 
-            if not candidate_cells:
+            if not candidate_cells or self.ctx.get("naked_quadruple", candidate_cells):
                 continue
 
             to_exclude: set[int] = set(mi.flatten(c.can for c in candidate_cells))
             exclusion_cells = [cell for cell in self.container.open if cell not in candidate_cells]
 
-            yield Excluded(exclusion_cells, to_exclude)
+            if not (to_exclude and exclusion_cells):
+                continue
+
+            set_log(
+                msg=f"{', '.join(str(i) for i in to_exclude)}\n\t{'\n\t'.join(repr(c) for c in candidate_cells)}",
+                fn="naked_quadruple",
+            )
+            yield Excluded(exclusion_cells, to_exclude, candidate_cells)
 
         yield NoOp()
 
 
 class HiddenQuadruple(Technique):
-    def __init__(self, container: Container) -> None:
+    def __init__(self, container: Container, ctx: dict[str, list[tuple[int]]] | None = None) -> None:
         super().__init__(container)
         self.container = container
+        self.ctx: dict[str, list[tuple[int]]] = ctx if ctx else {}
 
     def __call__(self) -> Generator[Result]:
         candidates: list[int] = []
@@ -81,9 +91,16 @@ class HiddenQuadruple(Technique):
 
                 candidate_cells.append(cell)
 
-            if len(candidate_cells) != 4:
+            if len(candidate_cells) != 4 or self.ctx.get("hidden_quadruple", candidate_cells):
                 continue
 
             to_exclude: set[int] = set(mi.flatten(set(c.can) - set(combi) for c in candidate_cells))
 
-            yield Excluded(candidate_cells, to_exclude)
+            if not (to_exclude and candidate_cells):
+                continue
+
+            set_log(
+                msg=f"{', '.join(str(i) for i in to_exclude)}\n\t{'\n\t'.join(repr(c) for c in candidate_cells)}",
+                fn="hidden_quadruple",
+            )
+            yield Excluded(candidate_cells, to_exclude, candidate_cells)

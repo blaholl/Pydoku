@@ -7,6 +7,7 @@ import more_itertools as mi
 
 from ...objects.cell import Cell
 from ...objects.containers import Column, Orient, Row
+from ...utils import set_log
 from ...utils.result import Excluded, NoOp, Result
 from ..technique import Technique
 from .utils import get_orientation, get_sl
@@ -94,5 +95,10 @@ class UniqueRectangleType4(Technique):
 
         if sorted(counts) == sorted(p1.can) or sorted(counts) == sorted(p2.can):
             return NoOp()
+
+        set_log(
+            msg=f"{', '.join(str(i) for i in counts)}\n\t{'\n\t'.join(repr(c) for c in [p1, p2, t1, t2])}",
+            fn="unique_rectangle_type_4",
+        )
 
         return Excluded([t1, t2], counts)

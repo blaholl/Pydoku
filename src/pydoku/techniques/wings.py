@@ -53,7 +53,10 @@ class XWing(Technique):
             if not (exclusions and to_exclude):
                 continue
 
-            set_log(f"{exclusions} | {to_exclude}", fn="x_wing")
+            set_log(
+                f"{', '.join(str(i) for i in to_exclude)}\n\t{'\n\t'.join(repr(c) for c in exclusions)}",
+                fn="x_wing",
+            )
 
             yield Excluded(exclusions, to_exclude)
 
@@ -96,9 +99,9 @@ class YWing(Technique):
                 if not (intersection and exclusion_candidate):
                     continue
 
-                set_log(f"\n{pivot!r}\n{pin1!r}\n{pin2!r}\n{intersection}", fn="y_wing")
+                set_log(f"{exclusion_candidate}\n\t{pivot!r}\n\t{pin1!r}\n\t{pin2!r}", fn="y_wing")
 
-                yield Excluded(cells=intersection, to_exclude=[exclusion_candidate])
+                yield Excluded(intersection, [exclusion_candidate])
 
             yield NoOp()
 
@@ -134,8 +137,8 @@ class XYZWing(Technique):
                 if not (intersection and exclusion_candidate):
                     continue
 
-                set_log(f"\n{pivot!r}\n{pin1!r}\n{pin2!r}\n{intersection}", fn="xyz_wing")
+                set_log(f"{exclusion_candidate}\n\t{pivot!r}\n\t{pin1!r}\n\t{pin2!r}", fn="xyz_wing")
 
-                yield Excluded(cells=intersection, to_exclude=[exclusion_candidate])
+                yield Excluded(intersection, [exclusion_candidate])
 
             yield NoOp()

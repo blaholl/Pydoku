@@ -42,6 +42,13 @@ CONTEXT_SETTINGS = {"help_option_names": ["-h", "--help"]}
     help="Specified range to only run a subset of the total number of puzzles.",
 )
 @click.option(
+    "-c",
+    "--rounds",
+    type=click.INT,
+    default=5,
+    help="Max number of rounds to run.",
+)
+@click.option(
     "--verify",
     is_flag=True,
     default=False,
@@ -79,6 +86,7 @@ def run_all(
     level: str,
     verify: bool,
     range: int,
+    rounds: int,
     start: int,
     loglevel: LogLevel = LogLevel.WARNING,
     view: bool = False,
@@ -110,7 +118,7 @@ def run_all(
         board = solver.board
 
         try:
-            solver.solve()
+            solver.solve(rounds=rounds)
             if board.verify() is True:
                 stats_dict["solved"] += 1
             if board.verify() is False:

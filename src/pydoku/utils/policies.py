@@ -91,3 +91,47 @@ class Policy:
         if row:
             return all([p1 == p2, p1.shares_house(p2), p1.shares_row(p2)])
         return all([p1 == p2, p1.shares_house(p2), p1.shares_col(p2)])
+
+    @staticmethod
+    def shares_all_candidates(c1: Cell, nums: Iterable[int]) -> bool:
+        return all(i in c1 for i in nums)
+
+    @staticmethod
+    def is_rectangle(c1: Cell, c2: Cell, c3: Cell, c4: Cell) -> bool:
+        return all(
+            [
+                len({c1.row, c2.row, c3.row, c4.row}) == 2,
+                len({c1.col, c2.col, c3.col, c4.col}) == 2,
+                len({c1.house, c2.house, c3.house, c4.house}) == 2,
+            ]
+        )
+
+    @staticmethod
+    def is_skyscraper_candidate(link_1: StrongLink, link_2: StrongLink, container_type: str) -> bool:
+        l_cell_1, l_cell_2 = link_1.get_cells()
+        r_cell_1, r_cell_2 = link_2.get_cells()
+
+        match container_type:
+            case "row":
+                con_1, con_2 = (
+                    (l_cell_1.col, r_cell_1.col),
+                    (l_cell_2.col, r_cell_2.col),
+                )
+            case "col":
+                con_1, con_2 = (
+                    (l_cell_1.row, r_cell_1.row),
+                    (l_cell_2.row, r_cell_2.row),
+                )
+
+        return any(
+            [
+                [
+                    mi.all_equal(con_1),
+                    mi.all_unique(con_2),
+                ],
+                [
+                    mi.all_unique(con_1),
+                    mi.all_equal(con_2),
+                ],
+            ]
+        )

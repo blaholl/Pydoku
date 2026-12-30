@@ -69,6 +69,13 @@ class Solver:
                 set_log(msg=f"Puzzle solved, round: {round}", level=logging.INFO, fn="solve")
                 break
 
+            set_log(msg="Executing advanced mid game techniques", level=logging.INFO, fn="solve")
+            res = self.mid_2()
+            if res is True:
+                solved = True
+                set_log(msg=f"Puzzle solved, round: {round}", level=logging.INFO, fn="solve")
+                break
+
             # set_log(msg="Executing hidden rectangles", level=logging.INFO, fn="solve")
             # res = self.find_hidden_rectangles()
             # if res is True:
@@ -121,12 +128,16 @@ class Solver:
                 pass
 
         if self.board.naked_triple():
+            self.board.hidden_double()
+            self.board.naked_double()
             if self.cleanup():
                 return True
             else:
                 pass
 
         if self.board.hidden_triple():
+            self.board.hidden_double()
+            self.board.naked_double()
             if self.cleanup():
                 return True
             else:
@@ -147,6 +158,9 @@ class Solver:
                 pass
 
         if self.board.y_wing():
+            self.board.x_wing()
+            self.board.locked_candidate()
+            self.board.pointing_tuple()
             if self.cleanup():
                 return True
             else:
@@ -193,6 +207,8 @@ class Solver:
             else:
                 pass
 
+        # self.board.y_wing()
+
         if self.board.avoidable_rectangle():
             if self.cleanup():
                 return True
@@ -204,6 +220,12 @@ class Solver:
             self.board.pointing_tuple()
             if self.cleanup():
                 return True
+            else:
+                pass
+
+        if self.board.x_wing():
+            if self.cleanup():
+                return
             else:
                 pass
 
@@ -221,6 +243,28 @@ class Solver:
             else:
                 pass
 
+        self.board.y_wing()
+
+        return False
+
+    def mid_2(self) -> bool:
+        self.cleanup()
+        # self.board.y_wing()
+
+        if self.board.skyscraper():
+            self.board.y_wing()
+            if self.cleanup():
+                return True
+            else:
+                pass
+
+        if self.board.two_string_kite():
+            self.board.y_wing()
+            if self.cleanup():
+                return True
+            else:
+                pass
+
         return False
 
     def find_unique_rectangles(self) -> bool:
@@ -230,11 +274,11 @@ class Solver:
             else:
                 pass
 
-        if self.board.unique_rectangle_type_2():
-            if self.cleanup():
-                return True
-            else:
-                pass
+        # if self.board.unique_rectangle_type_2():
+        #     if self.cleanup():
+        #         return True
+        #     else:
+        #         pass
 
         if self.board.unique_rectangle_type_3():
             if self.cleanup():

@@ -99,7 +99,10 @@ class UniqueRectangleType1(Technique):
         if not to_keep:
             return NoOp()
 
-        set_log(f"{p1!r}\n{p2!r}\n{super!r}\n{t!r}", fn="unique_rectangle_type_1")
+        set_log(
+            f"{', '.join(str(i) for i in p1.can)}\n\t{p1!r}\n\t{p2!r}\n\t{super!r}\n\t{t!r}",
+            fn="unique_rectangle_type_1",
+        )
         if len(to_keep) == 1:
             super.solve(next(iter(to_keep)))
             yield Solved(super)

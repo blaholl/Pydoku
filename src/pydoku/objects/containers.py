@@ -7,7 +7,7 @@ from typing import Generic, Self, override
 
 import more_itertools as mi
 
-from ..utils import set_log
+# from ..utils import set_log
 from .aux_containers import ConjugatePair, StrongLink
 from .cell import Cell
 
@@ -65,16 +65,8 @@ class Sightline:
         result = False
         open = {c for c in self.open if len(c) > 1 and ans in c}
         for cell in open:
-            set_log(msg=f"Removing `{ans}` from Cell({cell.pos})", fn="propagate")
+            # set_log(msg=f"Removing `{ans}` from Cell({cell.pos})", fn="propagate")
             cell.pop(ans)
-            # result = True
-            # if len(cell) == 1:
-            # cell.solve(mi.only(cell.can))
-            # s = Solved(cell)
-            # set_log(
-            #     msg=f"Setting solution {set_result(s)}",
-            #     fn="propagate",
-            # )
 
         return result
 
@@ -205,9 +197,22 @@ class Container[T](UserList):
         yield from self.cells
 
     def index(self, cell: Cell) -> int:
+        """Gets the index of a :class:`Cell` within the :class:`Container`.
+
+        Args:
+            cell (Cell): The :class:`Cell` for which to retrieve the index.
+
+        Returns:
+            int: Index of the :class:`Cell`, adjusted to be 1-index compatible.
+        """
         return self.data.index(cell) + 1
 
     def is_solved(self) -> bool:
+        """Checks if the :class:`Container` is solved.
+
+        Returns:
+            bool: :const:`True` if the :class:`Container` is open, else :class:`False`.
+        """
         return all(
             [
                 len(self.closed) == 9,
@@ -217,9 +222,22 @@ class Container[T](UserList):
         )
 
     def get_counts(self) -> Counter:
+        """Returns the current counts of all remaining candidates across the :class:`Container`.
+
+        Returns:
+            Counter: Each candidate and the number of times it appears across the :class:`Container`.
+        """
         return Counter(it.chain.from_iterable(cell.can for cell in self.open))
 
     def get_strong_links(self, len_filter: int | None = None) -> set[StrongLink]:
+        """Builds :class:`StrongLink` objects for any candidate found in the :class:`Container`.
+
+        Args:
+            len_filter (int | None, optional): Minimum length of the :class:`Container` to consider for processing. Defaults to None.
+
+        Returns:
+            set[StrongLink]: :type:`Set` of :class:`StrongLink` objects.
+        """
         for k, v in self.get_counts().items():
             if len_filter and v != len_filter:
                 continue
@@ -239,6 +257,11 @@ class Container[T](UserList):
         return self._strong_links
 
     def get_conjugate_pairs(self) -> set[ConjugatePair]:
+        """Builds :class:`ConjugatePair` objects for any candidate found in the :class:`Container`.
+
+        Returns:
+            set[ConjugatePair]: :type:`Set` of :class:`ConjugatePair` objects.
+        """
         for k in self.get_counts():
             pairs: list[Cell] = []
             for cell in self.open:
@@ -256,6 +279,11 @@ class Container[T](UserList):
         return self._conjugate_pairs
 
     def group_by_house(self) -> dict[int, list[Cell]]:
+        """Groups open :class:`Cell` objects by their respective :class:`House`.
+
+        Returns:
+            dict[int, list[Cell]]: :class:`House` index: :type:`list` of corresponding :class:`Cell`s.
+        """
         groups: dict[int, list[Cell]] = defaultdict(list)
 
         for cell in self.open:

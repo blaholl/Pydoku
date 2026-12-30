@@ -4,6 +4,7 @@ Techniques contains all of the logic to execute each Sudoku technique, grouped b
 technique type.
 """
 
+from .aic import TwoStringKite as TwoStringKite
 from .doubles import HiddenDouble as HiddenDouble
 from .doubles import NakedDouble as NakedDouble
 from .hidden_rectangles import HiddenRectangleType1 as HiddenRectangleType1
@@ -16,6 +17,7 @@ from .quadruples import NakedQuadruple as NakedQuadruple
 from .rectangles import AvoidableRectangle as AvoidableRectangle
 from .singles import HiddenSingle as HiddenSingle
 from .singles import NakedSingle as NakedSingle
+from .skyscraper import Skyscraper as Skyscraper
 from .swordfish import Swordfish as Swordfish
 from .triples import HiddenTriple as HiddenTriple
 from .triples import NakedTriple as NakedTriple
@@ -47,7 +49,9 @@ __all__ = [
     "NakedSingle",
     "NakedTriple",
     "PointingTuple",
+    "Skyscraper",
     "Swordfish",
+    "TwoStringKite",
     "UniqueRectangleType1",
     "UniqueRectangleType2",
     "UniqueRectangleType3",

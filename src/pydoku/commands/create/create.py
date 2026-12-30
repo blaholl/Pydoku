@@ -1,4 +1,5 @@
 import json
+import sys
 from pathlib import Path
 
 import click
@@ -30,7 +31,10 @@ CONTEXT_SETTINGS = {"help_option_names": ["-h", "--help"]}
     required=False,
     help="Creates a new top-level key. Should be snake_case.",
 )
-def add(filepath: str, level: str, new: str) -> None:
+@click.option(
+    "-s", "--string", type=click.STRING, required=False, help="Takes an 81-character string and builds a puzzle."
+)
+def add(filepath: str, level: str, new: str, string: int) -> None:
     """
 
     \b
@@ -40,8 +44,12 @@ def add(filepath: str, level: str, new: str) -> None:
     """  # noqa: W605
     if new:
         level = new
-    while True:
-        set_input_and_file(filepath, level)
+    if string:
+        set_string_input_and_file(filepath, level, string)
+        sys.exit(0)
+    else:
+        while True:
+            set_input_and_file(filepath, level)
 
 
 def set_input_and_file(filepath: str, level: str) -> None:
@@ -57,6 +65,23 @@ def set_input_and_file(filepath: str, level: str) -> None:
         puzzles[level] = {key: all_rows}
     else:
         puzzles[level][key] = all_rows
+
+    set_file(filepath, puzzles)
+
+    click.echo(f"Puzzle {key} added to {level}.")
+
+
+def set_string_input_and_file(filepath: str, level: str, string: str) -> None:
+    print(string)
+    puzzle = ap.build_puzzle_from_string(string)
+
+    puzzles = open_file(filename=filepath)
+    key: str = get_key(puzzles, level)
+
+    if not puzzles.get(level):
+        puzzles[level] = {key: puzzle}
+    else:
+        puzzles[level][key] = puzzle
 
     set_file(filepath, puzzles)
 

@@ -14,13 +14,10 @@ class Solved(Result):
 
 
 class Excluded(Result):
-    def __init__(
-        self,
-        cells: Iterable[Cell],
-        to_exclude: Iterable[int],
-    ) -> None:
+    def __init__(self, cells: Iterable[Cell], to_exclude: Iterable[int], index: Iterable[Cell] | None = None) -> None:
         self.cells: Iterable[Cell] = cells
         self.to_exclude: Iterable[int] = to_exclude
+        self.index: Iterable[Cell] = index
 
 
 class NoOp(Result):

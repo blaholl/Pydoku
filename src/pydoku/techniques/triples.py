@@ -1,10 +1,11 @@
 import itertools as it
 from collections.abc import Generator
-from functools import cache, reduce
+from functools import reduce
 from typing import TYPE_CHECKING
 
 import more_itertools as mi
 
+from ..utils import set_log
 from ..utils.policies import Policy
 from ..utils.result import Excluded, NoOp, Result
 from .technique import Technique
@@ -14,11 +15,11 @@ if TYPE_CHECKING:
     from ..objects.containers import Container
 
 
-@cache
 class NakedTriple(Technique):
-    def __init__(self, container: Container) -> None:
+    def __init__(self, container: Container, ctx: dict[str, list[tuple[int]]] | None = None) -> None:
         super().__init__(container)
         self.container = container
+        self.ctx: dict[str, list[tuple[int]]] = ctx if ctx else {}
 
     def __call__(self) -> Generator[Result]:
         groups = [cell for cell in self.container.open if len(cell) in [2, 3]]
@@ -39,22 +40,30 @@ class NakedTriple(Technique):
             if not candidate_cells:
                 continue
 
+            if self.ctx.get("naked_triple", candidate_cells):
+                continue
+
             to_exclude: set[int] = set(mi.flatten(c.can for c in candidate_cells))
-            exclusion_cells = [cell for cell in self.container.open if cell not in candidate_cells]
+            exclusion_cells: set[Cell] = {cell for cell in self.container.open} - set(candidate_cells)
 
             if not (to_exclude and exclusion_cells):
                 continue
 
-            yield Excluded(exclusion_cells, to_exclude)
+            set_log(
+                msg=f"{', '.join(str(i) for i in to_exclude)}\n\t{'\n\t'.join(repr(c) for c in candidate_cells)}",
+                fn="naked_triple",
+            )
+
+            yield Excluded(exclusion_cells, to_exclude, candidate_cells)
 
         yield NoOp()
 
 
-@cache
 class HiddenTriple(Technique):
-    def __init__(self, container: Container) -> None:
+    def __init__(self, container: Container, ctx: dict[str, list[tuple[int]]] | None = None) -> None:
         super().__init__(container)
         self.container = container
+        self.ctx: dict[str, list[tuple[int]]] = ctx if ctx else {}
 
     def __call__(self) -> Generator[Result]:
         candidates: list[int] = []
@@ -76,7 +85,7 @@ class HiddenTriple(Technique):
 
                 candidate_cells.append(cell)
 
-            if len(candidate_cells) != 3:
+            if len(candidate_cells) != 3 or self.ctx.get("hidden_triple", candidate_cells):
                 continue
 
             to_exclude: set[int] = set(mi.flatten(set(c.can) - set(combi) for c in candidate_cells))
@@ -84,6 +93,11 @@ class HiddenTriple(Technique):
             if not (to_exclude and candidate_cells):
                 continue
 
-            yield Excluded(candidate_cells, to_exclude)
+            set_log(
+                msg=f"{', '.join(str(i) for i in to_exclude)}\n\t{'\n\t'.join(repr(c) for c in candidate_cells)}",
+                fn="hidden_triple",
+            )
+
+            yield Excluded(candidate_cells, to_exclude, candidate_cells)
 
         yield NoOp()

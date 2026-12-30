@@ -1,5 +1,7 @@
 import sys
 
+import more_itertools as mi
+
 SPECIAL_CHARACTERS: str = ".+-*/="
 
 MAP: dict[str, str] = {".": "000", "=": "00", "*": "0000"}
@@ -60,3 +62,16 @@ def confirm_row(valid_row: list[int]) -> bool:
             sys.exit(0)
         case _:
             return True
+
+
+def build_puzzle_from_string(string: str) -> list[list[int]]:
+    assert len(string) == 81
+    puzzle: list[list[int]] = []
+
+    groups = mi.batched(string, 9)
+
+    for group in groups:
+        row: list[int] = [int(g) for g in group]
+        puzzle.append(row)
+
+    return puzzle

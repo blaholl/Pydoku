@@ -1,4 +1,5 @@
-import logging
+"""Module to search for Pointing Tuple and Locked Candidate techniques."""
+
 from collections.abc import Generator
 from typing import TYPE_CHECKING
 
@@ -16,10 +17,13 @@ if TYPE_CHECKING:
 
 
 class LockedCandidate(Technique):
-    def __init__(self, containers: Columns | Rows, houses: Houses) -> None:
+    def __init__(
+        self, containers: Columns | Rows, houses: Houses, ctx: dict[str, list[tuple[int]]] | None = None
+    ) -> None:
         super().__init__(containers)
         self.containers = containers
         self.houses = houses
+        self.ctx: dict[str, list[tuple[int]]] = ctx if ctx else {}
 
     def __call__(self) -> Generator[Result, None, NoOp]:
         for container in self.containers:
@@ -29,7 +33,7 @@ class LockedCandidate(Technique):
 
             for k, v in counts.items():
                 candidate_cells = [cell for cell in container.open if k in cell]
-                if not candidate_cells:
+                if not candidate_cells or self.ctx.get("locked_candidate", candidate_cells):
                     continue
 
                 h: list[int] = [c.house for c in candidate_cells]
@@ -42,26 +46,28 @@ class LockedCandidate(Technique):
                     continue
 
                 to_exclude: set[int] = {k}
-                exclusion_cells: list[Cell] = [c for c in house.open if c not in candidate_cells]
+                exclusion_cells: set[Cell] = {c for c in house.open} - set(candidate_cells)
 
-                if not (exclusion_cells or to_exclude):
+                if not (exclusion_cells and to_exclude):
                     continue
 
                 set_log(
-                    level=logging.DEBUG,
-                    msg=f"{container.__class__.__name__} {container.idx} -> House {house.idx} | {set_excluded(to_exclude)}",
+                    msg=f"{container.__class__.__name__} {container.idx} -> House {house.idx} | {set_excluded(to_exclude)}\n\t{'\n\t'.join(repr(c) for c in candidate_cells)}",
                     fn="locked_candidate",
                 )
-                yield Excluded(cells=exclusion_cells, to_exclude=to_exclude)
+                yield Excluded(exclusion_cells, to_exclude, candidate_cells)
 
             yield NoOp()
 
 
 class PointingTuple(Technique):
-    def __init__(self, container: Container, intersects: list[Container]) -> None:
+    def __init__(
+        self, container: Container, intersects: list[Container], ctx: dict[str, list[tuple[int]]] | None = None
+    ) -> None:
         super().__init__(container)
         self.house = container
         self.intersects = intersects
+        self.ctx: dict[str, list[tuple[int]]] = ctx if ctx else {}
 
     def __call__(self) -> Generator[Result]:
         for container in self.intersects:
@@ -97,21 +103,26 @@ class PointingTuple(Technique):
                 elif one_col and isinstance(container, Column):
                     candidate_cells = [c for c in self.house.open if k in c and c.col == container.idx]
 
-                if not candidate_cells or len(candidate_cells) not in [2, 3] or v > len(candidate_cells):
+                if (
+                    not candidate_cells
+                    or len(candidate_cells) not in [2, 3]
+                    or v > len(candidate_cells)
+                    or self.ctx.get("pointing_tuple", candidate_cells)
+                ):
                     continue
 
                 to_exclude: set[int] = {k}
-                exclusion_cells = [cell for cell in container.open if cell not in candidate_cells and k in cell]
+                exclusion_cells: set[Cell] = {cell for cell in container.open if k in cell} - set(candidate_cells)
 
-                if not (exclusion_cells or to_exclude):
+                if not (exclusion_cells and to_exclude):
                     continue
 
                 set_log(
-                    f"House {self.house.idx} -> {container.__class__.__name__} {container.idx} | {set_excluded(to_exclude)}",
+                    f"House {self.house.idx} -> {container.__class__.__name__} {container.idx} | {set_excluded(to_exclude)}\n\t{'\n\t'.join(repr(c) for c in candidate_cells)}",
                     fn="pointing_tuple",
                 )
 
-                yield Excluded(exclusion_cells, to_exclude)
+                yield Excluded(exclusion_cells, to_exclude, candidate_cells)
 
             yield NoOp()
 
