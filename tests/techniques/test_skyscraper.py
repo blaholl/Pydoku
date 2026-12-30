@@ -27,16 +27,18 @@ def test_skyscraper_1(get_board_from_file: Board) -> None:
     board.houses[6][6].pop(1)
     print()
 
-    assert all(4 in board.columns[8][i] for i in [5, 8])
-    assert all(4 in board.columns[6][i] for i in [6, 8])
-    assert 4 in board.houses[6][9]
+    assert all(1 in board.columns[9][i] for i in [6, 9])
+    assert all(1 in board.columns[6][i] for i in [6, 8])
+    assert 1 in board.houses[9][4]
+    assert 1 in board.houses[8][8]
 
     res = board.skyscraper()
     assert res is True
 
-    assert all(4 in board.columns[8][i] for i in [5, 8])
-    assert all(4 in board.columns[6][i] for i in [6, 8])
-    assert 4 not in board.houses[6][9]
+    assert all(1 in board.columns[9][i] for i in [6, 9])
+    assert all(1 in board.columns[6][i] for i in [6, 8])
+    assert 1 not in board.houses[9][4]
+    assert 1 not in board.houses[8][8]
 
 
 @pytest.mark.parametrize(

@@ -93,7 +93,10 @@ class HiddenRectangleType1(Technique):
             if not Policy.is_rectangle(c1, c2, c2_1, c2_2):
                 continue
 
-            set_log(f"{c1!r}\n{c2!r}\n{c2_1!r}\n{c2_2!r}", fn="hidden_rectangle_type_1")
+            set_log(
+                f"{', '.join(str(i) for i in counts_2)}\n\t{c1!r}\n\t{c2!r}\n\t{c2_1!r}\n\t{c2_2!r}",
+                fn="hidden_rectangle_type_1",
+            )
 
             yield Excluded(cells2, counts_2)
 
@@ -178,7 +181,10 @@ class HiddenRectangleType2(Technique):
                 if len(bival) != 1:
                     continue
 
-                set_log(f"{c1!r}\n{c2!r}\n{target!r}\n{t1!r}", fn="hidden_rectangle_type_2")
+                set_log(
+                    f"{', '.join(str(i) for i in diff)}\n\t{c1!r}\n\t{c2!r}\n\t{target!r}\n\t{t1!r}",
+                    fn="hidden_rectangle_type_2",
+                )
 
                 yield Excluded(t_cell, diff)
 
@@ -244,7 +250,11 @@ class HiddenRectangleType3(Technique):
                 ):
                     continue
 
-                set_log(f"{c1!r}\n{c2!r}\n{bvcs[0]!r}\n{bvcs[1]!r}", fn="hidden_rectangle_type_3")
+                set_log(
+                    # f"{', '.join(c.can for c in bvcs)}\n\t{c1!r}\n\t{c2!r}\n\t{bvcs[0]!r}\n\t{bvcs[1]!r}",
+                    msg=f"{', '.join(str(c) for c in bvcs[0].can)}\n\t{c1!r}\n\t{c2!r}\n\t{bvcs[0]!r}\n\t{bvcs[1]!r}",
+                    fn="hidden_rectangle_type_3",
+                )
 
                 for bvc in bvcs:
                     bvc.solve(i)
@@ -338,11 +348,15 @@ class HiddenRectangleType4(Technique):
                     v1, v2 = cell.can
                     sl = [c for c in cell.sightline.open if v1 in c.can and c not in [bv_c1, bv_c2, bival, corner_cell]]
                     if sl and len(sl) > 3:
-                        set_log(f"{c1!r}\n{c2!r}\n{bv_c2!r}\n{corner_cell!r}", fn="hidden_rectangle_type_4")
+                        set_log(
+                            f"{v1}\n\t{c1!r}\n\t{c2!r}\n\t{bv_c2!r}\n\t{corner_cell!r}", fn="hidden_rectangle_type_4"
+                        )
                         yield Excluded([cell], {v1})
                     sl = [c for c in cell.sightline.open if v2 in c.can and c not in [bv_c1, bv_c2, bival, corner_cell]]
                     if sl and len(sl) > 3:
-                        set_log(f"{c1!r}\n{c2!r}\n{bv_c2!r}\n{corner_cell!r}", fn="hidden_rectangle_type_4")
+                        set_log(
+                            f"{v2}\n\t{c1!r}\n\t{c2!r}\n\t{bv_c2!r}\n\t{corner_cell!r}", fn="hidden_rectangle_type_4"
+                        )
                         yield Excluded([cell], {v2})
 
                 yield NoOp()

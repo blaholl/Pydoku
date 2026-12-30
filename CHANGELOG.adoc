@@ -6,9 +6,15 @@
 * Added 100 `Extended` puzzles.
 * Added `Skyscraper` technique and tests.
 * Added `TwoStringKite` technique and tests.
+* Added capability to use a flat, 81-character puzzle representation when building a puzzle.
+* Added `Cache` class to store previously seen technique finds.
 
 === Updated
 * Updated README.
+* Cleanup up technique-level logging.
+
+=== Fixed
+* Fixed filtering issue that occaisionally led to inaccurate exclusion cell sets.
 
 == 0.1.4 (2026-12-15)
 

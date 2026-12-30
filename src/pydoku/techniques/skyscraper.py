@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 import more_itertools as mi
 
-from ..utils import set_excluded, set_log
+from ..utils import set_log
 from ..utils.result import Excluded, NoOp, Result
 from .technique import Technique
 from .unique_rectangles.utils import get_orientation, get_sl
@@ -55,16 +55,14 @@ class Skyscraper(Technique):
             if t1.sees(t2):
                 continue
 
-            target_cells: tuple[Cell] = (c1, c2, t1, t2)
+            t1_sl = [c for c in t1.sightline.open if i in c]
+            t2_sl = [c for c in t2.sightline.open if i in c]
 
-            intersection: set[Cell] = {
-                c for c in t1.sightline.open if all([i in c, c.sees(t2), c not in target_cells])
-            } & {c for c in t2.sightline.open if all([i in c, c.sees(t1), c not in target_cells])}
-
+            intersection = {c for c in t1_sl + t2_sl if c.sees(t1) and c.sees(t2)}
             if not intersection:
                 continue
 
-            set_log(msg=f"Removing {i} from {set_excluded(intersection)}", fn="skyscraper")
+            set_log(msg=f"{i}\n\t{'\n\t'.join(repr(c) for c in [c1, c2, t1, t2])}", fn="skyscraper")
 
             yield Excluded(intersection, {i})
 

@@ -6,6 +6,7 @@ import more_itertools as mi
 
 from ...objects.cell import Cell
 from ...objects.containers import Column, Orient, Row
+from ...utils import set_log
 from ...utils.result import Excluded, NoOp, Result
 from ..technique import Technique
 from .utils import get_orientation
@@ -156,6 +157,11 @@ class UniqueRectangleType3(Technique):
         if not exclusion_cells:
             return NoOp()
 
+        set_log(
+            msg=f"{', '.join(str(i) for i in nums)}\n\t{'\n\t'.join(repr(c) for c in candidate_cells)}",
+            fn="unique_rectangle_type_3",
+        )
+
         yield Excluded(exclusion_cells, nums)
 
     def search_house(
@@ -213,5 +219,10 @@ class UniqueRectangleType3(Technique):
 
         if not exclusion_cells:
             return NoOp()
+
+        set_log(
+            msg=f"{', '.join(str(i) for i in nums)}\n\t{'\n\t'.join(repr(c) for c in candidate_cells)}",
+            fn="unique_rectangle_type_3",
+        )
 
         yield Excluded(exclusion_cells, nums)

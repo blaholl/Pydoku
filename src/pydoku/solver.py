@@ -207,6 +207,8 @@ class Solver:
             else:
                 pass
 
+        # self.board.y_wing()
+
         if self.board.avoidable_rectangle():
             if self.cleanup():
                 return True
@@ -241,18 +243,23 @@ class Solver:
             else:
                 pass
 
+        self.board.y_wing()
+
         return False
 
     def mid_2(self) -> bool:
         self.cleanup()
+        # self.board.y_wing()
 
         if self.board.skyscraper():
+            self.board.y_wing()
             if self.cleanup():
                 return True
             else:
                 pass
 
         if self.board.two_string_kite():
+            self.board.y_wing()
             if self.cleanup():
                 return True
             else:

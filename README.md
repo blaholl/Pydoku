@@ -24,8 +24,8 @@ Current results:
 | <ul><li>- [x] </li></ul> | Expert | 100 | 100 | 100% |
 | <ul><li>- [x] </li></ul> | Pro | 100 | 100 | 100% |
 | <ul><li>- [x] </li></ul> | Impossible 1 (Core) | 100 | 100 | 100% |
-| <ul><li>- [ ] </li></ul> | Impossible 2 (Extended) | 91 | 100 | 91% |
-|  | **Total** | **591** | **600** | **98.5%** |
+| <ul><li>- [ ] </li></ul> | Impossible 2 (Extended) | 95 | 100 | 95% |
+|  | **Total** | **595** | **600** | **99.17%** |
 
 ## TODO
 ### Application
@@ -33,19 +33,14 @@ Current results:
   * [ ] Add docstrings
   * [ ] Add module-level docs
   * [ ] Add sphinx pages
-* [ ] Logging
-  * [ ] Add logging to existing commands
-* [ ] CLI Options
+* [ ] CLI
   * [ ] Add tests for `Add` command
   * [ ] Add tests for `All` command
   * [ ] Add tests for `Solve` command
-* [ ] Build cache for storing technique results
 * [ ] Set operation overloading on cells
 
 ### Gameplay
 * [ ] Build remainder of techniques
-* [ ] Add option to Board techniques to process individual containers and full sightlines
-* [ ] Add return tuple attribute to `Result` class.
 
 ## Techniques
 
@@ -144,6 +139,7 @@ Options:
   -l, --level TEXT  Top-level key to which to add the puzzle. Should be
                     snake_case.
   -n, --new TEXT    Creates a new top-level key. Should be snake_case.
+  -s, --string TEXT  Takes an 81-character string and builds a puzzle.
   -h, --help        Show this message and exit.
 ```
 

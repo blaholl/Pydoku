@@ -1,3 +1,5 @@
+"""Module containig various logging functions."""
+
 import logging
 import sys
 from collections.abc import Iterable
@@ -18,7 +20,14 @@ logging.basicConfig(
 )
 
 
-def set_log(msg: str, level: str = logging.DEBUG, fn: str | None = None) -> None:
+def set_log(msg: str, level: str = logging.INFO, fn: str | None = None) -> None:
+    """Function for setting log strings.
+
+    Args:
+        msg (str): Log message.
+        level (str, optional): Logging level. Defaults to logging.DEBUG.
+        fn (str | None, optional): Function name. Defaults to None.
+    """
     if not fn:
         fn = "funcName"
     logger.log(level=level, msg=msg, extra={"generic_func": fn})

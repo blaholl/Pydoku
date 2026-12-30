@@ -6,8 +6,7 @@ import more_itertools as mi
 
 from ...objects.cell import Cell
 from ...objects.containers import Chute, Orient, Rank
-
-# from ...utils import set_log
+from ...utils import set_log
 from ...utils.policies import Policy
 from ...utils.result import Excluded, NoOp, Result
 from ..technique import Technique
@@ -119,4 +118,8 @@ class UniqueRectangleType2(Technique):
         if len(t_sl) < len(diff):
             return NoOp()
 
+        set_log(
+            msg=f"{', '.join(str(i) for i in diff)}\n\t{'\n\t'.join(repr(c) for c in target_group)}",
+            fn="unique_rectangle_type_2",
+        )
         yield Excluded(t_sl, diff)

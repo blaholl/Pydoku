@@ -27,16 +27,12 @@ class TwoStringKite(Technique):
 
     def __call__(self) -> Generator[Result]:
         for i, links in self.s_links.items():
-            if len(links) < 2:
+            if len(links) < 4:
                 continue
             yield from self.two_string_kite(i, links)
 
     def two_string_kite(self, i: int, links: set[StrongLink]) -> Generator[Result]:
         for c1, c2, c3, c4 in it.combinations(links, r=4):
-            c1: Cell
-            c2: Cell
-            c3: Cell
-            c4: Cell
             all_cells: tuple[Cell] = (c1, c2, c3, c4)
 
             row_wise: set[Cell] = self.get_sl(i, all_cells, Orient.ROW)
@@ -58,6 +54,9 @@ class TwoStringKite(Technique):
             if len(pincers) != 2:
                 continue
 
+            if len(pivot ^ pincers) != 4:
+                continue
+
             p1, p2 = pincers
 
             intersection: set[Cell] = {
@@ -67,13 +66,10 @@ class TwoStringKite(Technique):
             if not intersection or len(intersection) != 1:
                 continue
 
-            if len(pivot ^ pincers) != 4:
-                continue
-
             set_log(
-                msg=f"{'\n'.join(repr(c) for c in pivot)}\n{'\n'.join(repr(c) for c in pincers)}", fn="two_string_kite"
+                msg=f"{i}\n\t{'\n\t'.join(repr(c) for c in pivot)}\n\t{'\n\t'.join(repr(c) for c in pincers)}",
+                fn="two_string_kite",
             )
-            set_log(msg=f"Removing {i} from {next(iter(intersection))!r}", fn="two_string_kite")
 
             yield Excluded(intersection, {i})
 

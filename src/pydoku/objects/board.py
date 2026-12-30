@@ -1,4 +1,6 @@
 import itertools as it
+import logging
+from collections import defaultdict
 from collections.abc import Callable, Iterable
 from functools import singledispatchmethod
 from pathlib import Path
@@ -10,6 +12,7 @@ import networkx as nx
 
 from ..techniques import *
 from ..utils import MultipleSolutionError, set_log, set_result
+from ..utils.cache import Cache
 from ..utils.construct_board import construct_cells, load_puzzle, set_board
 from ..utils.display import display_board, display_verify
 from ..utils.result import Excluded, NoOp, Solved
@@ -27,6 +30,8 @@ class Board:
         self.cells: list[Cell] = [Cell(idx=i, coords=c) for i, c in enumerate(construct_cells(), 1)]
 
         self.index: dict[int, Cell] = {c.idx: c for c in self.cells}
+
+        self.ctx: Cache = Cache()
 
         if puzzle:
             self.board = set_board(self.index.values(), list(mi.flatten(puzzle)))
@@ -255,17 +260,18 @@ class Board:
     def _(self, result: Solved) -> None:
         set_log(
             msg=f"Setting solution {set_result(result)}",
+            level=logging.DEBUG,
             fn="evaluate_result",
         )
         if result.cell.sightline.propagate(result.cell.solution):
             self.naked_single()
-            # self.hidden_single()
 
     @evaluate_result.register(Excluded)
     def _(self, result: Excluded) -> None:
         for cell, num in it.product(result.cells, result.to_exclude):
             set_log(
                 msg=f"Removing `{num}` from Cell({cell.pos})",
+                level=logging.DEBUG,
                 fn="evaluate_result",
             )
             cell.pop(num)
@@ -284,18 +290,17 @@ class Board:
 
     def cleanup(func: Callable[...]) -> None:
         def wrapper(self) -> Callable[[None], bool]:
-            set_log(msg=f"Entering {func.__name__}", fn="cleanup")
+            set_log(msg=f"Entering {func.__name__}", level=logging.DEBUG, fn="cleanup")
             res: bool = func(self)
 
             if res is True:
                 self._get_all_bival_cells()
                 self._gather_stats()
-            set_log(msg=f"Exiting {func.__name__}", fn="cleanup")
+            set_log(msg=f"Exiting {func.__name__}", level=logging.DEBUG, fn="cleanup")
             return res
 
         return wrapper
 
-    # @cleanup
     def naked_single(self) -> bool:
         result: bool = False
 
@@ -310,7 +315,6 @@ class Board:
 
         return result
 
-    # @cleanup
     def hidden_single(self) -> bool:
         result: bool = False
 
@@ -334,10 +338,12 @@ class Board:
         for container in self.open:
             if len(container.open) < 4:
                 continue
-            for nd in NakedDouble(container):
+            for nd in NakedDouble(container, self.ctx):
                 nd: Excluded | NoOp
                 self.evaluate_result(nd)
                 if not isinstance(nd, NoOp):
+                    self.ctx.set("naked_double", nd.index)
+                    self.ctx.set("hidden_double", nd.index)
                     set_log(
                         msg=set_result(nd),
                         fn="naked_double",
@@ -353,10 +359,12 @@ class Board:
         for container in self.open:
             if len(container.open) < 4:
                 continue
-            for hd in HiddenDouble(container):
+            for hd in HiddenDouble(container, self.ctx):
                 hd: Excluded | NoOp
                 self.evaluate_result(hd)
                 if not isinstance(hd, NoOp):
+                    self.ctx.set("hidden_double", hd.index)
+                    self.ctx.set("naked_double", hd.index)
                     set_log(
                         msg=set_result(hd),
                         fn="hidden_double",
@@ -372,10 +380,12 @@ class Board:
         for container in self.open:
             if len(container.open) <= 4:
                 continue
-            for nt in NakedTriple(container):
+            for nt in NakedTriple(container, self.ctx):
                 nt: Excluded | NoOp
                 self.evaluate_result(nt)
                 if not isinstance(nt, NoOp):
+                    self.ctx.set("naked_triple", nt.index)
+                    self.ctx.set("hidden_triple", nt.index)
                     set_log(
                         msg=set_result(nt),
                         fn="naked_triple",
@@ -391,10 +401,12 @@ class Board:
         for container in self.open:
             if len(container.open) <= 5:
                 continue
-            for ht in HiddenTriple(container):
+            for ht in HiddenTriple(container, self.ctx):
                 ht: Excluded | NoOp
                 self.evaluate_result(ht)
                 if not isinstance(ht, NoOp):
+                    self.ctx.set("hidden_triple", ht.index)
+                    self.ctx.set("naked_triple", ht.index)
                     set_log(
                         msg=set_result(ht),
                         fn="hidden_triple",
@@ -410,10 +422,11 @@ class Board:
         houses: list[House] = [house for house in self.houses if not house.solved]
         for house in houses:
             rows = [self.rows[i] for i in house.row_intersections if not self.rows[i].solved and len(self.rows[i]) >= 3]
-            for pt in PointingTuple(house, rows):
+            for pt in PointingTuple(house, rows, self.ctx):
                 pt: Excluded | NoOp
                 self.evaluate_result(pt)
                 if not isinstance(pt, NoOp):
+                    self.ctx.set("pointing_tuple", pt.index)
                     set_log(
                         msg=set_result(pt),
                         fn="pointing_tuple",
@@ -425,10 +438,11 @@ class Board:
                 for i in house.col_intersections
                 if not self.columns[i].solved and len(self.columns[i]) >= 3
             ]
-            for pt in PointingTuple(house, cols):
+            for pt in PointingTuple(house, cols, self.ctx):
                 pt: Excluded | NoOp
                 self.evaluate_result(pt)
                 if not isinstance(pt, NoOp):
+                    self.ctx.set("pointing_tuple", pt.index)
                     set_log(
                         msg=set_result(pt),
                         fn="pointing_tuple",
@@ -442,10 +456,11 @@ class Board:
         result: bool = False
 
         containers = self.rows.open + self.columns.open
-        for lc in LockedCandidate(containers, self.houses):
+        for lc in LockedCandidate(containers, self.houses, self.ctx):
             lc: Excluded | NoOp
             self.evaluate_result(lc)
             if not isinstance(lc, NoOp):
+                self.ctx.set("locked_candidate", lc.index)
                 set_log(
                     msg=set_result(lc),
                     fn="locked_candidate",
@@ -524,10 +539,12 @@ class Board:
         for container in self.open:
             if len(container.open) <= 6:
                 continue
-            for nq in NakedQuadruple(container):
+            for nq in NakedQuadruple(container, self.ctx):
                 self.evaluate_result(nq)
                 if not isinstance(nq, NoOp):
                     nq: Excluded
+                    self.ctx.set("naked_quadruple", nq.index)
+                    self.ctx.set("hidden_quadruple", nq.index)
                     set_log(
                         msg=set_result(nq),
                         fn="naked_quadruple",
@@ -547,6 +564,8 @@ class Board:
                 self.evaluate_result(hq)
                 if not isinstance(hq, NoOp):
                     hq: Excluded
+                    self.ctx.set("hidden_quadruple", hq.index)
+                    self.ctx.set("naked_quadruple", hq.index)
                     set_log(
                         msg=set_result(hq),
                         fn="hidden_quadruple",

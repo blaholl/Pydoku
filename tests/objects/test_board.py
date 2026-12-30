@@ -238,3 +238,30 @@ def test_get_all_strong_links() -> None:
     assert isinstance(links, list)
     for l in links:
         assert isinstance(l, nx.Graph)
+
+
+@pytest.mark.skip("not implemented")
+def test_context() -> None:
+    file_path: Path = Path("./tests/data/puzzles.json")
+    level = "extended"
+    puz = 14
+
+    board: Board = Board.from_puzzle(puzzle_path=file_path, level=level, num=puz)
+    # board: Board = get_board_from_file
+
+    board.populate()
+
+    print(board.ctx)
+
+    board.hidden_double()
+    board.naked_double()
+    board.naked_triple()
+    board.pointing_tuple()
+
+    print(board.ctx)
+
+    board.hidden_double()
+    board.naked_double()
+    board.locked_candidate()
+
+    print(board.ctx)
