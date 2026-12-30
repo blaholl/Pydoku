@@ -18,7 +18,7 @@ def get_board_from_file(request: pytest.FixtureRequest) -> Board:
 
 @pytest.mark.parametrize(
     "get_board_from_file",
-    [(85, "extended")],
+    [(49, "extended")],
     indirect=True,
 )
 def test_steps(get_board_from_file: Board) -> None:
@@ -28,21 +28,32 @@ def test_steps(get_board_from_file: Board) -> None:
     board.hidden_single()
     board.hidden_single()
     board.hidden_single()
-
-    board.naked_double()
-    board.locked_candidate()
+    board.naked_single()
     board.hidden_single()
+    board.naked_single()
+    board.hidden_single()
+    board.naked_single()
+    board.hidden_single()
+
+    board.locked_candidate()
     board.pointing_tuple()
+
     board.naked_triple()
     board.naked_double()
-    board.hidden_triple()
-    board.naked_double()
+    board.naked_single()
+    board.naked_single()
+    board.naked_single()
+    board.hidden_single()
+    board.naked_single()
+    board.hidden_single()
 
-    board.naked_single()
-    board.xyz_wing()
-    board.naked_single()
+    board.y_wing()
+    board.hidden_single()
+
+    board.hidden_rectangle_type_2()
+    board.hidden_rectangle_type_3()
 
     board.show()
-    board.unique_rectangle_type_2()
+    board.two_string_kite()
 
     board.show()

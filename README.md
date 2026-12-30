@@ -24,8 +24,8 @@ Current results:
 | <ul><li>- [x] </li></ul> | Expert | 100 | 100 | 100% |
 | <ul><li>- [x] </li></ul> | Pro | 100 | 100 | 100% |
 | <ul><li>- [x] </li></ul> | Impossible 1 (Core) | 100 | 100 | 100% |
-| <ul><li>- [ ] </li></ul> | Impossible 2 (Extended) | 89 | 100 | 80% |
-|  | **Total** | **589** | **600** | **98.17%** |
+| <ul><li>- [ ] </li></ul> | Impossible 2 (Extended) | 91 | 100 | 91% |
+|  | **Total** | **591** | **600** | **98.5%** |
 
 ## TODO
 ### Application
@@ -51,7 +51,7 @@ Current results:
 
 ### Implemented
 
-| 26 / 42 (61.9%) |
+| 27 / 42 (64.29%) |
 |-|
 
 <details>
@@ -88,9 +88,9 @@ Current results:
     * [x] Type 4
   * [x] Swordfish
   * [x] Jellyfish
-* [ ] Impossible 2 (Extended) (1/7)
+* [ ] Impossible 2 (Extended) (2/7)
   * [x] Skyscraper
-  * [ ] 2-String Kite
+  * [x] 2-String Kite
   * [ ] Empty Rectangle
   * [ ] Color Chain - Remote Pairs?
   * [ ] Finned X-Wing

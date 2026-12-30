@@ -816,7 +816,7 @@ class Board:
 
         return result
 
-    # @cleanup
+    @cleanup
     def skyscraper(self) -> bool:
         result: bool = False
         self._get_all_bival_cells()
@@ -839,6 +839,34 @@ class Board:
                 set_log(
                     msg=set_result(sk),
                     fn="skyscraper",
+                )
+                result = True
+
+        return result
+
+    @cleanup
+    def two_string_kite(self) -> bool:
+        result: bool = False
+        self._get_all_bival_cells()
+
+        s_links: dict[int, set[StrongLink]] = defaultdict(set)
+
+        all_links: Iterable[StrongLink] = mi.flatten(con.strong_links for con in self.index.values() if not con.solved)
+
+        for link in all_links:
+            if link.diagonal:
+                continue
+            s1, s2 = link.get_cells()
+            s_links[link.link].add(s1)
+            s_links[link.link].add(s2)
+
+        for tsk in TwoStringKite(s_links):
+            self.evaluate_result(tsk)
+            if not isinstance(tsk, NoOp):
+                tsk: Excluded
+                set_log(
+                    msg=set_result(tsk),
+                    fn="two_string_kite",
                 )
                 result = True
 

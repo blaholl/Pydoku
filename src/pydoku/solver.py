@@ -244,7 +244,15 @@ class Solver:
         return False
 
     def mid_2(self) -> bool:
+        self.cleanup()
+
         if self.board.skyscraper():
+            if self.cleanup():
+                return True
+            else:
+                pass
+
+        if self.board.two_string_kite():
             if self.cleanup():
                 return True
             else:

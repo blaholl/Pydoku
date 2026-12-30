@@ -5,7 +5,7 @@
 === Added
 * Added 100 `Extended` puzzles.
 * Added `Skyscraper` technique and tests.
-* 
+* Added `TwoStringKite` technique and tests.
 
 === Updated
 * Updated README.

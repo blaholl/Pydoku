@@ -138,5 +138,3 @@ def test_skyscraper_5(get_board_from_file: Board) -> None:
     assert all(5 in board.rows[6][i] for i in [8])
     assert all(5 in board.rows[4][i] for i in [2])
     assert 5 not in board.houses[4][7]
-
-    board.show()
